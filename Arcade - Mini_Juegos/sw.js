@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v1";
+var VERSION = "arcade-v2";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -35,13 +35,20 @@ var ASSETS = [
   "./assets/icon-512.png",
   "./assets/icon-maskable-512.png",
   "./assets/apple-touch-icon.png",
+  "./assets/og-image.png",
+  "./assets/screenshots/hub-wide.png",
+  "./assets/screenshots/hub-narrow.png",
 
   // Miniaturas del hub
   "./assets/thumbs/2048.svg",
   "./assets/thumbs/atrapa.svg",
+  "./assets/thumbs/breakout.svg",
+  "./assets/thumbs/buscaminas.svg",
+  "./assets/thumbs/conecta4.svg",
   "./assets/thumbs/memoria.png",
   "./assets/thumbs/plataforma.jpg",
   "./assets/thumbs/pong.svg",
+  "./assets/thumbs/simon.svg",
   "./assets/thumbs/snake.svg",
   "./assets/thumbs/stickrun.svg",
   "./assets/thumbs/tateti.svg",
@@ -56,6 +63,21 @@ var ASSETS = [
   "./games/atrapa/index.html",
   "./games/atrapa/atrapa.css",
   "./games/atrapa/atrapa.js",
+
+  // Breakout
+  "./games/breakout/index.html",
+  "./games/breakout/breakout.css",
+  "./games/breakout/breakout.js",
+
+  // Buscaminas
+  "./games/buscaminas/index.html",
+  "./games/buscaminas/buscaminas.css",
+  "./games/buscaminas/buscaminas.js",
+
+  // Conecta 4
+  "./games/conecta4/index.html",
+  "./games/conecta4/conecta4.css",
+  "./games/conecta4/conecta4.js",
 
   // Memoria (hub + modos)
   "./games/memoria/index.html",
@@ -105,6 +127,11 @@ var ASSETS = [
   "./games/snake/snake.css",
   "./games/snake/snake.js",
 
+  // Simón Dice
+  "./games/simon/index.html",
+  "./games/simon/simon.css",
+  "./games/simon/simon.js",
+
   // Stickrun
   "./games/stickrun/index.html",
   "./games/stickrun/stickrun.css",
@@ -120,8 +147,6 @@ var ASSETS = [
   "./games/trivia/trivia.css",
   "./games/trivia/trivia.js",
   "./games/trivia/questions-and-answers.js",
-  "./games/trivia/assets/fonts/DepartureMono-Regular.otf",
-  "./games/trivia/assets/fonts/DepartureMono-Regular.woff",
   "./games/trivia/assets/fonts/DepartureMono-Regular.woff2",
   "./games/trivia/assets/icon/idea.png"
 ];

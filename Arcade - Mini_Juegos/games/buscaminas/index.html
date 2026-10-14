@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Buscaminas · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="buscaminas.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="bm-stage">
+    <div class="bm-hud">
+      <div class="bm-stat"><span class="bm-stat__label">Minas</span><span class="bm-stat__value" id="hud-mines">10</span></div>
+      <div class="bm-stat"><span class="bm-stat__label">Tiempo</span><span class="bm-stat__value" id="hud-time">0s</span></div>
+      <div class="bm-stat"><span class="bm-stat__label">Récord</span><span class="bm-stat__value bm-stat__value--best" id="hud-best">—</span></div>
+      <button id="btn-flag" class="bm-tool" type="button" aria-pressed="false">🚩 Bandera: OFF</button>
+    </div>
+
+    <div class="bm-bar">
+      <button id="btn-new" class="bm-btn bm-btn--ghost" type="button">Nueva partida</button>
+      <button id="btn-mute" class="bm-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="bm-board" id="board" role="grid" aria-label="Tablero de buscaminas"></div>
+
+    <div class="bm-overlay" id="overlay-start">
+      <p class="bm-overlay__kicker">Mini Juegos</p>
+      <h1 class="bm-overlay__title">BUSCAMINAS</h1>
+      <p class="bm-overlay__text">Descubrí todas las casillas sin pisar una mina. Los números indican cuántas minas hay alrededor. Ganá en el menor tiempo posible.</p>
+      <div class="bm-controls">
+        <span>Clic toca · clic derecho pone bandera</span>
+        <span>En el celular: activá <strong>Bandera</strong></span>
+      </div>
+      <button id="btn-play" class="bm-btn bm-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="bm-overlay bm-overlay--hidden" id="overlay-over">
+      <p class="bm-overlay__kicker" id="over-kicker">¡Ganaste!</p>
+      <h2 class="bm-overlay__title bm-overlay__title--sm" id="over-title">¡Campo despejado!</h2>
+      <p class="bm-overlay__score" id="over-text"></p>
+      <p class="bm-overlay__best" id="over-best"></p>
+      <div class="bm-overlay__actions">
+        <button id="btn-retry" class="bm-btn bm-btn--primary" type="button">Reintentar</button>
+        <a class="bm-btn bm-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="buscaminas.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

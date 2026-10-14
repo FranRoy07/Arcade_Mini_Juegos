@@ -20,7 +20,8 @@
 /*Fuente local (letra)*/
 @font-face{
     font-family: 'Departure Mono';
-    src: url(./assets/fonts/DepartureMono-Regular.otf);
+    src: url(./assets/fonts/DepartureMono-Regular.woff2) format('woff2');
+    font-display: swap;
     /*Acá lo que se hizo fue definir una fuente personalizada para el proyecto*/
 }
 

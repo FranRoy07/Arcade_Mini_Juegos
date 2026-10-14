@@ -1,0 +1,104 @@
+:root {
+  --bg: #05070f;
+  --brand: #fb923c;
+  --brand-2: #ff4d6d;
+  --text: #eef1ff;
+  --muted: #93a0c6;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+
+body {
+  background: radial-gradient(900px 500px at 50% -10%, #2a1a0d 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.bo-stage {
+  position: relative;
+  width: min(96vw, 900px);
+  aspect-ratio: 8 / 5;
+  max-height: 92vh;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(251, 146, 60, 0.28);
+  background: #05070f;
+}
+#game { display: block; width: 100%; height: 100%; touch-action: none; cursor: none; }
+
+.bo-hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  pointer-events: none;
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.bo-hud__item b { color: var(--text); font-size: 1rem; margin-left: 4px; }
+.bo-hud__item:first-child b { color: var(--brand); font-size: 1.25rem; }
+
+.bo-pause {
+  margin-left: auto;
+  pointer-events: auto;
+  width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 28, 0.6);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.bo-pause:hover { border-color: var(--brand); background: rgba(251, 146, 60, 0.14); }
+
+.bo-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center;
+  background: radial-gradient(600px 400px at 50% 40%, rgba(9, 14, 32, 0.72), rgba(5, 7, 15, 0.93));
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+.bo-hidden { display: none; }
+
+.bo-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--brand); }
+.bo-overlay__kicker--danger { color: var(--brand-2); }
+.bo-overlay__title {
+  margin: 0; font-size: clamp(2.2rem, 8vw, 3.4rem); font-weight: 900; letter-spacing: 0.06em;
+  background: linear-gradient(120deg, var(--brand), #ffffff, var(--brand-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bo-overlay__title--sm { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+.bo-overlay__text { margin: 0; max-width: 460px; color: var(--muted); line-height: 1.55; font-size: 0.95rem; }
+.bo-overlay__score { margin: 0; font-size: 1.5rem; font-weight: 800; }
+.bo-overlay__score strong { color: var(--brand); }
+.bo-best { margin: 0; color: var(--brand); font-weight: 700; font-size: 0.86rem; }
+
+.bo-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; color: var(--muted); font-size: 0.85rem; }
+.bo-controls span { display: inline-flex; align-items: center; gap: 6px; }
+
+kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); border-bottom-width: 2px; font-family: inherit; font-size: 0.78rem; color: var(--text); }
+
+.bo-overlay__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.bo-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 30px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 0.98rem; font-weight: 800; text-decoration: none; cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.bo-btn--primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #1a0d02; box-shadow: 0 12px 30px rgba(251, 146, 60, 0.3); }
+.bo-btn--primary:hover { transform: translateY(-2px); }
+.bo-btn--ghost { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: var(--text); }
+.bo-btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+@media (max-width: 520px) {
+  .bo-hud { gap: 10px; font-size: 0.72rem; }
+  .bo-hud__item b { font-size: 0.9rem; }
+}

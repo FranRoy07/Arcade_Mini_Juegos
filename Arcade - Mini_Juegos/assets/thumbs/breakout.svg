@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Breakout: paleta, pelota y ladrillos">
+  <defs>
+    <linearGradient id="bo-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1a0d"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <filter id="bo-neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bo-bg)"/>
+
+  <g transform="translate(330,74)">
+    <!-- fila 1 -->
+    <g>
+      <rect x="0" y="0" width="62" height="22" rx="6" fill="#ff4d6d"/>
+      <rect x="70" y="0" width="62" height="22" rx="6" fill="#ff4d6d"/>
+      <rect x="140" y="0" width="62" height="22" rx="6" fill="#ff4d6d"/>
+      <rect x="210" y="0" width="62" height="22" rx="6" fill="#ff4d6d"/>
+    </g>
+    <!-- fila 2 -->
+    <g>
+      <rect x="0" y="30" width="62" height="22" rx="6" fill="#fb923c"/>
+      <rect x="70" y="30" width="62" height="22" rx="6" fill="#fb923c"/>
+      <rect x="210" y="30" width="62" height="22" rx="6" fill="#fb923c"/>
+    </g>
+    <!-- fila 3 -->
+    <g>
+      <rect x="70" y="60" width="62" height="22" rx="6" fill="#facc15"/>
+      <rect x="140" y="60" width="62" height="22" rx="6" fill="#facc15"/>
+    </g>
+    <!-- fila 4 -->
+    <g>
+      <rect x="0" y="90" width="62" height="22" rx="6" fill="#34d399"/>
+      <rect x="140" y="90" width="62" height="22" rx="6" fill="#34d399"/>
+      <rect x="210" y="90" width="62" height="22" rx="6" fill="#34d399"/>
+    </g>
+  </g>
+
+  <!-- paleta -->
+  <g filter="url(#bo-neon)">
+    <rect x="400" y="300" width="130" height="16" rx="8" fill="#fb923c"/>
+    <circle cx="470" cy="230" r="10" fill="#ffffff"/>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="3" fill="#fb923c">BREAKOUT</text>
+  <text x="34" y="100" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="19" fill="#93a0c6">Rompe los ladrillos</text>
+</svg>

@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# Cloudflare Pages / Netlify headers
+# Se aplica por patrón, sin solapamientos de "Cache-Control".
+# ---------------------------------------------------------------------------
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# El Service Worker NUNCA debe quedar cacheado, así llega siempre la última versión.
+/sw.js
+  Cache-Control: no-store
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+# Estáticos: caché moderada (los nombres no están hasheados, no usamos "immutable").
+/css/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=604800
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+# Nota: NO se fija caché larga para /games/* porque cada juego contiene HTML
+# mezclado con CSS/JS. Así el HTML y los assets de cada juego usan el caché
+# corto por defecto de Pages, y las actualizaciones llegan sin problemas.
+# La VERSION del Service Worker se encarga de refrescar lo precacheado.

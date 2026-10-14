@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Conecta 4 · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="conecta4.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="c4-stage">
+    <div class="c4-hud">
+      <span class="c4-turn" id="hud-turn">Tu turno</span>
+      <span class="c4-wins" id="hud-wins"></span>
+      <button id="btn-new" class="c4-tool" type="button">Nueva</button>
+      <button id="btn-mute" class="c4-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="c4-board" id="board" role="grid" aria-label="Tablero de Conecta 4"></div>
+
+    <div class="c4-overlay" id="overlay-start">
+      <p class="c4-overlay__kicker">Mini Juegos</p>
+      <h1 class="c4-overlay__title">CONECTA 4</h1>
+      <p class="c4-overlay__text">Alineá cuatro fichas en fila, columna o diagonal antes que la CPU. Tocá una columna para soltar tu ficha.</p>
+      <p class="c4-wins" id="start-wins"></p>
+      <div class="c4-diff">
+        <span>CPU:</span>
+        <button class="c4-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="c4-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="c4-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="c4-controls"><span>Tocá o clic en una columna</span><span><kbd>1</kbd>–<kbd>7</kbd> Elegir columna</span></div>
+      <button id="btn-play" class="c4-btn c4-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="c4-overlay c4-hidden" id="overlay-over">
+      <p class="c4-overlay__kicker c4-overlay__kicker--sm" id="over-kicker">Fin</p>
+      <h2 class="c4-overlay__title c4-overlay__title--sm" id="over-title">¡Ganaste!</h2>
+      <p class="c4-overlay__text" id="over-text"></p>
+      <div class="c4-overlay__actions">
+        <button id="btn-retry" class="c4-btn c4-btn--primary" type="button">Reintentar</button>
+        <a class="c4-btn c4-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="conecta4.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Simón dice: secuencia de colores">
+  <defs>
+    <linearGradient id="sm-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2a3a"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <filter id="sm-neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sm-bg)"/>
+
+  <g transform="translate(360,42)">
+    <g filter="url(#sm-neon)">
+      <rect x="0" y="0" width="118" height="118" rx="20" fill="#22c55e"/>
+      <rect x="128" y="0" width="118" height="118" rx="20" fill="#ef4444"/>
+      <rect x="0" y="128" width="118" height="118" rx="20" fill="#f59e0b"/>
+      <rect x="128" y="128" width="118" height="118" rx="20" fill="#3b82f6" opacity="0.9"/>
+    </g>
+    <rect x="0" y="0" width="118" height="118" rx="20" fill="#fff" opacity="0.35"/>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="4" fill="#22d3ee">SIMÓN</text>
+  <text x="34" y="100" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" fill="#93a0c6">Repetí la secuencia</text>
+</svg>

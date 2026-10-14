@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Conecta 4: fichas rojas y amarillas">
+  <defs>
+    <linearGradient id="c4-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2038"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <linearGradient id="c4-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a49b0"/>
+      <stop offset="1" stop-color="#16307f"/>
+    </linearGradient>
+    <radialGradient id="c4-red" cx="0.34" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ff8fa3"/>
+      <stop offset="1" stop-color="#ff4d6d"/>
+    </radialGradient>
+    <radialGradient id="c4-yel" cx="0.34" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#fff08a"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#c4-bg)"/>
+
+  <g transform="translate(322,54)">
+    <rect x="0" y="0" width="284" height="252" rx="18" fill="url(#c4-panel)"/>
+    <g fill="#0a1020">
+      <!-- 6 filas x 6 columnas visibles -->
+      <g>
+        <circle cx="34" cy="34" r="15"/><circle cx="76" cy="34" r="15"/><circle cx="118" cy="34" r="15"/><circle cx="160" cy="34" r="15"/><circle cx="202" cy="34" r="15"/><circle cx="244" cy="34" r="15"/>
+      </g>
+      <g>
+        <circle cx="34" cy="76" r="15"/><circle cx="76" cy="76" r="15"/><circle cx="118" cy="76" r="15"/><circle cx="160" cy="76" r="15"/><circle cx="202" cy="76" r="15"/><circle cx="244" cy="76" r="15"/>
+      </g>
+      <g>
+        <circle cx="34" cy="118" r="15"/><circle cx="76" cy="118" r="15"/><circle cx="118" cy="118" r="15"/><circle cx="160" cy="118" r="15"/><circle cx="202" cy="118" r="15"/><circle cx="244" cy="118" r="15"/>
+      </g>
+      <g>
+        <circle cx="34" cy="160" r="15"/><circle cx="76" cy="160" r="15"/><circle cx="118" cy="160" r="15"/><circle cx="160" cy="160" r="15"/><circle cx="202" cy="160" r="15"/><circle cx="244" cy="160" r="15"/>
+      </g>
+      <g>
+        <circle cx="34" cy="202" r="15"/><circle cx="76" cy="202" r="15"/><circle cx="118" cy="202" r="15"/><circle cx="160" cy="202" r="15"/><circle cx="202" cy="202" r="15"/><circle cx="244" cy="202" r="15"/>
+      </g>
+      <g>
+        <circle cx="34" cy="244" r="15"/><circle cx="76" cy="244" r="15"/><circle cx="118" cy="244" r="15"/><circle cx="160" cy="244" r="15"/><circle cx="202" cy="244" r="15"/><circle cx="244" cy="244" r="15"/>
+      </g>
+    </g>
+
+    <!-- ficha ganadora: diagonal amarilla en la fila inferior -->
+    <g>
+      <circle cx="34" cy="244" r="14" fill="url(#c4-red)"/>
+      <circle cx="76" cy="244" r="14" fill="url(#c4-red)"/>
+      <circle cx="118" cy="202" r="14" fill="url(#c4-yel)"/>
+      <circle cx="160" cy="160" r="14" fill="url(#c4-yel)"/>
+      <circle cx="202" cy="118" r="14" fill="url(#c4-yel)"/>
+      <circle cx="244" cy="76" r="14" fill="url(#c4-yel)"/>
+      <circle cx="118" cy="244" r="14" fill="url(#c4-red)"/>
+      <circle cx="160" cy="244" r="14" fill="url(#c4-red)"/>
+      <circle cx="244" cy="244" r="14" fill="url(#c4-yel)"/>
+      <circle cx="76" cy="202" r="14" fill="url(#c4-yel)"/>
+    </g>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="2" fill="#facc15">CONECTA 4</text>
+  <text x="34" y="98" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="19" fill="#93a0c6">Alineá cuatro fichas</text>
+</svg>

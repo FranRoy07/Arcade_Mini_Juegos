@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Simón Dice · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="simon.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="sm-stage">
+    <div class="sm-hud">
+      <div class="sm-stat"><span class="sm-stat__label">Nivel</span><span class="sm-stat__value" id="hud-level">0</span></div>
+      <div class="sm-stat"><span class="sm-stat__label">Récord</span><span class="sm-stat__value sm-stat__value--best" id="hud-best">0</span></div>
+      <button id="btn-mute" class="sm-sound" type="button">Sonido: ON</button>
+    </div>
+
+    <p class="sm-status" id="status">&nbsp;</p>
+
+    <div class="sm-grid" id="grid">
+      <button class="sm-pad sm-pad--0" data-pad="0" type="button" aria-label="Color verde"><span>1</span></button>
+      <button class="sm-pad sm-pad--1" data-pad="1" type="button" aria-label="Color rojo"><span>2</span></button>
+      <button class="sm-pad sm-pad--2" data-pad="2" type="button" aria-label="Color amarillo"><span>3</span></button>
+      <button class="sm-pad sm-pad--3" data-pad="3" type="button" aria-label="Color azul"><span>4</span></button>
+    </div>
+
+    <div class="sm-overlay" id="overlay-start">
+      <p class="sm-overlay__kicker">Mini Juegos</p>
+      <h1 class="sm-overlay__title">SIMÓN DICE</h1>
+      <p class="sm-overlay__text">Mirá la secuencia de colores y repetila en el mismo orden. Cada ronda suma un color: ¿hasta dónde llega tu memoria?</p>
+      <div class="sm-controls">
+        <span>Tocá los colores</span>
+        <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> Teclas</span>
+      </div>
+      <button id="btn-play" class="sm-btn sm-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="sm-overlay sm-overlay--hidden" id="overlay-over">
+      <p class="sm-overlay__kicker sm-overlay__kicker--danger">¡Fallaste!</p>
+      <h2 class="sm-overlay__title sm-overlay__title--sm">Fin del juego</h2>
+      <p class="sm-overlay__score">Llegaste al nivel <strong id="final-level">0</strong></p>
+      <p class="sm-overlay__best" id="final-best"></p>
+      <div class="sm-overlay__actions">
+        <button id="btn-retry" class="sm-btn sm-btn--primary" type="button">Reintentar</button>
+        <a class="sm-btn sm-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="simon.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

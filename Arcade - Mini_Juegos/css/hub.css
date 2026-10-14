@@ -510,6 +510,35 @@ body::before {
 
 .hub-sound.is-off { color: var(--muted); }
 
+/* --------------------------- INSTALAR APP -------------------------- */
+.hub-install {
+  position: fixed;
+  top: 58px;
+  right: 14px;
+  z-index: 99999;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(124, 77, 255, 0.18));
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.hub-install:hover,
+.hub-install:focus-visible {
+  border-color: var(--brand);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.3), rgba(124, 77, 255, 0.3));
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.hub-install[hidden] { display: none; }
+
 @media (max-width: 560px) {
   .hero { padding-top: 54px; }
   .grid { grid-template-columns: 1fr; }

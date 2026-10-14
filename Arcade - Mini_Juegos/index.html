@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arcade · Mini Juegos</title>
   <meta name="description" content="Colección de minijuegos: plataformas, runner, memoria, trivia y más. Jugá al instante sin descargas." />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0a1226" />
@@ -13,11 +14,23 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Arcade" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mini Juegos Arcade" />
+  <meta property="og:description" content="Colección de minijuegos: plataformas, runner, memoria, trivia y más. Jugá al instante, incluso sin conexión." />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mini Juegos Arcade" />
+  <meta name="twitter:description" content="Colección de minijuegos para jugar al instante, sin descargas." />
+  <meta name="twitter:image" content="assets/og-image.png" />
   <link rel="stylesheet" href="css/hub.css" />
 </head>
 <body>
 
   <button id="sound-toggle" class="hub-sound" type="button" aria-label="Activar o silenciar el sonido">Sonido: ON</button>
+  <button id="install-btn" class="hub-install" type="button" hidden>Instalar app</button>
 
   <header class="hero">
     <img class="hero__logo" src="assets/favicon.svg" alt="Logo de Mini Juegos Arcade" width="96" height="96" />

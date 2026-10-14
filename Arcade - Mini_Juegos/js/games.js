@@ -117,7 +117,7 @@ window.GAMES = [
   {
     id: "tateti",
     title: "Tres en Raya",
-    description: "El clásico tateti contra la CPU en dos dificultades. Con marcador de victorias, derrotas y empates.",
+    description: "El clásico tateti contra la CPU en tres dificultades. Con marcador de victorias, derrotas y empates.",
     thumb: "assets/thumbs/tateti.svg",
     icon: "X",
     path: "games/tateti/index.html",
@@ -125,6 +125,54 @@ window.GAMES = [
     category: "Tablero",
     accent: "#3b82f6",
     best: { key: "tateti_wins", label: "Victorias" }
+  },
+  {
+    id: "simon",
+    title: "Simón Dice",
+    description: "Mirá la secuencia de colores y repetila en el mismo orden. Cada ronda suma un color: ¿hasta dónde llega tu memoria?",
+    thumb: "assets/thumbs/simon.svg",
+    icon: "◆",
+    path: "games/simon/index.html",
+    tags: ["Memoria", "Reflejos", "Colores"],
+    category: "Memoria",
+    accent: "#22d3ee",
+    best: { key: "simon_best", label: "Mejor nivel" }
+  },
+  {
+    id: "buscaminas",
+    title: "Buscaminas",
+    description: "Despejá el tablero sin pisar una mina. Los números indican las minas vecinas: usá la lógica y las banderas para ganar en el menor tiempo.",
+    thumb: "assets/thumbs/buscaminas.svg",
+    icon: "✦",
+    path: "games/buscaminas/index.html",
+    tags: ["Puzzle", "Lógica", "Clásico"],
+    category: "Puzzle",
+    accent: "#60a5fa",
+    best: { key: "buscaminas_best", label: "Mejor tiempo", suffix: " s" }
+  },
+  {
+    id: "breakout",
+    title: "Breakout",
+    description: "Rebota la pelota con la paleta y destruí todos los ladrillos. Cada nivel acelera: ¿cuánto aguantás con tres vidas?",
+    thumb: "assets/thumbs/breakout.svg",
+    icon: "▲",
+    path: "games/breakout/index.html",
+    tags: ["Arcade", "Habilidad", "Clásico"],
+    category: "Arcade",
+    accent: "#fb923c",
+    best: { key: "breakout_best", label: "Récord" }
+  },
+  {
+    id: "conecta4",
+    title: "Conecta 4",
+    description: "Alineá cuatro fichas en fila, columna o diagonal antes que la CPU. Tres niveles de dificultad para desafiar a la máquina.",
+    thumb: "assets/thumbs/conecta4.svg",
+    icon: "●",
+    path: "games/conecta4/index.html",
+    tags: ["Tablero", "Estrategia", "Clásico"],
+    category: "Tablero",
+    accent: "#facc15",
+    best: { key: "conecta4_wins", label: "Victorias" }
   },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */

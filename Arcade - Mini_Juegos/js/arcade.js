@@ -127,19 +127,162 @@
     pop: function () { tone(300, 0.07, "triangle", 0.06); }
   };
 
+  // ------------------------------ Toast ------------------------------
+  // Aviso flotante reutilizable (offline listo, nueva versión, instalado...).
+  // Inyecta sus estilos una sola vez para no tocar el CSS de cada página.
+  function injectUiStyles() {
+    if (document.getElementById("arcade-ui-style")) return;
+    var s = document.createElement("style");
+    s.id = "arcade-ui-style";
+    s.textContent =
+      ".arcade-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);" +
+      "z-index:2147483000;display:flex;align-items:center;gap:14px;max-width:min(92vw,440px);" +
+      "padding:12px 16px;border-radius:14px;background:#0e1326;color:#eef1ff;" +
+      "border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 40px rgba(0,0,0,.5);" +
+      'font:600 14px/1.3 system-ui,"Segoe UI",Roboto,Arial,sans-serif;opacity:0;' +
+      "pointer-events:none;transition:opacity .3s ease,transform .3s ease}" +
+      ".arcade-toast.is-show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}" +
+      ".arcade-toast__msg{flex:1 1 auto}" +
+      ".arcade-toast__action{flex:0 0 auto;border:0;border-radius:9px;padding:8px 13px;" +
+      "background:#00e5ff;color:#04121a;font:700 13px/1 system-ui,sans-serif;cursor:pointer}" +
+      ".arcade-toast__action:hover{filter:brightness(1.08)}" +
+      "@media (prefers-reduced-motion: reduce){.arcade-toast{transition:none}}";
+    document.head.appendChild(s);
+  }
+
+  Arcade.toast = function (message, opts) {
+    opts = opts || {};
+    try {
+      injectUiStyles();
+      var el = document.createElement("div");
+      el.className = "arcade-toast";
+      el.setAttribute("role", "status");
+
+      var msg = document.createElement("span");
+      msg.className = "arcade-toast__msg";
+      msg.textContent = message;
+      el.appendChild(msg);
+
+      var closed = false;
+      function close() {
+        if (closed) return;
+        closed = true;
+        el.classList.remove("is-show");
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 320);
+      }
+
+      if (opts.actionLabel) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "arcade-toast__action";
+        b.textContent = opts.actionLabel;
+        b.addEventListener("click", function () {
+          if (typeof opts.onAction === "function") { try { opts.onAction(); } catch (e) {} }
+          close();
+        });
+        el.appendChild(b);
+      }
+
+      document.body.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add("is-show"); });
+
+      var dur = opts.duration === undefined ? 3200 : opts.duration;
+      if (dur > 0) setTimeout(close, dur);
+      return close;
+    } catch (e) { return function () {}; }
+  };
+
   window.Arcade = Arcade;
 
   // ------------------------------ PWA --------------------------------
-  // Registra el service worker para uso offline e instalación como app.
+  // Registra el service worker (offline + instalación) y da feedback al usuario.
   // Solo aplica servido por http/https (en file:// no está disponible).
-  (function registerServiceWorker() {
+  (function pwa() {
     try {
+      initInstall();
+
       if (!("serviceWorker" in navigator)) return;
       if (location.protocol !== "http:" && location.protocol !== "https:") return;
       var script = document.currentScript;
       if (!script || !script.src) return;
       var swUrl = new URL("../sw.js", script.src);
-      navigator.serviceWorker.register(swUrl.href).catch(function () { /* noop */ });
+
+      var noticeShown = false;
+      function offlineReady() {
+        if (noticeShown) return;
+        noticeShown = true;
+        try {
+          if (sessionStorage.getItem("arcade_offline_notice") === "1") return;
+          sessionStorage.setItem("arcade_offline_notice", "1");
+        } catch (e) {}
+        Arcade.toast("Listo para usar sin conexión", { duration: 3000 });
+      }
+
+      function promptReload() {
+        Arcade.toast("Nueva versión disponible", {
+          actionLabel: "Recargar",
+          duration: 0,
+          onAction: function () { location.reload(); }
+        });
+      }
+
+      function watchUpdates(reg) {
+        if (reg.waiting && navigator.serviceWorker.controller) promptReload();
+        reg.addEventListener("updatefound", function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", function () {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) promptReload();
+          });
+        });
+      }
+
+      navigator.serviceWorker.register(swUrl.href).then(function (reg) {
+        watchUpdates(reg);
+        navigator.serviceWorker.ready.then(offlineReady).catch(function () {});
+      }).catch(function () { /* noop */ });
     } catch (e) { /* noop */ }
   })();
+
+  // ------------------------- Botón "Instalar app" --------------------
+  // Solo se muestra si el navegador dispara beforeinstallprompt (no en iOS).
+  function initInstall() {
+    var btn = document.getElementById("install-btn");
+    if (!btn) return;
+
+    function isStandalone() {
+      try {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true;
+      } catch (e) { return false; }
+    }
+
+    if (isStandalone()) { btn.hidden = true; return; }
+
+    var deferred = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+
+    btn.addEventListener("click", function () {
+      if (!deferred) {
+        Arcade.toast("Para instalar, usá el menú del navegador", { duration: 3500 });
+        return;
+      }
+      deferred.prompt();
+      deferred.userChoice.then(function () {
+        deferred = null;
+        btn.hidden = true;
+      }).catch(function () {});
+    });
+
+    window.addEventListener("appinstalled", function () {
+      btn.hidden = true;
+      Arcade.toast("¡App instalada!", { duration: 3000 });
+    });
+  }
 })();

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Buscaminas: tablero con minas y banderas">
+  <defs>
+    <linearGradient id="bm-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14213f"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <filter id="bm-neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bm-bg)"/>
+
+  <g transform="translate(330,40)">
+    <g>
+      <rect x="0" y="0" width="272" height="272" rx="16" fill="#0a0f1c"/>
+      <g fill="#2a3358">
+        <rect x="14" y="14" width="44" height="44" rx="7"/><rect x="62" y="14" width="44" height="44" rx="7"/><rect x="110" y="14" width="44" height="44" rx="7"/><rect x="158" y="14" width="44" height="44" rx="7"/><rect x="206" y="14" width="52" height="44" rx="7"/>
+        <rect x="14" y="62" width="44" height="44" rx="7"/><rect x="110" y="62" width="44" height="44" rx="7"/><rect x="206" y="62" width="52" height="44" rx="7"/>
+        <rect x="14" y="110" width="44" height="44" rx="7"/><rect x="62" y="110" width="44" height="44" rx="7"/><rect x="158" y="110" width="44" height="44" rx="7"/>
+        <rect x="14" y="158" width="44" height="44" rx="7"/><rect x="110" y="158" width="44" height="44" rx="7"/><rect x="206" y="158" width="52" height="44" rx="7"/>
+        <rect x="62" y="206" width="44" height="44" rx="7"/><rect x="110" y="206" width="44" height="44" rx="7"/><rect x="158" y="206" width="44" height="44" rx="7"/>
+      </g>
+      <!-- casillas abiertas con números -->
+      <g fill="#0e1424">
+        <rect x="62" y="62" width="44" height="44" rx="7"/><rect x="158" y="62" width="44" height="44" rx="7"/>
+        <rect x="206" y="110" width="52" height="44" rx="7"/>
+        <rect x="62" y="158" width="44" height="44" rx="7"/><rect x="158" y="158" width="44" height="44" rx="7"/>
+        <rect x="14" y="206" width="44" height="44" rx="7"/><rect x="206" y="206" width="52" height="44" rx="7"/>
+      </g>
+      <g font-family="'Segoe UI', system-ui, Arial, sans-serif" font-weight="800" font-size="26" text-anchor="middle">
+        <text x="84" y="92" fill="#60a5fa">1</text>
+        <text x="180" y="92" fill="#34d399">2</text>
+        <text x="232" y="140" fill="#f87171">3</text>
+        <text x="84" y="188" fill="#a78bfa">4</text>
+        <text x="180" y="188" fill="#60a5fa">1</text>
+        <text x="36" y="236" fill="#34d399">2</text>
+        <text x="232" y="236" fill="#fb923c">5</text>
+      </g>
+    </g>
+    <!-- mina -->
+    <g filter="url(#bm-neon)">
+      <circle cx="232" cy="36" r="13" fill="#ff4d6d"/>
+      <g stroke="#ff4d6d" stroke-width="4" stroke-linecap="round">
+        <path d="M232 16 V56 M212 36 H252 M218 22 L246 50 M246 22 L218 50"/>
+      </g>
+    </g>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="3" fill="#60a5fa">BUSCAMINAS</text>
+  <text x="34" y="98" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="19" fill="#93a0c6">Esquivá las minas</text>
+</svg>
