@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mini Juegos — arcade">
+  <defs>
+    <linearGradient id="fav-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1226"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <linearGradient id="fav-pad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset="1" stop-color="#7c4dff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="15" fill="url(#fav-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="url(#fav-pad)" stroke-width="2" opacity="0.55"/>
+
+  <!-- gamepad -->
+  <rect x="12" y="24" width="40" height="19" rx="9.5" fill="url(#fav-pad)"/>
+  <circle cx="17.5" cy="33.5" r="4.2" fill="#0a1226"/>
+  <circle cx="23" cy="33.5" r="1.9" fill="#0a1226"/>
+  <path d="M19.7 30.2 h3.2 M21.3 28.6 v3.2" stroke="#0a1226" stroke-width="1.6" stroke-linecap="round" opacity="0"/>
+  <circle cx="45.5" cy="33.5" r="2.4" fill="#ffd166"/>
+  <circle cx="40.5" cy="33.5" r="2.4" fill="#ff4d8d"/>
+
+  <!-- estrella -->
+  <path d="M32 12 l2.7 5.6 6.1 0.9 -4.4 4.3 1 6.1 -5.4-2.9 -5.4 2.9 1-6.1 -4.4-4.3 6.1-0.9 z" fill="#ffd166"/>
+</svg>

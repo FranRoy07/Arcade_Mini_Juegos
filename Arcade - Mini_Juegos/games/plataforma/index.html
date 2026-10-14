@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Caza Estrellas · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="plataforma.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="pr-stage">
+    <div id="game-canvas" class="pr-canvas"></div>
+
+    <!-- HUD -->
+    <div class="pr-hud" id="hud">
+      <div class="pr-stat">
+        <span class="pr-stat__label">Puntaje</span>
+        <span class="pr-stat__value" id="hud-score">0</span>
+      </div>
+      <div class="pr-stat">
+        <span class="pr-stat__label">Récord</span>
+        <span class="pr-stat__value pr-stat__value--best" id="hud-best">0</span>
+      </div>
+      <div class="pr-stat pr-stat--center">
+        <span class="pr-stat__label">Ronda</span>
+        <span class="pr-stat__value" id="hud-round">1</span>
+      </div>
+      <div class="pr-stat">
+        <span class="pr-stat__label">Combo</span>
+        <span class="pr-stat__value pr-stat__value--mult" id="hud-mult">x1</span>
+      </div>
+      <div class="pr-stat">
+        <span class="pr-stat__label">Vidas</span>
+        <span class="pr-hearts" id="hud-lives"></span>
+      </div>
+      <div class="pr-time">
+        <span class="pr-stat__label">Tiempo</span>
+        <div class="pr-time__row">
+          <span class="pr-stat__value" id="hud-time">30</span>
+          <div class="pr-time__track"><div class="pr-time__fill" id="hud-timefill"></div></div>
+        </div>
+      </div>
+      <button id="btn-pause" class="pr-pause" type="button" aria-label="Pausa">II</button>
+    </div>
+
+    <div class="pr-power" id="hud-power"></div>
+
+    <!-- Pantalla de inicio -->
+    <div class="pr-overlay" id="overlay-start">
+      <p class="pr-overlay__kicker">Minijuego</p>
+      <h1 class="pr-overlay__title">Caza Estrellas</h1>
+      <p class="pr-overlay__text">Recolectá todas las estrellas de cada ronda y esquivá las bombas. Tenés 3 vidas. Atrapá power-ups: reloj (+tiempo), escudo e imán. ¡La estrella dorada vale mucho más!</p>
+      <div class="pr-controls">
+        <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Moverse</span>
+        <span><kbd>&uarr;</kbd><kbd>Espacio</kbd> Saltar (mantené = más alto)</span>
+        <span><kbd>P</kbd><kbd>Esc</kbd> Pausa</span>
+      </div>
+      <button id="btn-play" class="pr-btn pr-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <!-- Pausa -->
+    <div class="pr-overlay pr-hidden" id="overlay-pause">
+      <p class="pr-overlay__kicker">Pausa</p>
+      <h2 class="pr-overlay__title pr-overlay__title--sm">Pausado</h2>
+      <div class="pr-overlay__actions">
+        <button id="btn-resume" class="pr-btn pr-btn--primary" type="button">Reanudar</button>
+        <a class="pr-btn pr-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div class="pr-overlay pr-hidden" id="overlay-over">
+      <p class="pr-overlay__kicker pr-overlay__kicker--danger" id="over-kicker">Game Over</p>
+      <h2 class="pr-overlay__title pr-overlay__title--sm" id="over-title">Te atraparon</h2>
+      <p class="pr-overlay__score">Puntaje: <strong id="over-score">0</strong></p>
+      <p class="pr-overlay__best" id="over-best"></p>
+      <div class="pr-overlay__actions">
+        <button id="btn-retry" class="pr-btn pr-btn--primary" type="button">Reintentar</button>
+        <a class="pr-btn pr-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <!-- Controles táctiles -->
+    <div class="pr-touch">
+      <div class="pr-touch__side">
+        <button class="pr-touch__btn" data-dir="left" type="button" aria-label="Izquierda">&larr;</button>
+        <button class="pr-touch__btn" data-dir="right" type="button" aria-label="Derecha">&rarr;</button>
+      </div>
+      <button class="pr-touch__btn pr-touch__btn--jump" data-dir="up" type="button" aria-label="Saltar">SALTAR</button>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="src/phaser.min.js"></script>
+  <script src="src/plataforma.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+/* =====================================================================
+   CONFIGURACIÓN DE JUEGOS DEL ARCADE
+   ---------------------------------------------------------------------
+   Para AGREGAR un minijuego nuevo solo hay que añadir un objeto acá.
+   El Hub lee este array y dibuja las tarjetas automáticamente.
+   No hace falta tocar el HTML.
+
+   Campos:
+     id          -> identificador único
+     title       -> nombre visible
+     description -> texto corto de la tarjeta
+     thumb       -> ruta a la miniatura (o null para usar 'icon')
+     icon        -> glifo de respaldo si no hay thumb
+     path        -> ruta al index.html del juego (null si es "próximamente")
+     tags        -> etiquetas para el buscador
+     category    -> categoría principal (para los chips de filtro del Hub)
+     accent      -> color de acento de la tarjeta
+     best        -> récord opcional { key, label, suffix } para mostrar en la tarjeta
+     coming      -> true = tarjeta "Próximamente" (deshabilitada)
+   ===================================================================== */
+
+window.GAMES = [
+  {
+    id: "plataforma",
+    title: "Caza Estrellas",
+    description: "Plataformas 2D: recolectá estrellas, esquivá bombas y subí de ronda antes de que termine el tiempo.",
+    thumb: "assets/thumbs/plataforma.jpg",
+    icon: "★",
+    path: "games/plataforma/index.html",
+    tags: ["Plataforma", "Arcade", "Phaser"],
+    category: "Plataformas",
+    accent: "#00e5ff",
+    best: { key: "plataforma_best", label: "Récord" }
+  },
+  {
+    id: "stickrun",
+    title: "Stickrun",
+    description: "Huye del toro sin parar. Saltá y agachate para esquivar obstáculos. Si te alcanza, se terminó.",
+    thumb: "assets/thumbs/stickrun.svg",
+    icon: "▶",
+    path: "games/stickrun/index.html",
+    tags: ["Runner", "Reflejos", "Toro"],
+    category: "Runner",
+    accent: "#06d6a0",
+    best: { key: "stickrun_best", label: "Récord", suffix: " m" }
+  },
+  {
+    id: "memoria",
+    title: "Juego de Memoria",
+    description: "Encontrá todos los pares. Dos modos: números y imágenes con efectos de sonido.",
+    thumb: "assets/thumbs/memoria.png",
+    icon: "◈",
+    path: "games/memoria/index.html",
+    tags: ["Memoria", "Puzzle", "Parejas"],
+    category: "Memoria",
+    accent: "#ff4d8d"
+  },
+  {
+    id: "trivia",
+    title: "Preguntas y Respuestas",
+    description: "Elegí un tema y poné a prueba tu conocimiento respondiendo la trivia.",
+    thumb: "assets/thumbs/trivia.png",
+    icon: "?",
+    path: "games/trivia/index.html",
+    tags: ["Trivia", "Quiz", "Cultura"],
+    category: "Trivia",
+    accent: "#7c4dff"
+  },
+  {
+    id: "snake",
+    title: "Snake",
+    description: "Comé, crecé y no choques contra tu cola. El clásico con velocidad creciente y récord guardado.",
+    thumb: "assets/thumbs/snake.svg",
+    icon: "~",
+    path: "games/snake/index.html",
+    tags: ["Clásico", "Reflejos", "Arcade"],
+    category: "Arcade",
+    accent: "#16c784",
+    best: { key: "snake_best", label: "Récord" }
+  },
+  {
+    id: "atrapa",
+    title: "Atrapa al Topo",
+    description: "Golpeá los topos antes de que se escondan. Esquivá las bombas y cazá los dorados. 30 segundos.",
+    thumb: "assets/thumbs/atrapa.svg",
+    icon: "o",
+    path: "games/atrapa/index.html",
+    tags: ["Reflejos", "Arcade", "Rapidito"],
+    category: "Arcade",
+    accent: "#a855f7",
+    best: { key: "atrapa_best", label: "Récord" }
+  },
+  {
+    id: "pong",
+    title: "Pong",
+    description: "El clásico Pong: 1 jugador contra la CPU o 2 jugadores en el mismo teclado. Primero a 7.",
+    thumb: "assets/thumbs/pong.svg",
+    icon: "|",
+    path: "games/pong/index.html",
+    tags: ["Clásico", "Deportes", "2 Jugadores"],
+    category: "Deportes",
+    accent: "#f472b6",
+    best: { key: "pong_wins", label: "Victorias" }
+  },
+  {
+    id: "2048",
+    title: "2048",
+    description: "Deslizá las fichas, uní números iguales y llegá a 2048. Con récord y deshacer.",
+    thumb: "assets/thumbs/2048.svg",
+    icon: "2",
+    path: "games/2048/index.html",
+    tags: ["Puzzle", "Números", "Estrategia"],
+    category: "Puzzle",
+    accent: "#ffb703",
+    best: { key: "g2048_best", label: "Récord" }
+  },
+  {
+    id: "tateti",
+    title: "Tres en Raya",
+    description: "El clásico tateti contra la CPU en dos dificultades. Con marcador de victorias, derrotas y empates.",
+    thumb: "assets/thumbs/tateti.svg",
+    icon: "X",
+    path: "games/tateti/index.html",
+    tags: ["Clásico", "Tablero", "CPU"],
+    category: "Tablero",
+    accent: "#3b82f6",
+    best: { key: "tateti_wins", label: "Victorias" }
+  },
+
+  /* ---------------------- PRÓXIMAMENTE ---------------------- */
+  /* Tarjeta única al final del Hub. Cuando agregues un juego real,
+     sumalo arriba (sin 'coming') y esta tarjeta sigue como teaser. */
+  {
+    id: "proximamente",
+    title: "Más juegos en camino",
+    description: "Estamos cocinando nuevas ideas para el arcade. Volvé pronto para descubrirlas.",
+    thumb: null,
+    icon: "+",
+    path: null,
+    tags: ["Próximamente"],
+    accent: "#ff8c42",
+    coming: true
+  }
+];

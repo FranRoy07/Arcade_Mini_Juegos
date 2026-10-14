@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Stickrun · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/thumbs/stickrun.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="stickrun.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="sr-stage">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- HUD -->
+    <div class="sr-hud">
+      <div class="sr-stat">
+        <span class="sr-stat__label">Distancia</span>
+        <span class="sr-stat__value" id="hud-distance">0 m</span>
+      </div>
+      <div class="sr-stat">
+        <span class="sr-stat__label">Monedas</span>
+        <span class="sr-stat__value sr-stat__value--coin" id="hud-coins">0</span>
+      </div>
+      <div class="sr-speed">
+        <span class="sr-speed__label">Velocidad</span>
+        <div class="sr-speed__track"><div id="speed-fill" class="sr-speed__fill"></div></div>
+      </div>
+      <div class="sr-gap">
+        <span class="sr-gap__label"><span id="hud-biome">Sabana</span> · Ventaja</span>
+        <div class="sr-gap__track"><div id="gap-fill" class="sr-gap__fill"></div></div>
+      </div>
+      <button id="btn-mute" class="sr-sound" type="button" aria-label="Activar o silenciar sonido">Sonido: ON</button>
+      <button id="btn-pause" class="sr-sound" type="button" aria-label="Pausa">II</button>
+    </div>
+
+    <!-- Pantalla de inicio -->
+    <div class="sr-overlay" id="overlay-start">
+      <p class="sr-overlay__kicker">Mini Juegos</p>
+      <h1 class="sr-overlay__title">STICKRUN</h1>
+      <p class="sr-overlay__text">Un toro te persigue sin descanso. Corré, saltá y agachate para esquivar todo. Juntá monedas y limpiá obstáculos para alejarlo: cada choque lo acerca al acecho.</p>
+      <div class="sr-controls">
+        <span><kbd>&rarr;</kbd><kbd>D</kbd> Correr (más rápido)</span>
+        <span><kbd>&larr;</kbd><kbd>A</kbd> Frenar</span>
+        <span><kbd>&uarr;</kbd><kbd>Espacio</kbd> Saltar (mantené = más alto)</span>
+        <span><kbd>&darr;</kbd> Agacharse</span>
+        <span><kbd>P</kbd><kbd>Esc</kbd> Pausa</span>
+      </div>
+      <button id="btn-play" class="sr-btn sr-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <!-- Pausa -->
+    <div class="sr-overlay sr-overlay--hidden" id="overlay-pause">
+      <p class="sr-overlay__kicker">Pausa</p>
+      <h2 class="sr-overlay__title sr-overlay__title--sm">Tomate un respiro</h2>
+      <div class="sr-overlay__actions">
+        <button id="btn-resume" class="sr-btn sr-btn--primary" type="button">Reanudar</button>
+        <a class="sr-btn sr-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div class="sr-overlay sr-overlay--hidden" id="overlay-over">
+      <p class="sr-overlay__kicker sr-overlay__kicker--danger" id="over-kicker">¡Te atrapó el toro!</p>
+      <h2 class="sr-overlay__title sr-overlay__title--sm">Fin del recorrido</h2>
+      <p class="sr-overlay__score">Distancia: <strong id="final-distance">0 m</strong> · Monedas: <strong id="final-coins">0</strong></p>
+      <p class="sr-overlay__best" id="final-best"></p>
+      <div class="sr-overlay__actions">
+        <button id="btn-retry" class="sr-btn sr-btn--primary" type="button">Reintentar</button>
+        <a class="sr-btn sr-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <!-- Controles táctiles -->
+    <div class="sr-touch">
+      <div class="sr-touch__cluster">
+        <button id="btn-brake" class="sr-touch__btn sr-touch__btn--brake" type="button">FRENAR</button>
+        <button id="btn-run" class="sr-touch__btn sr-touch__btn--run" type="button">CORRER</button>
+      </div>
+      <div class="sr-touch__cluster">
+        <button id="btn-duck" class="sr-touch__btn" type="button">AGACHAR</button>
+        <button id="btn-jump" class="sr-touch__btn sr-touch__btn--jump" type="button">SALTAR</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="stickrun.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

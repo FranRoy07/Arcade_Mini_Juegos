@@ -1,0 +1,51 @@
+{
+  "name": "Mini Juegos Arcade",
+  "short_name": "Arcade",
+  "description": "Colección de minijuegos: plataformas, runner, memoria, trivia y más. Jugá al instante, incluso sin conexión.",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["games", "entertainment"],
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#0a1226",
+  "background_color": "#05070f",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Stickrun",
+      "short_name": "Stickrun",
+      "description": "Runner endless: huí del toro.",
+      "url": "./games/stickrun/index.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Atrapa al Topo",
+      "short_name": "Atrapa",
+      "description": "Reflejos: golpeá los topos.",
+      "url": "./games/atrapa/index.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Pong",
+      "short_name": "Pong",
+      "description": "El clásico Pong.",
+      "url": "./games/pong/index.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Snake",
+      "short_name": "Snake",
+      "description": "Comé, crecé, no choques.",
+      "url": "./games/snake/index.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

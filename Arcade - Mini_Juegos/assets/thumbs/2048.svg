@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="2048: fichas de números">
+  <defs>
+    <linearGradient id="g-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33230d"/>
+      <stop offset="1" stop-color="#120c05"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#g-bg)"/>
+
+  <g transform="translate(220,52)">
+    <rect x="0" y="0" width="260" height="260" rx="16" fill="#2a1e10"/>
+    <g font-family="'Segoe UI', system-ui, Arial, sans-serif" font-weight="900" text-anchor="middle">
+      <!-- fila 1 -->
+      <rect x="12" y="12" width="56" height="56" rx="10" fill="#eee4da"/><text x="40" y="50" font-size="30" fill="#2a1a00">2</text>
+      <rect x="76" y="12" width="56" height="56" rx="10" fill="#ede0c8"/><text x="104" y="50" font-size="30" fill="#2a1a00">4</text>
+      <rect x="140" y="12" width="56" height="56" rx="10" fill="#f2b179"/><text x="168" y="50" font-size="30" fill="#fff">8</text>
+      <rect x="204" y="12" width="44" height="56" rx="10" fill="#f59563"/><text x="226" y="50" font-size="26" fill="#fff">16</text>
+      <!-- fila 2 -->
+      <rect x="12" y="76" width="56" height="56" rx="10" fill="#f67c5f"/><text x="40" y="114" font-size="30" fill="#fff">32</text>
+      <rect x="76" y="76" width="56" height="56" rx="10" fill="#f65e3b"/><text x="104" y="114" font-size="30" fill="#fff">64</text>
+      <rect x="140" y="76" width="120" height="56" rx="10" fill="#edcf72"/><text x="200" y="112" font-size="30" fill="#fff">128</text>
+      <!-- fila 3 -->
+      <rect x="12" y="140" width="120" height="56" rx="10" fill="#edc850"/><text x="72" y="178" font-size="30" fill="#fff">256</text>
+      <rect x="140" y="140" width="120" height="56" rx="10" fill="#edc53f"/><text x="200" y="178" font-size="30" fill="#fff">512</text>
+      <!-- fila 4 -->
+      <rect x="12" y="204" width="248" height="44" rx="10" fill="#edc22e"/><text x="136" y="236" font-size="28" fill="#fff">2048</text>
+    </g>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="4" fill="#ffb703">2048</text>
+</svg>

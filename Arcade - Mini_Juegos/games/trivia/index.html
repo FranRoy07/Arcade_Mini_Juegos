@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./assets/icon/idea.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <meta name="theme-color" content="#0a1226">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Arcade">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="./trivia.css">
+    <link rel="stylesheet" href="../../css/volver.css">
+    <title>Preguntas y Respuestas · Mini Juegos</title>
+    <style>section { padding: 60px 16px 0; }</style>
+</head>
+<body>
+    <nav class="mg-nav">
+        <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+        <a class="mg-back" href="../../index.html">&larr; Menú</a>
+    </nav>
+
+    <section>
+        <div id="question-container">
+            <h2 class="question">Seleccione el tema:</h2>
+        </div>
+
+        <div id="option-container"></div>
+
+        <div id="result-container"></div>
+    </section>
+
+    <script src="./questions-and-answers.js"></script>
+    <script src="./trivia.js"></script>
+    <script src="../../js/nav.js"></script>
+</body>
+</html>

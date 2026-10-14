@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Snake · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="snake.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="sk-stage">
+    <canvas id="game" width="480" height="480"></canvas>
+
+    <div class="sk-hud">
+      <div class="sk-stat"><span class="sk-stat__label">Puntos</span><span class="sk-stat__value" id="hud-score">0</span></div>
+      <div class="sk-stat"><span class="sk-stat__label">Récord</span><span class="sk-stat__value sk-stat__value--best" id="hud-best">0</span></div>
+      <div class="sk-stat"><span class="sk-stat__label">Dificultad</span><span class="sk-stat__value" id="hud-diff">Normal</span></div>
+      <button id="btn-mute" class="sk-sound" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="sk-overlay" id="overlay-start">
+      <p class="sk-overlay__kicker">Mini Juegos</p>
+      <h1 class="sk-overlay__title">SNAKE</h1>
+      <p class="sk-overlay__text">Comé los puntos y crecé sin chocar contra los bordes ni contra tu propia cola. En Normal y Difícil aparece una serpiente enemiga que te persigue.</p>
+      <div class="sk-diff">
+        <span>Dificultad:</span>
+        <button class="sk-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="sk-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="sk-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="sk-walls">
+        <button id="btn-walls" class="sk-walls__btn" type="button">Muros: ON</button>
+      </div>
+      <div class="sk-controls"><span><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Mover</span><span><kbd>P</kbd> Pausa</span></div>
+      <button id="btn-play" class="sk-btn sk-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="sk-overlay sk-overlay--hidden" id="overlay-pause">
+      <p class="sk-overlay__kicker">Pausa</p>
+      <h2 class="sk-overlay__title sk-overlay__title--sm">Pausado</h2>
+      <div class="sk-overlay__actions">
+        <button id="btn-resume" class="sk-btn sk-btn--primary" type="button">Reanudar</button>
+        <a class="sk-btn sk-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="sk-overlay sk-overlay--hidden" id="overlay-over">
+      <p class="sk-overlay__kicker sk-overlay__kicker--danger" id="over-kicker">¡Chocaste!</p>
+      <h2 class="sk-overlay__title sk-overlay__title--sm">Fin del juego</h2>
+      <p class="sk-overlay__score">Puntos: <strong id="final-score">0</strong></p>
+      <p class="sk-overlay__best" id="final-best"></p>
+      <div class="sk-overlay__actions">
+        <button id="btn-retry" class="sk-btn sk-btn--primary" type="button">Reintentar</button>
+        <a class="sk-btn sk-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="sk-touch">
+      <div class="sk-touch__pad">
+        <button class="sk-touch__btn" data-dir="up" type="button" aria-label="Arriba">&uarr;</button>
+        <div class="sk-touch__row">
+          <button class="sk-touch__btn" data-dir="left" type="button" aria-label="Izquierda">&larr;</button>
+          <button class="sk-touch__btn" data-dir="down" type="button" aria-label="Abajo">&darr;</button>
+          <button class="sk-touch__btn" data-dir="right" type="button" aria-label="Derecha">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="snake.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade · Mini Juegos</title>
+  <meta name="description" content="Colección de minijuegos: plataformas, runner, memoria, trivia y más. Jugá al instante sin descargas." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a1226" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arcade" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/hub.css" />
+</head>
+<body>
+
+  <button id="sound-toggle" class="hub-sound" type="button" aria-label="Activar o silenciar el sonido">Sonido: ON</button>
+
+  <header class="hero">
+    <img class="hero__logo" src="assets/favicon.svg" alt="Logo de Mini Juegos Arcade" width="96" height="96" />
+    <span class="hero__kicker">Mini Juegos</span>
+    <h1 class="hero__title">ARCADE</h1>
+    <p class="hero__subtitle">
+      Tu rincón de minijuegos para jugar al instante, sin descargas.
+      Elegí una tarjeta y a jugar.
+    </p>
+    <div class="search">
+      <span class="search__icon" aria-hidden="true">&#9906;</span>
+      <input id="search" class="search__input" type="search" placeholder="Buscar juego o categoría..." autocomplete="off" />
+      <button id="search-clear" class="search__clear" type="button" aria-label="Limpiar búsqueda" hidden>&times;</button>
+    </div>
+  </header>
+
+  <section class="wrap wrap--recent" id="recent-wrap" aria-label="Seguí jugando" hidden>
+    <div class="section-head">
+      <h2>Seguí jugando</h2>
+      <span>Tus últimos juegos</span>
+    </div>
+    <section id="recent-grid" class="grid"></section>
+  </section>
+
+  <main class="wrap">
+    <div class="section-head">
+      <h2>Jugar ahora</h2>
+      <span aria-live="polite"><strong id="games-count">0</strong> juegos disponibles</span>
+    </div>
+
+    <div class="toolbar">
+      <div id="filters" class="filters" role="group" aria-label="Filtrar por categoría"></div>
+      <div class="sort" role="group" aria-label="Ordenar juegos">
+        <span class="sort__label">Ordenar</span>
+        <div id="sort" class="segmented">
+          <button type="button" class="seg is-active" data-sort="featured">Destacados</button>
+          <button type="button" class="seg" data-sort="az">A - Z</button>
+          <button type="button" class="seg" data-sort="category">Categoría</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="games-grid" class="grid" aria-label="Lista de juegos"></section>
+    <p id="empty-msg" class="empty" hidden>No se encontraron juegos con ese criterio.</p>
+  </main>
+
+  <section class="wrap wrap--soon" aria-label="Próximamente">
+    <div class="section-head">
+      <h2>Próximamente</h2>
+      <span>El arcade sigue creciendo</span>
+    </div>
+    <section id="soon-grid" class="grid grid--single"></section>
+  </section>
+
+  <footer class="footer">
+    Hecho con HTML, CSS y JavaScript · Mini Juegos Arcade
+  </footer>
+
+  <script src="js/arcade.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/hub.js"></script>
+</body>
+</html>

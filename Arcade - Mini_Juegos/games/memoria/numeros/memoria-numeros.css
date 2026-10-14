@@ -1,0 +1,245 @@
+/* =====================================================================
+   Memoria · Números (dark neon)
+   ===================================================================== */
+
+:root {
+  --bg: #070912;
+  --surface: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #eef1ff;
+  --muted: #9aa4c7;
+  --accent: #00e5ff;
+  --accent-2: #7c4dff;
+  --good: #06d6a0;
+  --bad: #ff4d6d;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 600px at 12% -10%, #0a2e40 0%, transparent 55%),
+    radial-gradient(800px 520px at 92% 0%, #2a1240 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg), #0a0e1c);
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 76px 18px 56px;
+}
+
+.mm { width: min(640px, 100%); }
+
+.mm-head { text-align: center; }
+
+.mm-kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.mm-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 900;
+  background: linear-gradient(120deg, #ffffff, var(--accent) 60%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mm-sub {
+  margin: 12px auto 0;
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* ------------------------------- HUD -------------------------------- */
+.mm-hud {
+  margin-top: 26px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+}
+
+.mm-hud__stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mm-stat { display: flex; flex-direction: column; gap: 3px; }
+.mm-stat__label { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.mm-stat__value { font-size: 1.35rem; font-weight: 800; }
+.mm-stat__value.is-low { color: var(--bad); }
+
+.mm-timebar {
+  margin-top: 12px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.mm-timebar__fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--good), var(--accent));
+  transition: width 0.9s linear, background 0.3s ease;
+}
+
+.mm-timebar__fill.is-low { background: linear-gradient(90deg, #ffd166, var(--bad)); }
+
+/* ------------------------------ TABLERO ----------------------------- */
+.mm-board {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.mm-card {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  perspective: 900px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mm-card__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.mm-card.is-flipped .mm-card__inner { transform: rotateY(180deg); }
+
+.mm-card__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  user-select: none;
+}
+
+.mm-card__face--back {
+  background: linear-gradient(135deg, #1a2140, #0c1124);
+  color: var(--accent);
+  font-size: 1.6rem;
+  font-weight: 900;
+  box-shadow: inset 0 0 22px rgba(0, 229, 255, 0.16);
+}
+
+.mm-card:hover .mm-card__face--back { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+
+.mm-card__face--front {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #121a34, #0a0e1c);
+  color: #fff;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  font-weight: 900;
+}
+
+.mm-card.is-matched .mm-card__face--front {
+  border-color: color-mix(in srgb, var(--good) 70%, transparent);
+  box-shadow: 0 0 20px rgba(6, 214, 160, 0.45);
+  color: var(--good);
+}
+
+.mm-card.is-wrong .mm-card__face--front {
+  border-color: color-mix(in srgb, var(--bad) 75%, transparent);
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+}
+
+/* ------------------------------ MODAL ------------------------------- */
+.mm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 6, 14, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.mm-modal--hidden { display: none; }
+
+.mm-modal__box {
+  width: min(420px, 100%);
+  padding: 32px 28px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #141a30, #0b1020);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  animation: mm-pop 0.3s ease;
+}
+
+@keyframes mm-pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.mm-modal__kicker {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mm-modal__title { margin: 0; font-size: 1.8rem; font-weight: 900; }
+.mm-modal__text { margin: 12px 0 22px; color: var(--muted); line-height: 1.5; }
+
+.mm-modal__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.mm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.mm-btn--primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #04121a;
+  box-shadow: 0 12px 28px rgba(0, 229, 255, 0.35);
+}
+
+.mm-btn--primary:hover { transform: translateY(-2px); }
+.mm-btn--ghost { background: rgba(255, 255, 255, 0.06); border-color: var(--border); color: var(--text); }
+.mm-btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+@media (max-width: 460px) {
+  .mm-board { gap: 9px; }
+  .mm-stat__value { font-size: 1.1rem; }
+}

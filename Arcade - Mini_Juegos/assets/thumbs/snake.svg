@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Snake: serpiente comiendo puntos">
+  <defs>
+    <linearGradient id="sk-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1f18"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <filter id="sk-neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sk-bg)"/>
+
+  <g stroke="#06d6a0" stroke-width="1" opacity="0.1">
+    <path d="M80 20 V340 M160 20 V340 M240 20 V340 M320 20 V340 M400 20 V340 M480 20 V340 M560 20 V340"/>
+    <path d="M20 80 H620 M20 160 H620 M20 240 H620 M20 320 H620"/>
+  </g>
+
+  <!-- serpiente -->
+  <g filter="url(#sk-neon)">
+    <g fill="#06d6a0">
+      <rect x="150" y="180" width="52" height="52" rx="12"/>
+      <rect x="212" y="180" width="52" height="52" rx="12" opacity="0.92"/>
+      <rect x="274" y="180" width="52" height="52" rx="12" opacity="0.84"/>
+      <rect x="336" y="180" width="52" height="52" rx="12" opacity="0.76"/>
+      <rect x="336" y="118" width="52" height="52" rx="12" opacity="0.7"/>
+      <rect x="398" y="118" width="52" height="52" rx="12" opacity="0.64"/>
+    </g>
+    <!-- cabeza -->
+    <rect x="460" y="118" width="58" height="58" rx="14" fill="#06d6a0"/>
+    <circle cx="480" cy="140" r="4.5" fill="#04121a"/>
+    <circle cx="500" cy="140" r="4.5" fill="#04121a"/>
+    <!-- comida -->
+    <circle cx="120" cy="120" r="16" fill="#ff4d8d" filter="url(#sk-neon)"/>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="4" fill="#eef1ff">SNAKE</text>
+</svg>

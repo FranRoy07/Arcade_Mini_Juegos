@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Pong: dos paletas y pelota">
+  <defs>
+    <linearGradient id="pg-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1230"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <filter id="pg-neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#pg-bg)"/>
+
+  <!-- marcador -->
+  <text x="250" y="120" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="90" font-weight="900" fill="#ffffff" opacity="0.06">3</text>
+  <text x="350" y="120" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="90" font-weight="900" fill="#ffffff" opacity="0.06">5</text>
+
+  <!-- red -->
+  <line x1="320" y1="20" x2="320" y2="340" stroke="#ffffff" stroke-opacity="0.16" stroke-width="5" stroke-dasharray="16 20"/>
+
+  <g filter="url(#pg-neon)">
+    <rect x="60" y="120" width="16" height="120" rx="8" fill="#00e5ff"/>
+    <rect x="564" y="70" width="16" height="120" rx="8" fill="#ff4d8d"/>
+    <circle cx="330" cy="200" r="13" fill="#ffffff"/>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="4" fill="#eef1ff">PONG</text>
+</svg>

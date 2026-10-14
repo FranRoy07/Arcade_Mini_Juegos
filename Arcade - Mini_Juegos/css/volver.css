@@ -1,0 +1,76 @@
+/* =====================================================================
+   Navegación compartida para los minijuegos:
+   - "Atrás"  -> vuelve a la pantalla/página anterior (historial)
+   - "Menú"   -> vuelve al Hub principal
+   Es una barra fija (top-left) que no interfiere con el layout.
+   ===================================================================== */
+
+.mg-nav {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  color: #05070f;
+  background: linear-gradient(135deg, #00e5ff, #7c4dff);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease, background 0.16s ease;
+}
+
+.mg-back:hover,
+.mg-back:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 32px rgba(0, 229, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  filter: brightness(1.05);
+  outline: none;
+}
+
+.mg-back:active { transform: translateY(0) scale(0.99); }
+
+/* Variante secundaria para el botón "Atrás" */
+.mg-back--ghost {
+  color: #e7ecff;
+  background: rgba(10, 14, 28, 0.68);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.mg-back--ghost:hover,
+.mg-back--ghost:focus-visible {
+  border-color: rgba(0, 229, 255, 0.6);
+  background: rgba(0, 229, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Botón de pantalla completa (páginas de juego) */
+.mg-fs {
+  white-space: nowrap;
+  font-variant-numeric: normal;
+}
+
+.mg-fs:active { transform: translateY(0) scale(0.99); }
+
+@media (max-width: 420px) {
+  .mg-back { padding: 9px 12px; font-size: 0.78rem; }
+  .mg-nav { gap: 8px; }
+  .mg-fs { padding: 9px 10px; }
+}

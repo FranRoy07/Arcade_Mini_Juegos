@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Memoria · Mini Juegos</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <meta name="theme-color" content="#0a1226" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arcade" />
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../css/volver.css" />
+  <link rel="stylesheet" href="memoria.css" />
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <main class="mm-hub">
+    <header class="mm-hub__head">
+      <p class="mm-hub__kicker">Minijuego</p>
+      <h1 class="mm-hub__title">Juego de Memoria</h1>
+      <p class="mm-hub__sub">Encontrá todos los pares antes de que se acabe el tiempo. Elegí un modo para empezar.</p>
+    </header>
+
+    <div class="mm-modes">
+      <button class="mm-mode" type="button" onclick="transicionRedirigir('./numeros/index.html')">
+        <span class="mm-mode__glow" aria-hidden="true"></span>
+        <span class="mm-mode__icon" aria-hidden="true">123</span>
+        <span class="mm-mode__title">Modo Números</span>
+        <span class="mm-mode__desc">Memorizá y encontrá los pares numéricos.</span>
+        <span class="mm-mode__cta">Jugar &rarr;</span>
+      </button>
+
+      <button class="mm-mode mm-mode--alt" type="button" onclick="transicionRedirigir('./imagenes-sonidos/index.html')">
+        <span class="mm-mode__glow" aria-hidden="true"></span>
+        <span class="mm-mode__icon mm-mode__icon--img"><img src="logo.png" alt=""></span>
+        <span class="mm-mode__title">Modo Imágenes y Sonidos</span>
+        <span class="mm-mode__desc">Encontrá los pares con estímulos visuales y auditivos.</span>
+        <span class="mm-mode__cta">Jugar &rarr;</span>
+      </button>
+    </div>
+  </main>
+
+  <div id="fade" class="mm-fade"></div>
+
+  <style>
+    /* Estilos mínimos del fundido de transición (usado por memoria.js) */
+    .mm-fade { position: fixed; inset: 0; background: #05070f; opacity: 0; pointer-events: none; z-index: 9999; transition: opacity .5s ease; }
+    .mm-fade.activo { opacity: 1; pointer-events: auto; }
+  </style>
+
+  <script src="memoria.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

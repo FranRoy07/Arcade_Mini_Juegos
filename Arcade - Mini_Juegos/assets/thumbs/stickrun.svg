@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Stickrun: stickman huyendo de un toro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1024"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.75" r="0.75">
+      <stop offset="0" stop-color="#06d6a0" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#06d6a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#06d6a0"/>
+      <stop offset="1" stop-color="#00e5ff"/>
+    </linearGradient>
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+
+  <!-- luces del fondo -->
+  <g opacity="0.5">
+    <rect x="40" y="60" width="8" height="150" rx="4" fill="#7c4dff"/>
+    <rect x="120" y="90" width="8" height="120" rx="4" fill="#00e5ff"/>
+    <rect x="520" y="70" width="8" height="140" rx="4" fill="#ff4d8d"/>
+    <rect x="590" y="100" width="8" height="110" rx="4" fill="#00e5ff"/>
+  </g>
+
+  <!-- suelo -->
+  <line x1="0" y1="300" x2="640" y2="300" stroke="url(#ground)" stroke-width="5" filter="url(#neon)"/>
+  <g stroke="#0fd6a6" stroke-width="3" opacity="0.35">
+    <line x1="60" y1="316" x2="120" y2="316"/>
+    <line x1="200" y1="316" x2="260" y2="316"/>
+    <line x1="340" y1="316" x2="400" y2="316"/>
+    <line x1="480" y1="316" x2="540" y2="316"/>
+  </g>
+
+  <!-- toro perseguidor -->
+  <g filter="url(#neon)" fill="#ff3b30" stroke="#ff3b30" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="150" cy="232" rx="62" ry="38" fill="#ff3b30" stroke="none"/>
+    <circle cx="212" cy="220" r="26" fill="#ff3b30" stroke="none"/>
+    <path d="M198 198 q-6 -22 -24 -26" fill="none"/>
+    <path d="M228 198 q6 -22 24 -26" fill="none"/>
+    <line x1="120" y1="262" x2="112" y2="296"/>
+    <line x1="150" y1="264" x2="150" y2="298"/>
+    <line x1="180" y1="262" x2="188" y2="296"/>
+    <path d="M92 220 q-26 8 -30 34" fill="none"/>
+    <circle cx="222" cy="214" r="4" fill="#fff" stroke="none"/>
+  </g>
+
+  <!-- stickman corriendo -->
+  <g filter="url(#neon)" stroke="#06d6a0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="452" cy="150" r="18" fill="#06d6a0" stroke="none"/>
+    <line x1="452" y1="170" x2="438" y2="226"/>
+    <line x1="450" y1="186" x2="492" y2="168"/>
+    <line x1="450" y1="186" x2="416" y2="200"/>
+    <line x1="438" y1="226" x2="472" y2="262"/>
+    <line x1="472" y1="262" x2="462" y2="296"/>
+    <line x1="438" y1="226" x2="404" y2="258"/>
+    <line x1="404" y1="258" x2="392" y2="292"/>
+  </g>
+
+  <!-- líneas de velocidad -->
+  <g stroke="#06d6a0" stroke-width="4" stroke-linecap="round" opacity="0.7">
+    <line x1="500" y1="170" x2="546" y2="170"/>
+    <line x1="512" y1="198" x2="560" y2="198"/>
+    <line x1="498" y1="226" x2="540" y2="226"/>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="4" fill="#eef1ff">STICKRUN</text>
+</svg>

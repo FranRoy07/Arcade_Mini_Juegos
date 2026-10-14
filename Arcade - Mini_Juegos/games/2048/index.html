@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2048 · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="juego2048.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="g-stage">
+    <header class="g-head">
+      <div class="g-title">
+        <h1>2048</h1>
+        <p>Uní fichas iguales hasta llegar a 2048.</p>
+      </div>
+      <div class="g-scores">
+        <div class="g-box"><span class="g-box__label">Puntos</span><span class="g-box__value" id="score">0</span></div>
+        <div class="g-box"><span class="g-box__label">Récord</span><span class="g-box__value" id="best">0</span></div>
+      </div>
+    </header>
+
+    <div class="g-bar">
+      <button id="btn-new" class="g-btn g-btn--primary" type="button">Nuevo juego</button>
+      <button id="btn-undo" class="g-btn g-btn--ghost" type="button">Deshacer</button>
+    </div>
+
+    <div class="g-board" id="board">
+      <div class="g-bg" id="bg"></div>
+      <div class="g-tiles" id="tiles"></div>
+
+      <div class="g-overlay g-hidden" id="overlay">
+        <h2 class="g-overlay__title" id="overlay-title">¡Llegaste a 2048!</h2>
+        <p class="g-overlay__text" id="overlay-text"></p>
+        <div class="g-overlay__actions">
+          <button id="btn-over-new" class="g-btn g-btn--primary" type="button">Jugar de nuevo</button>
+          <button id="btn-continue" class="g-btn g-btn--ghost" type="button">Seguir jugando</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="g-hint">Movete con las flechas o deslizando el dedo sobre el tablero.</p>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="juego2048.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

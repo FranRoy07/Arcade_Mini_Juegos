@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memoria · Imágenes y Sonidos · Mini Juegos</title>
+  <link rel="icon" type="image/png" href="./images/logo.png">
+  <link rel="manifest" href="../../../manifest.webmanifest" />
+  <meta name="theme-color" content="#0a1226" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arcade" />
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../../css/volver.css" />
+  <link rel="stylesheet" href="memoria-imagenes.css" />
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-direct data-menu="../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../../index.html">&larr; Menú</a>
+  </nav>
+
+  <main class="mm">
+    <header class="mm-head">
+      <p class="mm-kicker">Memoria · Imágenes y Sonidos</p>
+      <h1 class="mm-title">Encontrá los pares</h1>
+      <p class="mm-sub">Volteá dos cartas por turno. Si coinciden, quedan descubiertas. Tenés 30 segundos.</p>
+    </header>
+
+    <section class="mm-hud" aria-label="Estadísticas">
+      <div class="mm-hud__stats">
+        <div class="mm-stat">
+          <span class="mm-stat__label">Tiempo</span>
+          <span class="mm-stat__value" id="timer">30s</span>
+        </div>
+        <div class="mm-stat">
+          <span class="mm-stat__label">Movimientos</span>
+          <span class="mm-stat__value" id="moves">0</span>
+        </div>
+        <div class="mm-stat">
+          <span class="mm-stat__label">Pares</span>
+          <span class="mm-stat__value" id="pairs">0 / 8</span>
+        </div>
+      </div>
+      <div class="mm-timebar"><div class="mm-timebar__fill" id="timefill"></div></div>
+    </section>
+
+    <section class="mm-board" id="board" aria-label="Tablero de cartas"></section>
+  </main>
+
+  <div class="mm-modal mm-modal--hidden" id="modal">
+    <div class="mm-modal__box">
+      <p class="mm-modal__kicker" id="modal-kicker">Resultado</p>
+      <h2 class="mm-modal__title" id="modal-title">¡Ganaste!</h2>
+      <p class="mm-modal__text" id="modal-text"></p>
+      <div class="mm-modal__actions">
+        <button class="mm-btn mm-btn--primary" id="modal-restart" type="button">Jugar de nuevo</button>
+        <a class="mm-btn mm-btn--ghost" href="../../../index.html">Menú</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="memoria-imagenes.js"></script>
+  <script src="../../../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tres en Raya · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="tateti.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="tt-stage">
+    <header class="tt-head">
+      <div class="tt-score">
+        <span class="tt-score__item tt-score__item--x"><span id="label-x">Vos</span> <strong id="score-x">0</strong></span>
+        <span class="tt-score__item">Empates <strong id="score-d">0</strong></span>
+        <span class="tt-score__item tt-score__item--o"><span id="label-o">CPU</span> <strong id="score-o">0</strong></span>
+      </div>
+      <div class="tt-controls">
+        <div class="tt-mode">
+          <span>Modo:</span>
+          <button class="tt-mode__btn is-active" data-mode="cpu" type="button">vs CPU</button>
+          <button class="tt-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
+        </div>
+        <div class="tt-diff" id="diff-wrap">
+          <span>Dificultad:</span>
+          <button class="tt-diff__btn" data-diff="easy" type="button">Fácil</button>
+          <button class="tt-diff__btn" data-diff="medium" type="button">Medio</button>
+          <button class="tt-diff__btn is-active" data-diff="hard" type="button">Difícil</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tt-status" id="status">Tu turno — sos las X</div>
+
+    <div class="tt-board" id="board">
+      <button class="tt-cell" data-i="0" type="button"></button>
+      <button class="tt-cell" data-i="1" type="button"></button>
+      <button class="tt-cell" data-i="2" type="button"></button>
+      <button class="tt-cell" data-i="3" type="button"></button>
+      <button class="tt-cell" data-i="4" type="button"></button>
+      <button class="tt-cell" data-i="5" type="button"></button>
+      <button class="tt-cell" data-i="6" type="button"></button>
+      <button class="tt-cell" data-i="7" type="button"></button>
+      <button class="tt-cell" data-i="8" type="button"></button>
+      <svg class="tt-line" id="winline" viewBox="0 0 3 3" preserveAspectRatio="none"><line x1="0" y1="0" x2="0" y2="0" /></svg>
+    </div>
+
+    <div class="tt-actions">
+      <button id="btn-new" class="tt-btn tt-btn--primary" type="button">Nueva partida</button>
+      <button id="btn-reset" class="tt-btn tt-btn--ghost" type="button">Reiniciar marcador</button>
+    </div>
+    <p class="tt-hint">Alineá 3 en raya para ganar. En vs CPU, el turno inicial es al azar.</p>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="tateti.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>
