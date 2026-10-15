@@ -64,6 +64,17 @@
       <h2 class="sm-overlay__title sm-overlay__title--sm">Fin del juego</h2>
       <p class="sm-overlay__score">Llegaste al nivel <strong id="final-level">0</strong></p>
       <p class="sm-overlay__best" id="final-best"></p>
+      <div class="sm-diff">
+        <span>Dificultad:</span>
+        <button class="sm-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="sm-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="sm-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="sm-mode">
+        <span>Modo:</span>
+        <button class="sm-mode__btn is-active" data-mode="classic" type="button">Clásico</button>
+        <button class="sm-mode__btn" data-mode="inverse" type="button">Inverso</button>
+      </div>
       <div class="sm-overlay__actions">
         <button id="btn-retry" class="sm-btn sm-btn--primary" type="button">Reintentar</button>
         <a class="sm-btn sm-btn--ghost" href="../../index.html">Menú</a>

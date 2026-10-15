@@ -263,6 +263,8 @@
       S.hit();
     }
     syncHud();
+    syncModeBtns();
+    syncDiffBtns();
     els.overlayOver.classList.remove("c4-hidden");
   }
 
@@ -330,18 +332,27 @@
     if (e.key >= "1" && e.key <= "7") humanPlay(parseInt(e.key, 10) - 1);
   });
 
+  function syncModeBtns() {
+    els.modeBtns.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-mode") === mode); });
+    Array.prototype.forEach.call(document.querySelectorAll(".c4-diff"), function (row) {
+      row.style.display = (mode === "cpu") ? "" : "none";
+    });
+  }
+  function syncDiffBtns() {
+    els.diffBtns.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-diff") === diff); });
+  }
+
   els.modeBtns.forEach(function (b) {
     b.addEventListener("click", function () {
-      els.modeBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
       mode = b.getAttribute("data-mode");
-      if (els.diffRow) els.diffRow.style.display = (mode === "cpu") ? "" : "none";
+      syncModeBtns();
     });
   });
 
   els.diffBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       diff = b.getAttribute("data-diff");
-      els.diffBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
+      syncDiffBtns();
     });
   });
 
@@ -362,6 +373,7 @@
   resetState();
   buildDom();
   syncHud();
-  if (els.diffRow) els.diffRow.style.display = (mode === "cpu") ? "" : "none";
+  syncModeBtns();
+  syncDiffBtns();
   els.startWins.textContent = (wins > 0 && mode === "cpu") ? ("Victorias vs CPU: " + wins) : "";
 })();

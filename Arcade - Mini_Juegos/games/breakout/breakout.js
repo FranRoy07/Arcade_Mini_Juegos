@@ -204,6 +204,7 @@
     els.overScore.textContent = String(score);
     els.overLevel.textContent = String(level);
     els.overBest.textContent = newRecord ? "¡Nuevo récord!" : ("Récord: " + best);
+    syncDiffBtns();
     els.overlayOver.classList.remove("bo-hidden");
     S.over();
     vibrate(80);
@@ -467,13 +468,16 @@
   els.btnResume.addEventListener("click", togglePause);
   els.pause.addEventListener("click", togglePause);
 
+  function syncDiffBtns() {
+    els.diffBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-diff") === diff); });
+  }
   els.diffBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      els.diffBtns.forEach(function (b) { b.classList.remove("is-active"); });
-      btn.classList.add("is-active");
       diff = btn.getAttribute("data-diff");
+      syncDiffBtns();
     });
   });
+  syncDiffBtns();
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state === "playing") togglePause();

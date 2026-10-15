@@ -198,6 +198,8 @@ var els = {
         els.overWho.textContent = scoreL > scoreR ? "¡Gana el Jugador 1!" : "¡Gana el Jugador 2!";
       }
       S.win();
+      syncMode();
+      syncDiff();
       els.overlayOver.classList.remove("pg-hidden");
     }
   }
@@ -313,17 +315,29 @@ var els = {
   });
   document.addEventListener("keyup", function (e) { keys[e.code] = false; });
 
+  function syncMode() {
+    Array.prototype.forEach.call(document.querySelectorAll(".pg-mode"), function (o) {
+      o.classList.toggle("is-active", o.getAttribute("data-mode") === mode);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".pg-diff"), function (row) {
+      row.style.display = (mode === "cpu") ? "" : "none";
+    });
+  }
+  function syncDiff() {
+    Array.prototype.forEach.call(document.querySelectorAll(".pg-diff__btn"), function (o) {
+      o.classList.toggle("is-active", o.getAttribute("data-diff") === diff);
+    });
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".pg-mode"), function (b) {
     b.addEventListener("click", function () {
       mode = b.getAttribute("data-mode");
-      Array.prototype.forEach.call(document.querySelectorAll(".pg-mode"), function (o) { o.classList.toggle("is-active", o === b); });
-      els.diffRow.style.visibility = mode === "cpu" ? "visible" : "hidden";
+      syncMode();
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll(".pg-diff__btn"), function (b) {
     b.addEventListener("click", function () {
       diff = b.getAttribute("data-diff");
-      Array.prototype.forEach.call(document.querySelectorAll(".pg-diff__btn"), function (o) { o.classList.toggle("is-active", o === b); });
+      syncDiff();
     });
   });
 
@@ -337,5 +351,7 @@ var els = {
   });
 
   resetMatch();
+  syncMode();
+  syncDiff();
   render();
 })();

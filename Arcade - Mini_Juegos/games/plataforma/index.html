@@ -102,12 +102,15 @@
       </div>
     </div>
 
-    <!-- Controles táctiles: ← izquierda · → + SALTAR derecha -->
+    <!-- Controles táctiles: ← + SALTAR (izq) · SALTAR + → (der) -->
     <div class="pr-touch">
-      <button class="pr-touch__btn" data-dir="left" type="button" aria-label="Izquierda">&larr;</button>
-      <div class="pr-touch__side pr-touch__side--right">
-        <button class="pr-touch__btn" data-dir="right" type="button" aria-label="Derecha">&rarr;</button>
+      <div class="pr-touch__side pr-touch__side--left">
+        <button class="pr-touch__btn" data-dir="left" type="button" aria-label="Izquierda">&larr;</button>
         <button class="pr-touch__btn pr-touch__btn--jump" data-dir="up" type="button" aria-label="Saltar">SALTAR</button>
+      </div>
+      <div class="pr-touch__side pr-touch__side--right">
+        <button class="pr-touch__btn pr-touch__btn--jump" data-dir="up" type="button" aria-label="Saltar">SALTAR</button>
+        <button class="pr-touch__btn" data-dir="right" type="button" aria-label="Derecha">&rarr;</button>
       </div>
     </div>
   </div>

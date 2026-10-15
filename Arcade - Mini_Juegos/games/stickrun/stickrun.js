@@ -931,7 +931,7 @@
   if (els.btnPlay) els.btnPlay.addEventListener("click", start);
   if (els.btnRetry) els.btnRetry.addEventListener("click", start);
   if (els.btnResume) els.btnResume.addEventListener("click", togglePause);
-  if (els.btnPause) els.btnPause.addEventListener("click", togglePause);
+  if (els.pause) els.pause.addEventListener("click", togglePause);
 
   if (els.btnJump) {
     els.btnJump.addEventListener("pointerdown", function (e) { e.preventDefault(); tryJump(); });

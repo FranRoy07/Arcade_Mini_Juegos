@@ -250,7 +250,7 @@ kbd {
   touch-action: none;
   pointer-events: auto;
 }
-.pr-touch__btn--jump { width: auto; padding: 0 22px; font-size: 0.95rem; letter-spacing: 0.08em; background: rgba(0, 229, 255, 0.22); border-color: rgba(0, 229, 255, 0.5); }
+.pr-touch__btn.pr-touch__btn--jump { width: auto; padding: 0 22px; font-size: 0.95rem; letter-spacing: 0.08em; background: rgba(0, 229, 255, 0.22); border-color: rgba(0, 229, 255, 0.5); }
 .pr-touch__btn:active { transform: scale(0.96); }
 
 /* Mostrar controles solo cuando la partida está activa */
@@ -336,7 +336,8 @@ kbd {
   .pr-time__track { width: 56px; height: 7px; }
   .pr-hearts { font-size: 0.9rem; }
   .pr-power { top: calc(36px + var(--navH-safe, 8px)); }
-  .pr-touch { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
-  .pr-touch__btn { width: 58px; height: 58px; }
-  .pr-touch__btn--jump { padding: 0 20px; }
+  .pr-touch { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+  .pr-touch__btn { width: 54px; height: 54px; font-size: 1.05rem; }
+  .pr-touch__btn.pr-touch__btn--jump { width: auto; padding: 0 16px; font-size: 0.82rem; }
+  .pr-touch__side { gap: 10px; }
 }
