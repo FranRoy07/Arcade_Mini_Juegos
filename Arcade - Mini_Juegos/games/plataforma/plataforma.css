@@ -289,9 +289,10 @@ kbd {
 }
 
 /* Móvil: full-screen sin bordes redondeados, sin sombras, canvas con object-fit:contain */
-@media (pointer: coarse) {
+@media (pointer: coarse), (any-pointer: coarse) {
   .pr-stage {
     width: 100vw;
+    height: 100vh;
     height: 100dvh;
     max-width: none;
     max-height: none;

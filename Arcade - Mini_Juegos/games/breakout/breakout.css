@@ -142,9 +142,10 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
 }
 
 /* Móvil: full-screen sin bordes redondeados, sin sombras, canvas con object-fit:contain */
-@media (pointer: coarse) {
+@media (pointer: coarse), (any-pointer: coarse) {
   .bo-stage {
     width: 100vw;
+    height: 100vh;
     height: 100dvh;
     max-width: none;
     max-height: none;
@@ -156,8 +157,7 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
     object-fit: contain;
   }
   .bo-hud {
-    padding-left: calc(56px + var(--navH-safe, 8px));
-    padding-right: 18px;
+    padding: 4px 18px 8px calc(56px + var(--navH-safe, 8px));
   }
   .bo-overlay { padding: 20px 16px; gap: 10px; }
   .bo-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
@@ -171,5 +171,5 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
   .bo-overlay__title { font-size: 1.6rem; }
   .bo-overlay__text { font-size: 0.82rem; }
   .bo-btn { padding: 10px 20px; font-size: 0.85rem; }
-  .bo-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(8px + var(--navH-safe, 8px)); }
+  .bo-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(2px + var(--navH-safe, 8px)); }
 }
