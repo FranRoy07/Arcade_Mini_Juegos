@@ -273,7 +273,6 @@
           ball.x >= paddle.x - BALL_R && ball.x <= paddle.x + paddle.w + BALL_R) {
         var rel = clamp((ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2), -1, 1);
         var sp = Math.hypot(ball.vx, ball.vy) || speedForLevel(level);
-        sp = sp * ball.spdMult;
         var ang = rel * 1.15;
         ball.vx = Math.sin(ang) * sp;
         ball.vy = -Math.abs(Math.cos(ang) * sp);
@@ -331,8 +330,11 @@
       var ref = balls[0];
       var sp = ref ? Math.hypot(ref.vx, ref.vy) : speedForLevel(level);
       if (sp < 100) sp = speedForLevel(level);
+      var mult = ref ? ref.spdMult : 1.0;
       spawnBall(paddle.x + paddle.w / 2, PADDLE_Y - BALL_R - 1, -sp * 0.6, -sp * 0.8);
       spawnBall(paddle.x + paddle.w / 2, PADDLE_Y - BALL_R - 1, sp * 0.6, -sp * 0.8);
+      balls[balls.length - 1].spdMult = mult;
+      balls[balls.length - 2].spdMult = mult;
     }
   }
 
