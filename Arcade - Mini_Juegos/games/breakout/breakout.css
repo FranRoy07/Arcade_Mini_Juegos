@@ -48,7 +48,7 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: calc(12px + var(--navH-safe, 8px)) 18px 12px calc(56px + var(--navH-safe, 8px));
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 12px calc(56px + var(--navH-safe, 8px));
   pointer-events: none;
   font-size: 0.82rem;
   color: var(--muted);
@@ -157,7 +157,7 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
     object-fit: contain;
   }
   .bo-hud {
-    padding: 4px 18px 8px calc(56px + var(--navH-safe, 8px));
+    padding: calc(4px + env(safe-area-inset-top, 0px)) 18px 8px calc(56px + var(--navH-safe, 8px));
   }
   .bo-overlay { padding: 20px 16px; gap: 10px; }
   .bo-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
@@ -171,5 +171,5 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
   .bo-overlay__title { font-size: 1.6rem; }
   .bo-overlay__text { font-size: 0.82rem; }
   .bo-btn { padding: 10px 20px; font-size: 0.85rem; }
-  .bo-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(2px + var(--navH-safe, 8px)); }
+  .bo-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(2px + env(safe-area-inset-top, 0px)); }
 }
