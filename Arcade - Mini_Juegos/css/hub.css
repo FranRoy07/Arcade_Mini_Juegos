@@ -31,7 +31,6 @@ body {
               linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
   background-attachment: fixed;
   overflow-x: hidden;
-  padding-top: calc(var(--navH-safe, 52px) + 70px);
 }
 
 /* Halo animado de fondo */
@@ -402,29 +401,17 @@ body::before {
 
 /* ------------------------------ TOOLBAR ---------------------------- */
 .toolbar {
-  position: fixed;
-  top: var(--navH-safe, 52px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1180px, calc(100vw - 32px));
-  max-width: 1180px;
-  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
+  margin: 0 4px 20px;
   padding: 10px 12px;
-  background: linear-gradient(180deg, rgba(7, 9, 18, 0.95), rgba(7, 9, 18, 0.8));
   border-radius: 14px;
   border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(7, 9, 18, 0.95), rgba(7, 9, 18, 0.8));
   backdrop-filter: blur(10px);
-  transition: box-shadow 0.2s ease, background 0.2s ease;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-.toolbar.is-stuck {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 229, 255, 0.1);
-  background: linear-gradient(180deg, rgba(7, 9, 18, 0.98), rgba(7, 9, 18, 0.9));
 }
 
 .filters {
@@ -510,8 +497,8 @@ body::before {
 
 /* --------------------------- TOGGLE DE SONIDO ---------------------- */
 .hub-sound {
-  position: fixed;
-  top: calc(var(--navH, 52px) + 8px);
+  position: absolute;
+  top: 14px;
   right: 14px;
   z-index: 99999;
   padding: 9px 14px;
@@ -538,8 +525,8 @@ body::before {
 
 /* --------------------------- INSTALAR APP -------------------------- */
 .hub-install {
-  position: fixed;
-  top: calc(var(--navH, 52px) + 50px);
+  position: absolute;
+  top: 58px;
   right: 14px;
   z-index: 99999;
   padding: 9px 14px;
@@ -570,13 +557,12 @@ body::before {
   .chip { padding: 7px 12px; font-size: 0.78rem; }
   .seg { padding: 6px 10px; font-size: 0.76rem; }
   .sort { flex-wrap: wrap; }
-  .hub-sound { top: calc(var(--navH-safe, 52px) + 8px); right: 12px; }
-  .hub-install { top: calc(var(--navH-safe, 52px) + 50px); right: 12px; }
-  body { padding-top: calc(var(--navH-safe, 52px) + 60px); }
+  .hub-sound { top: 12px; right: 12px; }
+  .hub-install { top: 56px; right: 12px; }
 }
 
 @media (max-width: 560px) {
-  .hero { padding-top: calc(var(--navH-safe, 52px) + 16px); }
+  .hero { padding-top: 54px; }
   .grid { grid-template-columns: 1fr; }
   .section-head { flex-wrap: wrap; gap: 6px; }
   .section-head h2 { font-size: 1.1rem; }

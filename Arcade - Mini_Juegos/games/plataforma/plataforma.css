@@ -303,14 +303,20 @@ kbd {
     object-fit: contain;
   }
   .pr-hud {
-    padding-left: calc(56px + var(--navH-safe, 8px));
+    padding: 4px 16px 6px calc(56px + var(--navH-safe, 8px));
     padding-right: 16px;
+    gap: 4px 10px;
   }
+  .pr-stat__label { font-size: 0.56rem; }
+  .pr-stat__value { font-size: 1.05rem; }
+  .pr-time { min-width: 92px; }
+  .pr-time__track { width: 72px; height: 8px; }
+  .pr-hearts { font-size: 1rem; }
   .pr-overlay { padding: 20px 16px; gap: 10px; }
   .pr-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
   .pr-overlay__text { font-size: 0.9rem; max-width: 90%; }
   .pr-btn { padding: 12px 24px; font-size: 0.9rem; }
-  .pr-power { top: calc(50px + var(--navH-safe, 8px)); }
+  .pr-power { top: calc(42px + var(--navH-safe, 8px)); }
 }
 
 /* Pantallas muy bajas (landscape móvil) */
@@ -319,5 +325,18 @@ kbd {
   .pr-overlay__title { font-size: 1.6rem; }
   .pr-overlay__text { font-size: 0.82rem; }
   .pr-btn { padding: 10px 20px; font-size: 0.85rem; }
-  .pr-hud { font-size: 0.72rem; gap: 6px 10px; padding-top: calc(8px + var(--navH-safe, 8px)); }
+  .pr-hud {
+    font-size: 0.7rem;
+    gap: 2px 8px;
+    padding: 2px 12px 4px calc(52px + var(--navH-safe, 8px));
+  }
+  .pr-stat__label { font-size: 0.5rem; }
+  .pr-stat__value { font-size: 0.92rem; }
+  .pr-time { min-width: 76px; }
+  .pr-time__track { width: 56px; height: 7px; }
+  .pr-hearts { font-size: 0.9rem; }
+  .pr-power { top: calc(36px + var(--navH-safe, 8px)); }
+  .pr-touch { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .pr-touch__btn { width: 58px; height: 58px; }
+  .pr-touch__btn--jump { padding: 0 20px; }
 }

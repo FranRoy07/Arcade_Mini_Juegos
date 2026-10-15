@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
   var sortEl = document.getElementById("sort");
   var countEl = document.getElementById("games-count");
   var emptyMsg = document.getElementById("empty-msg");
-  var toolbar = document.querySelector(".toolbar");
 
   if (!grid || !soonGrid) return;
 
@@ -229,15 +228,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       applyAndRender();
     });
-  }
-
-  // ------------------- Fixed toolbar shadow on scroll ----------------
-  if (toolbar) {
-    function onScroll() {
-      toolbar.classList.toggle("is-stuck", window.scrollY > 80);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
   }
 
   // ------------------------------- Init -------------------------------
