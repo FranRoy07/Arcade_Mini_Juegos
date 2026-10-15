@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v2";
+var VERSION = "arcade-v3";
 var CACHE = VERSION;
 
 var ASSETS = [

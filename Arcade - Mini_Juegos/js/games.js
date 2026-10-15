@@ -129,7 +129,7 @@ window.GAMES = [
   {
     id: "simon",
     title: "Simón Dice",
-    description: "Mirá la secuencia de colores y repetila en el mismo orden. Cada ronda suma un color: ¿hasta dónde llega tu memoria?",
+    description: "Mirá la secuencia de colores y repetila. Tres dificultades y modo Inverso para exprimir tu memoria. Cada ronda suma un color.",
     thumb: "assets/thumbs/simon.svg",
     icon: "◆",
     path: "games/simon/index.html",
@@ -165,7 +165,7 @@ window.GAMES = [
   {
     id: "conecta4",
     title: "Conecta 4",
-    description: "Alineá cuatro fichas en fila, columna o diagonal antes que la CPU. Tres niveles de dificultad para desafiar a la máquina.",
+    description: "Alineá cuatro fichas en fila, columna o diagonal. Jugá contra la CPU en tres dificultades o contra un amigo en 2 Jugadores.",
     thumb: "assets/thumbs/conecta4.svg",
     icon: "●",
     path: "games/conecta4/index.html",

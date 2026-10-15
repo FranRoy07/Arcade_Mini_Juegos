@@ -34,9 +34,14 @@
     <div class="c4-overlay" id="overlay-start">
       <p class="c4-overlay__kicker">Mini Juegos</p>
       <h1 class="c4-overlay__title">CONECTA 4</h1>
-      <p class="c4-overlay__text">Alineá cuatro fichas en fila, columna o diagonal antes que la CPU. Tocá una columna para soltar tu ficha.</p>
+      <p class="c4-overlay__text">Alineá cuatro fichas en fila, columna o diagonal antes que el rival. Tocá una columna para soltar tu ficha.</p>
       <p class="c4-wins" id="start-wins"></p>
-      <div class="c4-diff">
+      <div class="c4-mode">
+        <span>Modo:</span>
+        <button class="c4-mode__btn is-active" data-mode="cpu" type="button">vs CPU</button>
+        <button class="c4-mode__btn" data-mode="two" type="button">2 Jugadores</button>
+      </div>
+      <div class="c4-diff" id="diff-row">
         <span>CPU:</span>
         <button class="c4-diff__btn" data-diff="easy" type="button">Fácil</button>
         <button class="c4-diff__btn is-active" data-diff="normal" type="button">Normal</button>

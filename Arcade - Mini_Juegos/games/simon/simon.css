@@ -181,6 +181,20 @@ kbd {
 
 .sm-overlay__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
+.sm-diff, .sm-mode { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+.sm-diff__btn, .sm-mode__btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.sm-diff__btn.is-active, .sm-mode__btn.is-active { color: #051018; background: var(--brand); border-color: transparent; }
+
 .sm-btn {
   display: inline-flex;
   align-items: center;

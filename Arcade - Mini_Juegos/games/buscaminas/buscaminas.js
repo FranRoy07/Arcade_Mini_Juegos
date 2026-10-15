@@ -126,7 +126,7 @@
     }
   }
 
-  function newGame() {
+  function resetGame() {
     stopTimer();
     board = [];
     for (var i = 0; i < ROWS * COLS; i++) {
@@ -143,7 +143,11 @@
     updateHud();
     syncFlagBtn();
     buildDom();
-    els.overlayStart.classList.remove("bm-overlay--hidden");
+  }
+
+  function startGame() {
+    resetGame();
+    els.overlayStart.classList.add("bm-overlay--hidden");
     els.overlayOver.classList.add("bm-overlay--hidden");
   }
 
@@ -299,9 +303,10 @@
     syncFlagBtn();
   });
 
-  els.btnNew.addEventListener("click", newGame);
-  els.btnPlay.addEventListener("click", newGame);
-  els.btnRetry.addEventListener("click", newGame);
+  // Event handlers
+  els.btnNew.addEventListener("click", startGame);
+  els.btnPlay.addEventListener("click", startGame);
+  els.btnRetry.addEventListener("click", startGame);
 
   function syncMute() {
     els.btnMute.textContent = "Sonido: " + (typeof sound.isMuted === "function" && sound.isMuted() ? "OFF" : "ON");
@@ -313,5 +318,7 @@
 
   // ------------------------------- Init ------------------------------
   syncMute();
-  newGame();
+  resetGame();
+  els.overlayStart.classList.remove("bm-overlay--hidden");
+  els.overlayOver.classList.add("bm-overlay--hidden");
 })();

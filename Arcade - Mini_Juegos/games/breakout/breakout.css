@@ -98,6 +98,10 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
 .bo-btn--ghost { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: var(--text); }
 .bo-btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
 
+.bo-diff { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+.bo-diff__btn { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); color: var(--muted); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+.bo-diff__btn.is-active { color: #1a0d02; background: var(--brand); border-color: transparent; }
+
 @media (max-width: 520px) {
   .bo-hud { gap: 10px; font-size: 0.72rem; }
   .bo-hud__item b { font-size: 0.9rem; }

@@ -28,6 +28,7 @@
       <span class="bo-hud__item">Puntos <b id="hud-score">0</b></span>
       <span class="bo-hud__item">Récord <b id="hud-best">0</b></span>
       <span class="bo-hud__item">Vidas <b id="hud-lives">♥♥♥</b></span>
+      <span class="bo-hud__item">Nivel <b id="hud-level">1</b></span>
       <button id="btn-pause" class="bo-pause" type="button" aria-label="Pausa">II</button>
     </div>
 
@@ -36,6 +37,12 @@
       <h1 class="bo-overlay__title">BREAKOUT</h1>
       <p class="bo-overlay__text">Movés la paleta con el mouse, el dedo o las flechas. Rebota la pelota y rompé todos los ladrillos.</p>
       <p class="bo-best" id="start-best"></p>
+      <div class="bo-diff">
+        <span>Dificultad:</span>
+        <button class="bo-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="bo-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="bo-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
       <div class="bo-controls"><span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Mover</span><span><kbd>Espacio</kbd> Lanzar</span><span><kbd>P</kbd> Pausa</span></div>
       <button id="btn-play" class="bo-btn bo-btn--primary" type="button">JUGAR</button>
     </div>
@@ -52,7 +59,7 @@
     <div class="bo-overlay bo-hidden" id="overlay-over">
       <p class="bo-overlay__kicker bo-overlay__kicker--danger" id="over-kicker">Fin del juego</p>
       <h2 class="bo-overlay__title bo-overlay__title--sm" id="over-title">Sin vidas</h2>
-      <p class="bo-overlay__score">Puntos: <strong id="over-score">0</strong></p>
+      <p class="bo-overlay__score">Puntos: <strong id="over-score">0</strong> · Nivel alcanzado: <strong id="over-level">1</strong></p>
       <p class="bo-best" id="over-best"></p>
       <div class="bo-overlay__actions">
         <button id="btn-retry" class="bo-btn bo-btn--primary" type="button">Reintentar</button>

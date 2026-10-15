@@ -10,6 +10,11 @@
 
   var BEST_KEY = "simon_best";
   var FREQ = [261.63, 329.63, 392.0, 523.25]; // C4 · E4 · G4 · C5
+  var DIFFS = {
+    easy: { gapBase: 720, gapStep: 20, gapMin: 420, flashBase: 420, flashStep: 10, flashMin: 240, startLen: 1 },
+    normal: { gapBase: 640, gapStep: 22, gapMin: 300, flashBase: 380, flashStep: 12, flashMin: 170, startLen: 1 },
+    hard: { gapBase: 550, gapStep: 24, gapMin: 250, flashBase: 320, flashStep: 14, flashMin: 120, startLen: 1 }
+  };
 
   var els = {
     grid: document.getElementById("grid"),
@@ -22,7 +27,9 @@
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
     finalLevel: document.getElementById("final-level"),
-    finalBest: document.getElementById("final-best")
+    finalBest: document.getElementById("final-best"),
+    diffBtns: Array.prototype.slice.call(document.querySelectorAll(".sm-diff__btn")),
+    modeBtns: Array.prototype.slice.call(document.querySelectorAll(".sm-mode__btn"))
   };
   if (!els.grid) return;
 
@@ -31,6 +38,8 @@
   var accepting = false;
   var achieved = 0;
   var newRecord = false;
+  var diff = "normal";
+  var mode = "classic";
   var best = Arcade.storage ? Arcade.storage.getNum(BEST_KEY, 0) : 0;
   var timers = [];
 
@@ -67,10 +76,11 @@
   function playSequence() {
     accepting = false;
     lockGrid(true);
-    setStatus("Mirá y memorizá...");
+    setStatus(mode === "inverse" ? "Mirá… ¡después repetí al revés!" : "Mirá y memorizá...");
 
-    var gap = Math.max(300, 640 - sequence.length * 22);
-    var flashDur = Math.max(170, 380 - sequence.length * 12);
+    var cfg = DIFFS[diff] || DIFFS.normal;
+    var gap = Math.max(cfg.gapMin, cfg.gapBase - sequence.length * cfg.gapStep);
+    var flashDur = Math.max(cfg.flashMin, cfg.flashBase - sequence.length * cfg.flashStep);
     var i = 0;
 
     later(function step() {
@@ -78,7 +88,7 @@
         accepting = true;
         playerIndex = 0;
         lockGrid(false);
-        setStatus("¡Tu turno!");
+        setStatus(mode === "inverse" ? "¡Tu turno! (al revés)" : "¡Tu turno!");
         return;
       }
       var pad = sequence[i];
@@ -86,6 +96,11 @@
       flash(pad, flashDur);
       later(step, gap);
     }, 500);
+  }
+
+  function expectedPad() {
+    if (mode === "inverse") return sequence[sequence.length - 1 - playerIndex];
+    return sequence[playerIndex];
   }
 
   function nextRound() {
@@ -126,7 +141,7 @@
     if (!accepting) return;
     flash(i, 180);
 
-    if (i === sequence[playerIndex]) {
+    if (i === expectedPad()) {
       playerIndex++;
       if (playerIndex === sequence.length) {
         accepting = false;
@@ -166,6 +181,20 @@
 
   els.btnPlay.addEventListener("click", start);
   els.btnRetry.addEventListener("click", start);
+
+  els.diffBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      els.diffBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
+      diff = b.getAttribute("data-diff");
+    });
+  });
+
+  els.modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      els.modeBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
+      mode = b.getAttribute("data-mode");
+    });
+  });
 
   function syncMute() {
     els.mute.textContent = "Sonido: " + (typeof sound.isMuted === "function" && sound.isMuted() ? "OFF" : "ON");

@@ -40,7 +40,18 @@
     <div class="sm-overlay" id="overlay-start">
       <p class="sm-overlay__kicker">Mini Juegos</p>
       <h1 class="sm-overlay__title">SIMÓN DICE</h1>
-      <p class="sm-overlay__text">Mirá la secuencia de colores y repetila en el mismo orden. Cada ronda suma un color: ¿hasta dónde llega tu memoria?</p>
+      <p class="sm-overlay__text">Mirá la secuencia de colores y repetila. Cada ronda suma un color: ¿hasta dónde llega tu memoria?</p>
+      <div class="sm-diff">
+        <span>Dificultad:</span>
+        <button class="sm-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="sm-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="sm-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="sm-mode">
+        <span>Modo:</span>
+        <button class="sm-mode__btn is-active" data-mode="classic" type="button">Clásico</button>
+        <button class="sm-mode__btn" data-mode="inverse" type="button">Inverso</button>
+      </div>
       <div class="sm-controls">
         <span>Tocá los colores</span>
         <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> Teclas</span>

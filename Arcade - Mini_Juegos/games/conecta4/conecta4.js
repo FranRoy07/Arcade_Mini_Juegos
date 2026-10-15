@@ -1,5 +1,5 @@
 /* =====================================================================
-   CONECTA 4 — 7×6. Jugador (rojo) vs CPU (amarillo) con minimax + alfa-beta.
+   CONECTA 4 — 7×6. vs CPU o 2 Jugadores local.
    Récord = victorias contra la CPU (clave "conecta4_wins").
    ===================================================================== */
 (function () {
@@ -27,17 +27,21 @@
     overTitle: document.getElementById("over-title"),
     overText: document.getElementById("over-text"),
     btnPlay: document.getElementById("btn-play"),
-    btnRetry: document.getElementById("btn-retry")
+    btnRetry: document.getElementById("btn-retry"),
+    diffRow: document.getElementById("diff-row"),
+    modeBtns: Array.prototype.slice.call(document.querySelectorAll(".c4-mode__btn")),
+    diffBtns: Array.prototype.slice.call(document.querySelectorAll(".c4-diff__btn"))
   };
   if (!els.board) return;
 
-  var board = [];      // [r][c] -> 0 vacío | 1 humano | 2 cpu
-  var heights = [];    // cantidad de fichas por columna
-  var slots = [];      // [r][c] -> elemento DOM
+  var board = [];
+  var heights = [];
+  var slots = [];
   var turn = HUMAN;
   var over = false;
-  var busy = false;    // CPU pensando
+  var busy = false;
   var diff = "normal";
+  var mode = "cpu";
   var wins = A.storage ? A.storage.getNum(WINS_KEY, 0) : 0;
 
   function inb(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
@@ -45,9 +49,7 @@
   function resetState() {
     board = [];
     heights = [];
-    for (var r = 0; r < ROWS; r++) {
-      board.push(new Array(COLS).fill(0));
-    }
+    for (var r = 0; r < ROWS; r++) board.push(new Array(COLS).fill(0));
     for (var c = 0; c < COLS; c++) heights.push(0);
     turn = HUMAN;
     over = false;
@@ -59,7 +61,7 @@
     slots = [];
     for (var r = 0; r < ROWS; r++) slots.push(new Array(COLS));
     for (var vr = 0; vr < ROWS; vr++) {
-      var r = ROWS - 1 - vr; // fila superior primero
+      var r = ROWS - 1 - vr;
       for (var c = 0; c < COLS; c++) {
         var s = document.createElement("div");
         s.className = "c4-slot";
@@ -119,23 +121,18 @@
 
   function evaluate() {
     var total = 0, r, c;
-    // horizontal
     for (r = 0; r < ROWS; r++)
       for (c = 0; c < COLS - 3; c++)
         total += scoreWindow([board[r][c], board[r][c + 1], board[r][c + 2], board[r][c + 3]]);
-    // vertical
     for (c = 0; c < COLS; c++)
       for (r = 0; r < ROWS - 3; r++)
         total += scoreWindow([board[r][c], board[r + 1][c], board[r + 2][c], board[r + 3][c]]);
-    // diagonal /
     for (r = 0; r < ROWS - 3; r++)
       for (c = 0; c < COLS - 3; c++)
         total += scoreWindow([board[r][c], board[r + 1][c + 1], board[r + 2][c + 2], board[r + 3][c + 3]]);
-    // diagonal \
     for (r = 0; r < ROWS - 3; r++)
       for (c = 3; c < COLS; c++)
         total += scoreWindow([board[r][c], board[r + 1][c - 1], board[r + 2][c - 2], board[r + 3][c - 3]]);
-    // leve preferencia por el centro
     for (r = 0; r < ROWS; r++) {
       if (board[r][3] === CPU) total += 6;
       else if (board[r][3] === HUMAN) total -= 6;
@@ -146,7 +143,6 @@
   function minimax(depth, alpha, beta, maximizing) {
     if (isFull()) return 0;
     if (depth === 0) return evaluate();
-
     var cols = validCols();
     if (maximizing) {
       var best = -Infinity;
@@ -179,7 +175,6 @@
     if (!cols.length) return -1;
     var cfg = DIFFS[diff] || DIFFS.normal;
     if (Math.random() < cfg.miss) {
-      // jugada imperfecta (dificultades fáciles): centro sesgado
       var pref = [3, 2, 4, 1, 5, 0, 6].filter(function (c) { return cols.indexOf(c) >= 0; });
       return pref[0];
     }
@@ -206,9 +201,22 @@
   }
 
   function syncHud() {
-    els.wins.textContent = wins > 0 ? ("Victorias vs CPU: " + wins) : "";
-    els.turn.textContent = over ? "Fin" : (turn === HUMAN ? "Tu turno" : "Pensando…");
-    els.turn.classList.toggle("is-cpu", turn === CPU && !over);
+    els.wins.textContent = (wins > 0 && mode === "cpu") ? ("Victorias vs CPU: " + wins) : "";
+    if (over) {
+      els.turn.textContent = "Fin";
+      els.turn.classList.remove("is-cpu");
+    } else if (mode === "two") {
+      if (turn === HUMAN) {
+        els.turn.textContent = "Turno: Jugador 1 (Rojo)";
+        els.turn.classList.remove("is-cpu");
+      } else {
+        els.turn.textContent = "Turno: Jugador 2 (Amarillo)";
+        els.turn.classList.add("is-cpu");
+      }
+    } else {
+      els.turn.textContent = (turn === HUMAN) ? "Tu turno" : "Pensando…";
+      els.turn.classList.toggle("is-cpu", turn === CPU && !over);
+    }
   }
 
   function drop(c, p) {
@@ -223,17 +231,29 @@
     over = true;
     if (line) line.forEach(function (cell) { slots[cell[0]][cell[1]].classList.add("is-win"); });
     if (winner === HUMAN) {
-      wins++;
-      if (A.storage) A.storage.set(WINS_KEY, wins);
-      els.overKicker.textContent = "¡Ganaste!";
-      els.overTitle.textContent = "¡Cuatro en línea!";
-      els.overText.textContent = "Le ganaste a la CPU. ¡Seguí así!";
+      if (mode === "cpu") {
+        wins++;
+        if (A.storage) A.storage.set(WINS_KEY, wins);
+        els.overKicker.textContent = "¡Ganaste!";
+        els.overTitle.textContent = "¡Cuatro en línea!";
+        els.overText.textContent = "Le ganaste a la CPU. ¡Seguí así!";
+      } else {
+        els.overKicker.textContent = "¡Ganó Jugador 1!";
+        els.overTitle.textContent = "¡Cuatro en línea!";
+        els.overText.textContent = "Jugador 1 (Rojo) conecta cuatro.";
+      }
       S.win();
       vibrate(50);
     } else if (winner === CPU) {
-      els.overKicker.textContent = "Perdiste";
-      els.overTitle.textContent = "Gana la CPU";
-      els.overText.textContent = "La CPU conectó cuatro. Probá otra vez.";
+      if (mode === "cpu") {
+        els.overKicker.textContent = "Perdiste";
+        els.overTitle.textContent = "Gana la CPU";
+        els.overText.textContent = "La CPU conectó cuatro. Probá otra vez.";
+      } else {
+        els.overKicker.textContent = "¡Ganó Jugador 2!";
+        els.overTitle.textContent = "¡Cuatro en línea!";
+        els.overText.textContent = "Jugador 2 (Amarillo) conecta cuatro.";
+      }
       S.over();
       vibrate(80);
     } else {
@@ -253,7 +273,7 @@
     if (isFull()) { endGame(0, null); return; }
     turn = (p === HUMAN) ? CPU : HUMAN;
     syncHud();
-    if (turn === CPU) {
+    if (mode === "cpu" && turn === CPU) {
       busy = true;
       setTimeout(function () {
         if (over) { busy = false; return; }
@@ -265,17 +285,18 @@
   }
 
   function humanPlay(c) {
-    if (over || busy || turn !== HUMAN) return;
+    if (over || busy) return;
+    if (mode === "cpu" && turn !== HUMAN) return;
     if (c < 0 || c >= COLS || heights[c] >= ROWS) return;
     S.blip();
-    playMove(c, HUMAN);
+    playMove(c, turn);
   }
 
   function newGame() {
     resetState();
     buildDom();
     syncHud();
-    els.startWins.textContent = wins > 0 ? ("Victorias vs CPU: " + wins) : "";
+    els.startWins.textContent = (wins > 0 && mode === "cpu") ? ("Victorias vs CPU: " + wins) : "";
     els.overlayStart.classList.add("c4-hidden");
     els.overlayOver.classList.add("c4-hidden");
   }
@@ -288,7 +309,8 @@
   });
 
   els.board.addEventListener("pointerover", function (e) {
-    if (over || turn !== HUMAN) return;
+    if (over) return;
+    if (mode === "cpu" && turn !== HUMAN) return;
     var slot = e.target.closest ? e.target.closest(".c4-slot") : null;
     if (!slot) return;
     highlight(parseInt(slot.getAttribute("data-c"), 10));
@@ -305,15 +327,21 @@
 
   document.addEventListener("keydown", function (e) {
     if (over) return;
-    if (e.key >= "1" && e.key <= "7") {
-      humanPlay(parseInt(e.key, 10) - 1);
-    }
+    if (e.key >= "1" && e.key <= "7") humanPlay(parseInt(e.key, 10) - 1);
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".c4-diff__btn"), function (b) {
+  els.modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      els.modeBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
+      mode = b.getAttribute("data-mode");
+      if (els.diffRow) els.diffRow.style.display = (mode === "cpu") ? "" : "none";
+    });
+  });
+
+  els.diffBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       diff = b.getAttribute("data-diff");
-      Array.prototype.forEach.call(document.querySelectorAll(".c4-diff__btn"), function (o) { o.classList.toggle("is-active", o === b); });
+      els.diffBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
     });
   });
 
@@ -334,5 +362,6 @@
   resetState();
   buildDom();
   syncHud();
-  els.startWins.textContent = wins > 0 ? ("Victorias vs CPU: " + wins) : "";
+  if (els.diffRow) els.diffRow.style.display = (mode === "cpu") ? "" : "none";
+  els.startWins.textContent = (wins > 0 && mode === "cpu") ? ("Victorias vs CPU: " + wins) : "";
 })();
