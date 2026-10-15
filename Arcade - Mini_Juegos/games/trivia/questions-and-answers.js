@@ -377,6 +377,221 @@ var questionsAndAnswers = {
     "respuestas": ["Hockey", "Rugby", "Fútbol americano", "Waterpolo"],
     "respuestaCorrecta": "Rugby"
   }
+],
+
+"ciencia":[
+    {"pregunta": "¿Cuál es el planeta más grande del sistema solar?",
+    "respuestas":["Tierra", "Júpiter", "Saturno", "Neptuno"],
+    "respuestaCorrecta": "Júpiter"
+    },
+    {"pregunta": "¿Cuál es el símbolo químico del oro?",
+    "respuestas":["Ag", "Au", "Fe", "O"],
+    "respuestaCorrecta": "Au"
+    },
+    {"pregunta": "¿Cuántos huesos tiene un adulto humano?",
+    "respuestas":["206", "208", "210", "212"],
+    "respuestaCorrecta": "206"
+    },
+    {"pregunta": "¿Cuál es la unidad de fuerza en el Sistema Internacional?",
+    "respuestas":["Joule", "Newton", "Watt", "Pascal"],
+    "respuestaCorrecta": "Newton"
+    },
+    {"pregunta": "¿Qué gas es el más abundante en la atmósfera terrestre?",
+    "respuestas":["Oxígeno", "Dióxido de carbono", "Nitrógeno", "Argón"],
+    "respuestaCorrecta": "Nitrógeno"
+    },
+    {"pregunta": "¿Quién formuló la teoría de la relatividad general?",
+    "respuestas":["Isaac Newton", "Albert Einstein", "Galileo Galilei", "Stephen Hawking"],
+    "respuestaCorrecta": "Albert Einstein"
+    },
+    {"pregunta": "¿A cuántos kilómetros por segundo equivale aproximadamente la velocidad de la luz?",
+    "respuestas":["300", "150", "450", "600"],
+    "respuestaCorrecta": "300"
+    },
+    {"pregunta": "¿Qué planeta se conoce como el 'planeta rojo'?",
+    "respuestas":["Venus", "Marte", "Mercurio", "Júpiter"],
+    "respuestaCorrecta": "Marte"
+    },
+    {"pregunta": "¿Cuál es el elemento más abundante en el universo?",
+    "respuestas":["Helio", "Carbono", "Hidrógeno", "Oxígeno"],
+    "respuestaCorrecta": "Hidrógeno"
+    },
+    {"pregunta": "¿Qué parte de la célula contiene el material genético?",
+    "respuestas":["Mitochondria", "Núcleo", "Ribosoma", "Citoplasma"],
+    "respuestaCorrecta": "Núcleo"
+    }
+],
+
+"geografia":[
+    {"pregunta": "¿Cuál es el océano más grande del mundo?",
+    "respuestas":["Atlántico", "Índico", "Pacífico", "Ártico"],
+    "respuestaCorrecta": "Pacífico"
+    },
+    {"pregunta": "¿Qué río es el más caudaloso del mundo?",
+    "respuestas":["Nilo", "Amazonas", "Yangtsé", "Misisipi"],
+    "respuestaCorrecta": "Amazonas"
+    },
+    {"pregunta": "¿Cuál es el desierto cálido más grande del mundo?",
+    "respuestas":["Gobi", "Sahara", "Kalahari", "Atacama"],
+    "respuestaCorrecta": "Sahara"
+    },
+    {"pregunta": "¿Qué país es el más extenso del mundo?",
+    "respuestas":["Canadá", "China", "Estados Unidos", "Rusia"],
+    "respuestaCorrecta": "Rusia"
+    },
+    {"pregunta": "¿Qué país europeo tiene forma de bota?",
+    "respuestas":["España", "Italia", "Grecia", "Portugal"],
+    "respuestaCorrecta": "Italia"
+    },
+    {"pregunta": "¿Cómo se llama la línea imaginaria que divide la Tierra en hemisferio norte y sur?",
+    "respuestas":["Meridiano de Greenwich", "Ecuador", "Trópico de Cáncer", "Círculo polar ártico"],
+    "respuestaCorrecta": "Ecuador"
+    },
+    {"pregunta": "¿Cuál es el país más poblado del mundo (2024)?",
+    "respuestas":["China", "India", "Estados Unidos", "Indonesia"],
+    "respuestaCorrecta": "India"
+    },
+    {"pregunta": "¿Qué cadena montañosa incluye al Monte Everest?",
+    "respuestas":["Andes", "Montañas Rocosas", "Himalaya", "Alpes"],
+    "respuestaCorrecta": "Himalaya"
+    },
+    {"pregunta": "¿En qué continente se encuentra el desierto de Atacama?",
+    "respuestas":["África", "Asia", "América del Sur", "Oceanía"],
+    "respuestaCorrecta": "América del Sur"
+    },
+    {"pregunta": "¿Qué país tiene más zonas horarias?",
+    "respuestas":["Estados Unidos", "Rusia", "Francia", "Reino Unido"],
+    "respuestaCorrecta": "Francia"
+    }
+],
+
+"arte":[
+    {"pregunta": "¿Quién pintó la Mona Lisa?",
+    "respuestas":["Vincent van Gogh", "Leonardo da Vinci", "Pablo Picasso", "Miguel Ángel"],
+    "respuestaCorrecta": "Leonardo da Vinci"
+    },
+    {"pregunta": "¿Qué artista pintó 'La noche estrellada'?",
+    "respuestas":["Claude Monet", "Vincent van Gogh", "Salvador Dalí", "Edvard Munch"],
+    "respuestaCorrecta": "Vincent van Gogh"
+    },
+    {"pregunta": "¿Quién esculpió el David?",
+    "respuestas":["Donatello", "Bernini", "Miguel Ángel", "Rodin"],
+    "respuestaCorrecta": "Miguel Ángel"
+    },
+    {"pregunta": "¿Qué pintor cubista creó 'Guernica'?",
+    "respuestas":["Georges Braque", "Pablo Picasso", "Juan Gris", "Fernand Léger"],
+    "respuestaCorrecta": "Pablo Picasso"
+    },
+    {"pregunta": "¿A qué movimiento artístico pertenece 'El grito' de Edvard Munch?",
+    "respuestas":["Impresionismo", "Expresionismo", "Surrealismo", "Cubismo"],
+    "respuestaCorrecta": "Expresionismo"
+    },
+    {"pregunta": "¿En qué capilla se encuentra el fresco 'La creación de Adán'?",
+    "respuestas":["Capilla Sixtina", "Capilla Scrovegni", "Capilla Brancacci", "Capilla Palatina"],
+    "respuestaCorrecta": "Capilla Sixtina"
+    },
+    {"pregunta": "¿Qué técnica usa pigmentos suspendidos en agua sobre yeso húmedo?",
+    "respuestas":["Óleo", "Témpera", "Fresco", "Acuarela"],
+    "respuestaCorrecta": "Fresco"
+    },
+    {"pregunta": "¿Quién pintó 'Las meninas'?",
+    "respuestas":["El Greco", "Velázquez", "Goya", "Murillo"],
+    "respuestaCorrecta": "Velázquez"
+    },
+    {"pregunta": "¿Qué movimiento artístico se caracteriza por el uso de formas geométricas y colores primarios?",
+    "respuestas":["Futurismo", "Neoplasticismo", "Dadaísmo", "Fauvismo"],
+    "respuestaCorrecta": "Neoplasticismo"
+    },
+    {"pregunta": "¿En qué museo se encuentra 'La persistencia de la memoria' de Dalí?",
+    "respuestas":["Museo del Prado", "MoMA", "Museo Dalí", "Centre Pompidou"],
+    "respuestaCorrecta": "MoMA"
+    }
+],
+
+"tecnologia":[
+    {"pregunta": "¿Quién fue el cofundador de Apple junto a Steve Jobs?",
+    "respuestas":["Bill Gates", "Steve Wozniak", "Paul Allen", "Larry Page"],
+    "respuestaCorrecta": "Steve Wozniak"
+    },
+    {"pregunta": "¿Qué significan las siglas WWW?",
+    "respuestas":["World Wide Web", "Web World Wide", "Wide World Web", "World Web Wide"],
+    "respuestaCorrecta": "World Wide Web"
+    },
+    {"pregunta": "¿Qué empresa desarrolló el sistema operativo Windows?",
+    "respuestas":["Apple", "IBM", "Microsoft", "Google"],
+    "respuestaCorrecta": "Microsoft"
+    },
+    {"pregunta": "¿En qué año se lanzó el primer iPhone?",
+    "respuestas":["2005", "2007", "2009", "2010"],
+    "respuestaCorrecta": "2007"
+    },
+    {"pregunta": "¿Qué significan las siglas CPU?",
+    "respuestas":["Central Processing Unit", "Computer Personal Unit", "Central Program Unit", "Core Processing Unit"],
+    "respuestaCorrecta": "Central Processing Unit"
+    },
+    {"pregunta": "¿Quién fundó Facebook?",
+    "respuestas":["Jack Dorsey", "Mark Zuckerberg", "Elon Musk", "Jeff Bezos"],
+    "respuestaCorrecta": "Mark Zuckerberg"
+    },
+    {"pregunta": "¿Qué empresa desarrolla el sistema operativo Android?",
+    "respuestas":["Apple", "Microsoft", "Google", "Samsung"],
+    "respuestaCorrecta": "Google"
+    },
+    {"pregunta": "¿Cuál fue el primer lenguaje de programación de alto nivel?",
+    "respuestas":["Fortran", "COBOL", "BASIC", "C"],
+    "respuestaCorrecta": "Fortran"
+    },
+    {"pregunta": "¿Qué protocolo se usa para enviar correos electrónicos?",
+    "respuestas":["HTTP", "FTP", "SMTP", "SSH"],
+    "respuestaCorrecta": "SMTP"
+    },
+    {"pregunta": "¿Qué significa 'open source' en español?",
+    "respuestas":["Código abierto", "Código libre", "Software gratis", "Código público"],
+    "respuestaCorrecta": "Código abierto"
+    }
+],
+
+"animales":[
+    {"pregunta": "¿Cuál es el animal terrestre más grande?",
+    "respuestas":["Rinoceronte", "Hipopótamo", "Elefante africano", "Jirafa"],
+    "respuestaCorrecta": "Elefante africano"
+    },
+    {"pregunta": "¿Qué animal es el más rápido en tierra?",
+    "respuestas":["Leopardo", "Guepardo", "León", "Antílope"],
+    "respuestaCorrecta": "Guepardo"
+    },
+    {"pregunta": "¿Cuántas patas tiene una araña?",
+    "respuestas":["6", "8", "10", "12"],
+    "respuestaCorrecta": "8"
+    },
+    {"pregunta": "¿Qué mamífero vuela?",
+    "respuestas":["Ardilla voladora", "Murciélago", "Colugo", "Petauro"],
+    "respuestaCorrecta": "Murciélago"
+    },
+    {"pregunta": "¿Cuántos corazones tiene un pulpo?",
+    "respuestas":["1", "2", "3", "4"],
+    "respuestaCorrecta": "3"
+    },
+    {"pregunta": "¿Qué ave antártica no vuela pero nada muy bien?",
+    "respuestas":["Albatros", "Petrel", "Pingüino", "Cormorán"],
+    "respuestaCorrecta": "Pingüino"
+    },
+    {"pregunta": "¿Qué animal tiene la mordida más fuerte?",
+    "respuestas":["León", "Tiburón blanco", "Cocodrilo", "Hipopótamo"],
+    "respuestaCorrecta": "Cocodrilo"
+    },
+    {"pregunta": "¿Cuál es el único mamífero que pone huevos?",
+    "respuestas":["Ornitorrinco", "Equidna", "Ambos son correctos", "Ninguno"],
+    "respuestaCorrecta": "Ambos son correctos"
+    },
+    {"pregunta": "¿Qué insecto vive en colonias con una reina?",
+    "respuestas":["Mariposa", "Abeja", "Escarabajo", "Mosca"],
+    "respuestaCorrecta": "Abeja"
+    },
+    {"pregunta": "¿Qué animal cambia de color para camuflarse?",
+    "respuestas":["Canguro", "Camaleón", "Camello", "Castor"],
+    "respuestaCorrecta": "Camaleón"
+    }
 ]
 }
 

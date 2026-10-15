@@ -32,6 +32,8 @@
     btnRetry: document.getElementById("btn-retry"),
     btnResume: document.getElementById("btn-resume")
   };
+  var stage = document.querySelector(".sk-stage");
+  function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
 
   // Presets de dificultad. every = cada cuántos pasos se mueve el enemigo (0 = sin enemigo)
   // aggro = distancia a la que el enemigo empieza a perseguir la cabeza del jugador
@@ -109,6 +111,7 @@
     S.ensure(); S.unlock();
     reset();
     state = "playing";
+    setPlaying(true);
     els.overlayStart.classList.add("sk-overlay--hidden");
     els.overlayPause.classList.add("sk-overlay--hidden");
     els.overlayOver.classList.add("sk-overlay--hidden");
@@ -117,8 +120,8 @@
   }
 
   function togglePause() {
-    if (state === "playing") { state = "paused"; els.overlayPause.classList.remove("sk-overlay--hidden"); }
-    else if (state === "paused") { state = "playing"; els.overlayPause.classList.add("sk-overlay--hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
+    if (state === "playing") { state = "paused"; setPlaying(false); els.overlayPause.classList.remove("sk-overlay--hidden"); }
+    else if (state === "paused") { state = "playing"; setPlaying(true); els.overlayPause.classList.add("sk-overlay--hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
   }
 
   function turn(d) {
@@ -223,6 +226,7 @@
 
   function die(reason) {
     state = "over";
+    setPlaying(false);
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     S.hit(); S.over();
     vibrate(60);
@@ -344,17 +348,6 @@
     if (state === "menu" || state === "over") { if (e.code === "Space" || e.code === "Enter") start(); return; }
     if (state === "paused") { if (e.code === "Space" || e.code === "Enter") togglePause(); return; }
     if (KEYS[e.code]) turn(KEYS[e.code]);
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll(".sk-touch__btn[data-dir]"), function (btn) {
-    btn.addEventListener("pointerdown", function (e) {
-      e.preventDefault();
-      var d = {
-        up: { x: 0, y: -1 }, down: { x: 0, y: 1 },
-        left: { x: -1, y: 0 }, right: { x: 1, y: 0 }
-      }[btn.getAttribute("data-dir")];
-      if (state === "playing") turn(d);
-    });
   });
 
   // selector de dificultad

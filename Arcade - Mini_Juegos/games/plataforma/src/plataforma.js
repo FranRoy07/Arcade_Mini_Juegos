@@ -39,6 +39,8 @@
     btnRetry: document.getElementById("btn-retry"),
     btnResume: document.getElementById("btn-resume")
   };
+  var stage = document.querySelector(".pr-stage");
+  function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
 
   var touch = { left: false, right: false, up: false };
 
@@ -112,6 +114,7 @@
     els.overBest.textContent = isRecord ? "¡Nuevo récord de puntaje!" : "Récord: " + best;
     setBest();
     showHud(false);
+    setPlaying(false);
     els.overlayOver.classList.remove("pr-hidden");
   }
 
@@ -130,6 +133,7 @@
     els.overlayPause.classList.add("pr-hidden");
     els.overlayOver.classList.add("pr-hidden");
 
+    setPlaying(true);
     game = new Phaser.Game(config);
   }
 
@@ -444,11 +448,13 @@
     if (!scene || gameOver) return;
     if (!paused) {
       paused = true;
+      setPlaying(false);
       scene.physics.world.pause();
       if (scene.time) scene.time.paused = true;
       els.overlayPause.classList.remove("pr-hidden");
     } else {
       paused = false;
+      setPlaying(true);
       scene.physics.world.resume();
       if (scene.time) scene.time.paused = false;
       els.overlayPause.classList.add("pr-hidden");

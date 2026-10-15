@@ -2,8 +2,8 @@
   --bg: #05070f;
   --x: #00e5ff;
   --o: #ff4d8d;
-  --text: #eef1ff;
-  --muted: #93a0c6;
+  --text: #f0f4ff;
+  --muted: #a8b4d6;
 }
 
 * { box-sizing: border-box; }
@@ -23,10 +23,10 @@ body {
   width: min(94vw, 520px);
   padding: 22px;
   border-radius: 20px;
-  background: rgba(10, 14, 28, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 255, 0.15);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 14, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 255, 0.18);
+  backdrop-filter: blur(12px);
 }
 
 .tt-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -39,8 +39,8 @@ body {
 .tt-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: center; align-items: center; }
 .tt-diff, .tt-mode { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--muted); }
 .tt-diff__btn, .tt-mode__btn {
-  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04); color: var(--muted);
+  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06); color: var(--muted);
   font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -77,21 +77,21 @@ body {
   font-size: clamp(2.4rem, 11vw, 3.4rem);
   font-weight: 900;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text);
   cursor: pointer;
-  transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
-.tt-cell:hover:not(.is-filled) { background: rgba(0, 229, 255, 0.08); }
-.tt-cell:active:not(.is-filled) { background: rgba(0, 229, 255, 0.16); }
-.tt-cell.is-x { color: var(--x); text-shadow: 0 0 18px rgba(0, 229, 255, 0.6); }
-.tt-cell.is-o { color: var(--o); text-shadow: 0 0 18px rgba(255, 77, 141, 0.6); }
-.tt-cell.is-win { background: rgba(6, 214, 160, 0.16); box-shadow: inset 0 0 0 2px rgba(6, 214, 160, 0.6); }
+.tt-cell:hover:not(.is-filled) { background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.3); }
+.tt-cell:active:not(.is-filled) { background: rgba(0, 229, 255, 0.2); }
+.tt-cell.is-x { color: var(--x); text-shadow: 0 0 20px rgba(0, 229, 255, 0.8); }
+.tt-cell.is-o { color: var(--o); text-shadow: 0 0 20px rgba(255, 77, 141, 0.8); }
+.tt-cell.is-win { background: rgba(6, 214, 160, 0.2); box-shadow: inset 0 0 0 2px rgba(6, 214, 160, 0.7); border-color: rgba(6, 214, 160, 0.5); }
 .tt-cell.is-filled { cursor: default; }
 
 .tt-line { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
-.tt-line line { stroke: #06d6a0; stroke-width: 0.09; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(6, 214, 160, 0.9)); }
+.tt-line line { stroke: #06d6a0; stroke-width: 0.1; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(6, 214, 160, 1)); }
 
 .tt-actions { display: flex; gap: 10px; margin-top: 18px; justify-content: center; }
 
@@ -100,9 +100,19 @@ body {
   font-family: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer;
   text-decoration: none; transition: transform 0.14s ease, background 0.14s ease;
 }
-.tt-btn--primary { background: linear-gradient(135deg, var(--x), var(--o)); color: #04121a; box-shadow: 0 10px 26px rgba(0, 229, 255, 0.3); }
+.tt-btn--primary { background: linear-gradient(135deg, var(--x), var(--o)); color: #04121a; box-shadow: 0 10px 26px rgba(0, 229, 255, 0.35); }
 .tt-btn--primary:hover { transform: translateY(-2px); }
-.tt-btn--ghost { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: var(--text); }
-.tt-btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.tt-btn--ghost { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: var(--text); }
+.tt-btn--ghost:hover { background: rgba(255, 255, 255, 0.14); }
 
 .tt-hint { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: 0.76rem; }
+
+/* Móvil: contraste extra y botones más grandes */
+@media (pointer: coarse) {
+  .tt-cell {
+    border-width: 2px;
+    font-size: clamp(2.8rem, 12vw, 3.6rem);
+  }
+  .tt-diff__btn, .tt-mode__btn { padding: 8px 14px; font-size: 0.8rem; }
+  .tt-btn { padding: 13px 28px; font-size: 0.95rem; }
+}

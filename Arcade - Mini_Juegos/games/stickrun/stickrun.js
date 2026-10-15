@@ -62,6 +62,8 @@
     btnRun: document.getElementById("btn-run"),
     btnBrake: document.getElementById("btn-brake")
   };
+  var stage = document.querySelector(".sr-stage");
+  function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
 
   // ----- Biomas -----
   function col(r, g, b) { return [r, g, b]; }
@@ -195,6 +197,7 @@
     countT = 3.0;
     last = performance.now();
     if (!raf) raf = requestAnimationFrame(loop);
+    setPlaying(true);
   }
 
   function maxSpeed() {
@@ -229,9 +232,11 @@
   function togglePause() {
     if (state === "playing") {
       state = "paused";
+      setPlaying(false);
       els.overlayPause.classList.remove("sr-overlay--hidden");
     } else if (state === "paused") {
       state = "playing";
+      setPlaying(true);
       els.overlayPause.classList.add("sr-overlay--hidden");
       last = performance.now();
       if (!raf) raf = requestAnimationFrame(loop);
@@ -317,6 +322,7 @@
 
   function endGame(reason) {
     state = "over";
+    setPlaying(false);
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     S.over();
     finishRun(reason || "bull");

@@ -29,12 +29,13 @@ body {
 
 .pr-stage {
   position: relative;
-  width: min(96vw, calc((100dvh - var(--navH-safe, 52px)) * 1.3333333), 940px);
+  width: min(96vw, calc((100dvh - var(--navH-safe, 8px)) * 1.3333333), 940px);
   aspect-ratio: 4 / 3;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 255, 0.25);
   background: #05070f;
+  transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pr-canvas { position: absolute; inset: 0; }
@@ -49,7 +50,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px 14px;
-  padding: calc(12px + var(--navH-safe, 52px)) 16px 12px;
+  padding: calc(12px + var(--navH-safe, 8px)) 16px 12px calc(56px + var(--navH-safe, 8px));
   font-size: 0.9rem;
   background: linear-gradient(180deg, rgba(5, 7, 15, 0.75), rgba(5, 7, 15, 0));
   pointer-events: none;
@@ -82,7 +83,7 @@ body {
 .pr-power {
   position: absolute;
   left: 50%;
-  top: calc(64px + var(--navH-safe, 52px));
+  top: calc(64px + var(--navH-safe, 8px));
   transform: translateX(-50%);
   display: flex;
   gap: 8px;
@@ -139,9 +140,11 @@ body {
   gap: 14px;
   padding: 24px;
   text-align: center;
-  background: radial-gradient(600px 420px at 50% 40%, rgba(9, 14, 32, 0.72), rgba(5, 7, 15, 0.92));
+  background: radial-gradient(600px 420px at 50% 40%, rgba(9, 14, 32, 0.92), rgba(5, 7, 15, 0.98));
   backdrop-filter: blur(6px);
-  z-index: 5;
+  z-index: 10;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .pr-hidden { display: none; }
@@ -230,6 +233,7 @@ kbd {
   gap: 12px;
   padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 6;
+  pointer-events: none;
 }
 .pr-touch__side { display: flex; gap: 12px; }
 .pr-touch__btn {
@@ -244,19 +248,19 @@ kbd {
   backdrop-filter: blur(4px);
   user-select: none;
   touch-action: none;
+  pointer-events: auto;
 }
 .pr-touch__btn--jump { width: auto; padding: 0 22px; font-size: 0.95rem; letter-spacing: 0.08em; background: rgba(0, 229, 255, 0.22); border-color: rgba(0, 229, 255, 0.5); }
 .pr-touch__btn:active { transform: scale(0.96); }
 
-@media (pointer: coarse) {
-  .pr-touch { display: flex; }
-}
+/* Mostrar controles solo cuando la partida está activa */
+.pr-stage.is-playing .pr-touch { display: flex; }
 
 @media (max-width: 560px) {
   .pr-stat__value { font-size: 1rem; }
   .pr-time__track { width: 60px; }
   .pr-hearts { font-size: 1rem; }
-  .pr-hud { gap: 6px 10px; padding: calc(8px + var(--navH-safe, 52px)) 12px 8px; }
+  .pr-hud { gap: 6px 10px; padding: calc(8px + var(--navH-safe, 8px)) 12px 8px calc(56px + var(--navH-safe, 8px)); }
 }
 
 /* Rotate hint for portrait mobile */
@@ -282,4 +286,38 @@ kbd {
 
 @media (orientation: portrait) and (pointer: coarse) {
   .pr-rotate { display: flex; }
+}
+
+/* Móvil: full-screen sin bordes redondeados, sin sombras, canvas con object-fit:contain */
+@media (pointer: coarse) {
+  .pr-stage {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    aspect-ratio: auto;
+    box-shadow: none;
+  }
+  .pr-canvas canvas {
+    object-fit: contain;
+  }
+  .pr-hud {
+    padding-left: calc(56px + var(--navH-safe, 8px));
+    padding-right: 16px;
+  }
+  .pr-overlay { padding: 20px 16px; gap: 10px; }
+  .pr-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+  .pr-overlay__text { font-size: 0.9rem; max-width: 90%; }
+  .pr-btn { padding: 12px 24px; font-size: 0.9rem; }
+  .pr-power { top: calc(50px + var(--navH-safe, 8px)); }
+}
+
+/* Pantallas muy bajas (landscape móvil) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .pr-overlay { padding: 12px 12px; gap: 8px; }
+  .pr-overlay__title { font-size: 1.6rem; }
+  .pr-overlay__text { font-size: 0.82rem; }
+  .pr-btn { padding: 10px 20px; font-size: 0.85rem; }
+  .pr-hud { font-size: 0.72rem; gap: 6px 10px; padding-top: calc(8px + var(--navH-safe, 8px)); }
 }

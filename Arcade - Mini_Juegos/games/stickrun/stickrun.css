@@ -28,12 +28,13 @@ body {
 
 .sr-stage {
   position: relative;
-  width: min(96vw, calc((100dvh - var(--navH-safe, 52px)) * 1.7777778), 1100px);
+  width: min(96vw, calc((100dvh - var(--navH-safe, 8px)) * 1.7777778), 1100px);
   aspect-ratio: 16 / 9;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(6, 214, 160, 0.25);
   background: #05070f;
+  transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
 }
 
 #game {
@@ -49,7 +50,7 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: calc(14px + var(--navH-safe, 52px)) 16px 14px;
+  padding: calc(14px + var(--navH-safe, 8px)) 16px 14px calc(56px + var(--navH-safe, 8px));
   font-size: 0.9rem;
   pointer-events: none;
 }
@@ -171,9 +172,11 @@ body {
   gap: 14px;
   padding: 24px;
   text-align: center;
-  background: radial-gradient(600px 400px at 50% 40%, rgba(10, 16, 36, 0.72), rgba(5, 7, 15, 0.92));
+  background: radial-gradient(600px 400px at 50% 40%, rgba(10, 16, 36, 0.92), rgba(5, 7, 15, 0.98));
   backdrop-filter: blur(6px);
-  z-index: 5;
+  z-index: 10;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sr-overlay--hidden { display: none; }
@@ -279,6 +282,7 @@ kbd {
   gap: 12px;
   padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 6;
+  pointer-events: none;
 }
 
 .sr-touch__cluster {
@@ -300,6 +304,7 @@ kbd {
   backdrop-filter: blur(4px);
   user-select: none;
   touch-action: none;
+  pointer-events: auto;
 }
 
 .sr-touch__btn--jump { background: rgba(6, 214, 160, 0.22); border-color: rgba(6, 214, 160, 0.5); }
@@ -307,9 +312,8 @@ kbd {
 .sr-touch__btn--brake { background: rgba(255, 77, 141, 0.18); border-color: rgba(255, 77, 141, 0.5); }
 .sr-touch__btn:active { transform: scale(0.97); }
 
-@media (pointer: coarse) {
-  .sr-touch { display: flex; }
-}
+/* Mostrar controles solo cuando la partida está activa */
+.sr-stage.is-playing .sr-touch { display: flex; }
 
 @media (max-width: 620px) {
   .sr-gap { max-width: 150px; }
@@ -341,4 +345,37 @@ kbd {
 
 @media (orientation: portrait) and (pointer: coarse) {
   .sr-rotate { display: flex; }
+}
+
+/* Móvil: full-screen sin bordes redondeados, sin sombras */
+@media (pointer: coarse) {
+  .sr-stage {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    aspect-ratio: auto;
+    box-shadow: none;
+  }
+  #game {
+    object-fit: contain;
+  }
+  .sr-hud {
+    padding-left: calc(56px + var(--navH-safe, 8px));
+    padding-right: 16px;
+  }
+  .sr-overlay { padding: 20px 16px; gap: 10px; }
+  .sr-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+  .sr-overlay__text { font-size: 0.9rem; max-width: 90%; }
+  .sr-btn { padding: 12px 24px; font-size: 0.9rem; }
+}
+
+/* Pantallas muy bajas (landscape móvil) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .sr-overlay { padding: 12px 12px; gap: 8px; }
+  .sr-overlay__title { font-size: 1.6rem; }
+  .sr-overlay__text { font-size: 0.82rem; }
+  .sr-btn { padding: 10px 20px; font-size: 0.85rem; }
+  .sr-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(8px + var(--navH-safe, 8px)); }
 }

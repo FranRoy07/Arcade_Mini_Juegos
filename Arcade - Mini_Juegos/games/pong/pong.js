@@ -15,7 +15,7 @@
   var ctx = canvas.getContext("2d");
   var W = canvas.width, H = canvas.height;
 
-  var els = {
+var els = {
     sLeft: document.getElementById("hud-left"),
     sRight: document.getElementById("hud-right"),
     pause: document.getElementById("btn-pause"),
@@ -30,6 +30,8 @@
     diffRow: document.getElementById("diff-row"),
     cpuWins: document.getElementById("cpu-wins")
   };
+  var stage = document.querySelector(".pg-stage");
+  function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
 
   var PADDLE_W = 14, PADDLE_H = 90, BALL_R = 9, WIN_SCORE = 7;
   var speeds = { easy: 250, normal: 390, hard: 570 };
@@ -98,12 +100,13 @@
     els.overlayPause.classList.add("pg-hidden");
     els.overlayOver.classList.add("pg-hidden");
     last = performance.now();
+    setPlaying(true);
     if (!raf) raf = requestAnimationFrame(loop);
   }
 
   function togglePause() {
-    if (state === "playing") { state = "paused"; els.overlayPause.classList.remove("pg-hidden"); }
-    else if (state === "paused") { state = "playing"; els.overlayPause.classList.add("pg-hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
+    if (state === "playing") { state = "paused"; setPlaying(false); els.overlayPause.classList.remove("pg-hidden"); }
+    else if (state === "paused") { state = "playing"; setPlaying(true); els.overlayPause.classList.add("pg-hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
   }
 
   function update(dt) {
@@ -184,6 +187,7 @@
   function checkWin() {
     if (scoreL >= WIN_SCORE || scoreR >= WIN_SCORE) {
       state = "over";
+      setPlaying(false);
       if (raf) { cancelAnimationFrame(raf); raf = null; }
       els.overScore.textContent = scoreL + " - " + scoreR;
       if (mode === "cpu") {

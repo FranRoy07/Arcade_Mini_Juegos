@@ -21,24 +21,34 @@ body {
   overscroll-behavior: none;
 }
 
+/* Stage: full-screen en móvil, centrado en desktop */
 .bo-stage {
   position: relative;
-  width: min(96vw, calc((100dvh - var(--navH-safe, 52px)) * 1.6), 900px);
+  width: min(96vw, calc((100dvh - var(--navH-safe, 8px)) * 1.6), 900px);
   aspect-ratio: 8 / 5;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(251, 146, 60, 0.28);
   background: #05070f;
+  transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
 }
-#game { display: block; width: 100%; height: 100%; touch-action: none; cursor: none; }
 
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: none;
+}
+
+/* HUD: padding izquierdo para no chocar con botón ☰ */
 .bo-hud {
   position: absolute;
   top: 0; left: 0; right: 0;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: calc(12px + var(--navH-safe, 52px)) 18px 12px;
+  padding: calc(12px + var(--navH-safe, 8px)) 18px 12px calc(56px + var(--navH-safe, 8px));
   pointer-events: none;
   font-size: 0.82rem;
   color: var(--muted);
@@ -59,13 +69,16 @@ body {
 }
 .bo-pause:hover { border-color: var(--brand); background: rgba(251, 146, 60, 0.14); }
 
+/* Overlays: scrollables, por encima de todo */
 .bo-overlay {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 14px; padding: 24px; text-align: center;
-  background: radial-gradient(600px 400px at 50% 40%, rgba(9, 14, 32, 0.72), rgba(5, 7, 15, 0.93));
+  background: radial-gradient(600px 400px at 50% 40%, rgba(9, 14, 32, 0.92), rgba(5, 7, 15, 0.98));
   backdrop-filter: blur(6px);
-  z-index: 5;
+  z-index: 10;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .bo-hidden { display: none; }
 
@@ -103,7 +116,7 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
 .bo-diff__btn { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); color: var(--muted); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
 .bo-diff__btn.is-active { color: #1a0d02; background: var(--brand); border-color: transparent; }
 
-/* Rotate hint for portrait mobile */
+/* Rotate hint para portrait */
 .bo-rotate {
   position: fixed;
   inset: 0;
@@ -128,7 +141,35 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
   .bo-rotate { display: flex; }
 }
 
-@media (max-width: 520px) {
-  .bo-hud { gap: 10px; font-size: 0.72rem; padding: calc(10px + var(--navH-safe, 52px)) 14px 10px; }
-  .bo-hud__item b { font-size: 0.9rem; }
+/* Móvil: full-screen sin bordes redondeados, sin sombras, canvas con object-fit:contain */
+@media (pointer: coarse) {
+  .bo-stage {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    aspect-ratio: auto;
+    box-shadow: none;
+  }
+  #game {
+    object-fit: contain;
+  }
+  .bo-hud {
+    padding-left: calc(56px + var(--navH-safe, 8px));
+    padding-right: 18px;
+  }
+  .bo-overlay { padding: 20px 16px; gap: 10px; }
+  .bo-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+  .bo-overlay__text { font-size: 0.9rem; max-width: 90%; }
+  .bo-btn { padding: 12px 24px; font-size: 0.9rem; }
+}
+
+/* Pantallas muy bajas (landscape móvil) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .bo-overlay { padding: 12px 12px; gap: 8px; }
+  .bo-overlay__title { font-size: 1.6rem; }
+  .bo-overlay__text { font-size: 0.82rem; }
+  .bo-btn { padding: 10px 20px; font-size: 0.85rem; }
+  .bo-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(8px + var(--navH-safe, 8px)); }
 }
