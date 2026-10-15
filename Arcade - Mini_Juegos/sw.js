@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v9";
+var VERSION = "arcade-v10";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -157,7 +157,7 @@ self.addEventListener("install", function (event) {
     caches.open(CACHE).then(function (cache) {
       return Promise.all(
         ASSETS.map(function (url) {
-          return cache.add(url).catch(function () { return null; });
+          return cache.add(new Request(url, { cache: "reload" })).catch(function () { return null; });
         })
       );
     }).then(function () {

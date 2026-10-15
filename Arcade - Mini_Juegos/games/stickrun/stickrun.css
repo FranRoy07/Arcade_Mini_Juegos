@@ -354,9 +354,10 @@ kbd {
 }
 
 /* Móvil: full-screen sin bordes redondeados, sin sombras */
-@media (pointer: coarse) {
+@media (pointer: coarse), (any-pointer: coarse) {
   .sr-stage {
     width: 100vw;
+    height: 100vh;
     height: 100dvh;
     max-width: none;
     max-height: none;
@@ -368,8 +369,7 @@ kbd {
     object-fit: contain;
   }
   .sr-hud {
-    padding-left: calc(56px + var(--navH-safe, 8px));
-    padding-right: 16px;
+    padding: 4px 16px 8px calc(56px + var(--navH-safe, 8px));
   }
   .sr-overlay { padding: 20px 16px; gap: 10px; }
   .sr-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
@@ -383,7 +383,7 @@ kbd {
   .sr-overlay__title { font-size: 1.6rem; }
   .sr-overlay__text { font-size: 0.82rem; }
   .sr-btn { padding: 10px 20px; font-size: 0.85rem; }
-  .sr-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(8px + var(--navH-safe, 8px)); }
+  .sr-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(2px + var(--navH-safe, 8px)); }
   .sr-touch { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
   .sr-touch__btn { width: 60px; height: 40px; font-size: 0.58rem; }
 }
