@@ -62,6 +62,26 @@ body {
   line-height: 1.5;
 }
 
+/* ------------------------------ Sonido ------------------------------ */
+.mm-sound {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  z-index: 70;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(10, 14, 28, 0.72);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.mm-sound:hover { border-color: var(--accent); }
+.mm-sound.is-off { color: var(--muted); }
+
 /* ------------------------------- HUD -------------------------------- */
 .mm-hud {
   margin-top: 26px;
@@ -101,6 +121,8 @@ body {
 
 .mm-timebar__fill.is-low { background: linear-gradient(90deg, #ffd166, var(--bad)); }
 
+.mm-record { margin: 12px 0 0; font-size: 0.8rem; color: var(--muted); letter-spacing: 0.02em; }
+
 /* ------------------------------ TABLERO ----------------------------- */
 .mm-board {
   margin-top: 22px;
@@ -108,6 +130,8 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
+
+.mm-board--hidden { display: none; }
 
 .mm-card {
   position: relative;
@@ -171,6 +195,68 @@ body {
   box-shadow: 0 0 24px rgba(255, 77, 109, 0.55);
 }
 
+/* ---------------------------- INICIO -------------------------------- */
+.mm-start {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 6, 14, 0.9);
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+}
+.mm-start--hidden { display: none; }
+
+.mm-start__box {
+  width: min(460px, 100%);
+  margin: auto;
+  padding: 28px 24px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #141a30, #0b1020);
+  box-shadow: 0 34px 76px rgba(0, 0, 0, 0.65);
+  animation: mm-pop 0.3s ease;
+}
+
+.mm-start__kicker {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mm-start__title { margin: 0 0 10px; font-size: 1.5rem; font-weight: 900; }
+.mm-start__text { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+
+.mm-opts { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+.mm-opt { display: flex; flex-direction: column; gap: 7px; align-items: center; }
+.mm-opt__label { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.mm-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+.mm-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.mm-chip:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); color: var(--text); }
+.mm-chip.is-active {
+  color: #04121a;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+}
+.mm-chip--wide { width: 100%; }
+
 /* ------------------------------ MODAL ------------------------------- */
 .mm-modal {
   position: fixed;
@@ -205,7 +291,7 @@ body {
   margin: 0 0 6px;
   font-size: 0.72rem;
   letter-spacing: 0.24em;
-  text-transform: uppercase.
+  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -217,7 +303,7 @@ body {
 .mm-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center
+  justify-content: center;
   padding: 12px 26px;
   border-radius: 999px;
   border: 1px solid transparent;

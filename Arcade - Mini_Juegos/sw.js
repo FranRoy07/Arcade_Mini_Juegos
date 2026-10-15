@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v7";
+var VERSION = "arcade-v8";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -83,6 +83,7 @@ var ASSETS = [
   "./games/memoria/index.html",
   "./games/memoria/memoria.css",
   "./games/memoria/memoria.js",
+  "./games/memoria/memoria-core.js",
   "./games/memoria/logo.png",
   "./games/memoria/numeros/index.html",
   "./games/memoria/numeros/memoria-numeros.css",
