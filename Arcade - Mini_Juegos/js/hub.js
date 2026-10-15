@@ -231,19 +231,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ------------------- Sticky toolbar shadow on scroll ----------------
+  // ------------------- Fixed toolbar shadow on scroll ----------------
   if (toolbar) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        toolbar.classList.toggle("is-stuck", entry.intersectionRatio < 1);
-      });
-    }, { rootMargin: "-1px 0px 0px 0px", threshold: [1] });
-    var sentinel = document.createElement("div");
-    sentinel.style.height = "1px";
-    sentinel.style.marginTop = "-1px";
-    sentinel.style.visibility = "hidden";
-    document.body.insertBefore(sentinel, document.body.firstChild);
-    observer.observe(sentinel);
+    function onScroll() {
+      toolbar.classList.toggle("is-stuck", window.scrollY > 80);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   // ------------------------------- Init -------------------------------

@@ -31,6 +31,7 @@ body {
               linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
   background-attachment: fixed;
   overflow-x: hidden;
+  padding-top: calc(var(--navH-safe, 52px) + 70px);
 }
 
 /* Halo animado de fondo */
@@ -401,21 +402,25 @@ body::before {
 
 /* ------------------------------ TOOLBAR ---------------------------- */
 .toolbar {
-  position: sticky;
+  position: fixed;
   top: var(--navH-safe, 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100vw - 32px));
+  max-width: 1180px;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
-  margin: 0 4px 20px;
   padding: 10px 12px;
   background: linear-gradient(180deg, rgba(7, 9, 18, 0.95), rgba(7, 9, 18, 0.8));
   border-radius: 14px;
   border: 1px solid var(--border);
   backdrop-filter: blur(10px);
   transition: box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 .toolbar.is-stuck {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 229, 255, 0.1);
@@ -561,13 +566,13 @@ body::before {
 .hub-install[hidden] { display: none; }
 
 @media (max-width: 768px) {
-  .toolbar { top: var(--navH-safe, 52px); }
   .filters { gap: 6px; }
   .chip { padding: 7px 12px; font-size: 0.78rem; }
   .seg { padding: 6px 10px; font-size: 0.76rem; }
   .sort { flex-wrap: wrap; }
   .hub-sound { top: calc(var(--navH-safe, 52px) + 8px); right: 12px; }
   .hub-install { top: calc(var(--navH-safe, 52px) + 50px); right: 12px; }
+  body { padding-top: calc(var(--navH-safe, 52px) + 60px); }
 }
 
 @media (max-width: 560px) {
