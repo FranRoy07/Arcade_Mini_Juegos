@@ -506,7 +506,7 @@ body::before {
 /* --------------------------- TOGGLE DE SONIDO ---------------------- */
 .hub-sound {
   position: fixed;
-  top: 14px;
+  top: calc(var(--navH, 52px) + 8px);
   right: 14px;
   z-index: 99999;
   padding: 9px 14px;
@@ -534,7 +534,7 @@ body::before {
 /* --------------------------- INSTALAR APP -------------------------- */
 .hub-install {
   position: fixed;
-  top: 58px;
+  top: calc(var(--navH, 52px) + 50px);
   right: 14px;
   z-index: 99999;
   padding: 9px 14px;
