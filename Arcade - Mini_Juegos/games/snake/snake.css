@@ -17,14 +17,15 @@ body {
   display: grid;
   place-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .sk-stage {
   position: relative;
-  width: min(92vw, 560px);
+  width: min(92vw, 92dvh, 560px);
   aspect-ratio: 1 / 1;
-  max-height: 92vh;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(6, 214, 160, 0.3);
@@ -39,7 +40,7 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 12px 16px;
+  padding: calc(12px + var(--navH-safe, 52px)) 16px 12px;
   pointer-events: none;
 }
 

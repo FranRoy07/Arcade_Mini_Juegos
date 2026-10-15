@@ -16,14 +16,15 @@ body {
   display: grid;
   place-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .bo-stage {
   position: relative;
-  width: min(96vw, 900px);
+  width: min(96vw, calc((100dvh - var(--navH-safe, 52px)) * 1.6), 900px);
   aspect-ratio: 8 / 5;
-  max-height: 92vh;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(251, 146, 60, 0.28);
@@ -37,7 +38,7 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 18px;
+  padding: calc(12px + var(--navH-safe, 52px)) 18px 12px;
   pointer-events: none;
   font-size: 0.82rem;
   color: var(--muted);
@@ -102,7 +103,32 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
 .bo-diff__btn { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); color: var(--muted); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
 .bo-diff__btn.is-active { color: #1a0d02; background: var(--brand); border-color: transparent; }
 
+/* Rotate hint for portrait mobile */
+.bo-rotate {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(5, 7, 15, 0.98);
+  z-index: 10000;
+  backdrop-filter: blur(8px);
+}
+.bo-rotate svg { width: 64px; height: 64px; color: var(--brand); animation: bo-rotate-pulse 2s ease-in-out infinite; }
+@keyframes bo-rotate-pulse { 0%,100% { transform: rotate(-90deg) scale(1); } 50% { transform: rotate(-90deg) scale(1.1); } }
+.bo-rotate__text { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.bo-rotate__btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: 1px solid var(--brand); background: transparent; color: var(--brand); font-weight: 700; cursor: pointer; }
+.bo-rotate__btn:hover { background: rgba(251, 146, 60, 0.15); }
+
+@media (orientation: portrait) and (pointer: coarse) {
+  .bo-rotate { display: flex; }
+}
+
 @media (max-width: 520px) {
-  .bo-hud { gap: 10px; font-size: 0.72rem; }
+  .bo-hud { gap: 10px; font-size: 0.72rem; padding: calc(10px + var(--navH-safe, 52px)) 14px 10px; }
   .bo-hud__item b { font-size: 0.9rem; }
 }

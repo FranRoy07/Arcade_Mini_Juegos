@@ -21,6 +21,15 @@
     <a class="mg-back" href="../../index.html">&larr; Menú</a>
   </nav>
 
+  <!-- Rotate hint for portrait mobile -->
+  <div class="pg-rotate" id="rotate-hint" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M4 12a8 8 0 0 1 8-8V0l4 4-4 4v-4a4 4 0 0 0-4 4h12a4 4 0 0 1 0 8H8v4a8 8 0 0 1-8-8z"/>
+    </svg>
+    <span class="pg-rotate__text">Girá el teléfono para jugar</span>
+    <button class="pg-rotate__btn" type="button" id="rotate-dismiss">Jugar igual</button>
+  </div>
+
   <div class="pg-stage">
     <canvas id="game" width="800" height="500"></canvas>
 
@@ -72,5 +81,17 @@
   <script src="../../js/arcade.js"></script>
   <script src="pong.js"></script>
   <script src="../../js/nav.js"></script>
+  <script>
+    (function () {
+      var rh = document.getElementById('rotate-hint');
+      var dismiss = document.getElementById('rotate-dismiss');
+      if (rh && dismiss) {
+        dismiss.addEventListener('click', function () {
+          rh.hidden = true;
+          rh.style.display = 'none';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

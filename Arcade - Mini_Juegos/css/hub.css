@@ -298,7 +298,7 @@ body::before {
 .card__badge {
   position: absolute;
   top: 12px;
-  left: 12px;
+  right: 12px;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 0.72rem;
@@ -401,19 +401,40 @@ body::before {
 
 /* ------------------------------ TOOLBAR ---------------------------- */
 .toolbar {
+  position: sticky;
+  top: var(--navH-safe, 52px);
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
   margin: 0 4px 20px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, rgba(7, 9, 18, 0.95), rgba(7, 9, 18, 0.8));
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+.toolbar.is-stuck {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 229, 255, 0.1);
+  background: linear-gradient(180deg, rgba(7, 9, 18, 0.98), rgba(7, 9, 18, 0.9));
 }
 
 .filters {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  margin-bottom: -4px;
 }
+.filters::-webkit-scrollbar { display: none; }
+.chip { scroll-snap-align: start; flex-shrink: 0; }
 
 .chip {
   padding: 8px 14px;
@@ -539,8 +560,18 @@ body::before {
 
 .hub-install[hidden] { display: none; }
 
+@media (max-width: 768px) {
+  .toolbar { top: var(--navH-safe, 52px); }
+  .filters { gap: 6px; }
+  .chip { padding: 7px 12px; font-size: 0.78rem; }
+  .seg { padding: 6px 10px; font-size: 0.76rem; }
+  .sort { flex-wrap: wrap; }
+  .hub-sound { top: calc(var(--navH-safe, 52px) + 8px); right: 12px; }
+  .hub-install { top: calc(var(--navH-safe, 52px) + 50px); right: 12px; }
+}
+
 @media (max-width: 560px) {
-  .hero { padding-top: 54px; }
+  .hero { padding-top: calc(var(--navH-safe, 52px) + 16px); }
   .grid { grid-template-columns: 1fr; }
   .section-head { flex-wrap: wrap; gap: 6px; }
   .section-head h2 { font-size: 1.1rem; }

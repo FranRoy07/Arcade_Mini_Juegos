@@ -21,14 +21,15 @@ body {
   display: grid;
   place-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .sr-stage {
   position: relative;
-  width: min(96vw, 1100px);
+  width: min(96vw, calc((100dvh - var(--navH-safe, 52px)) * 1.7777778), 1100px);
   aspect-ratio: 16 / 9;
-  max-height: 94vh;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(6, 214, 160, 0.25);
@@ -48,7 +49,7 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 14px 16px;
+  padding: calc(14px + var(--navH-safe, 52px)) 16px 14px;
   font-size: 0.9rem;
   pointer-events: none;
 }
@@ -315,4 +316,29 @@ kbd {
   .sr-stat__value { font-size: 1rem; }
   .sr-hud { gap: 12px; }
   .sr-speed { display: none; }
+}
+
+/* Rotate hint for portrait mobile */
+.sr-rotate {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(5, 7, 15, 0.98);
+  z-index: 10000;
+  backdrop-filter: blur(8px);
+}
+.sr-rotate svg { width: 64px; height: 64px; color: var(--brand); animation: sr-rotate-pulse 2s ease-in-out infinite; }
+@keyframes sr-rotate-pulse { 0%,100% { transform: rotate(-90deg) scale(1); } 50% { transform: rotate(-90deg) scale(1.1); } }
+.sr-rotate__text { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.sr-rotate__btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: 1px solid var(--brand); background: transparent; color: var(--brand); font-weight: 700; cursor: pointer; }
+.sr-rotate__btn:hover { background: rgba(6, 214, 160, 0.15); }
+
+@media (orientation: portrait) and (pointer: coarse) {
+  .sr-rotate { display: flex; }
 }
