@@ -21,7 +21,6 @@
     best: document.getElementById("hud-best"),
     diff: document.getElementById("hud-diff"),
     mute: document.getElementById("btn-mute"),
-    walls: document.getElementById("btn-walls"),
     overlayStart: document.getElementById("overlay-start"),
     overlayPause: document.getElementById("overlay-pause"),
     overlayOver: document.getElementById("overlay-over"),
@@ -32,6 +31,8 @@
     btnRetry: document.getElementById("btn-retry"),
     btnResume: document.getElementById("btn-resume")
   };
+  var stage = document.querySelector(".sk-stage");
+  function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
 
   // Presets de dificultad. every = cada cuántos pasos se mueve el enemigo (0 = sin enemigo)
   // aggro = distancia a la que el enemigo empieza a perseguir la cabeza del jugador
@@ -109,6 +110,7 @@
     S.ensure(); S.unlock();
     reset();
     state = "playing";
+    setPlaying(true);
     els.overlayStart.classList.add("sk-overlay--hidden");
     els.overlayPause.classList.add("sk-overlay--hidden");
     els.overlayOver.classList.add("sk-overlay--hidden");
@@ -117,8 +119,8 @@
   }
 
   function togglePause() {
-    if (state === "playing") { state = "paused"; els.overlayPause.classList.remove("sk-overlay--hidden"); }
-    else if (state === "paused") { state = "playing"; els.overlayPause.classList.add("sk-overlay--hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
+    if (state === "playing") { state = "paused"; setPlaying(false); els.overlayPause.classList.remove("sk-overlay--hidden"); }
+    else if (state === "paused") { state = "playing"; setPlaying(true); els.overlayPause.classList.add("sk-overlay--hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
   }
 
   function turn(d) {
@@ -223,6 +225,7 @@
 
   function die(reason) {
     state = "over";
+    setPlaying(false);
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     S.hit(); S.over();
     vibrate(60);
@@ -233,8 +236,8 @@
         : reason === "enemigo" ? "¡Te atrapó la serpiente enemiga!"
         : "¡Chocaste contra tu cola!";
     }
-    els.finalScore.textContent = String(score);
-    els.finalBest.textContent = rec ? "¡Nuevo récord!" : "Récord: " + best;
+    if (els.finalScore) els.finalScore.textContent = String(score);
+    if (els.finalBest) els.finalBest.textContent = rec ? "¡Nuevo récord!" : "Récord: " + best;
     updateHud();
     els.overlayOver.classList.remove("sk-overlay--hidden");
   }
@@ -251,11 +254,11 @@
   }
 
   function render() {
-    ctx.fillStyle = "#05070f";
+    ctx.fillStyle = "#101c30";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // grilla
-    ctx.strokeStyle = "rgba(6,214,160,0.08)";
+    ctx.strokeStyle = "rgba(150, 205, 225, 0.13)";
     ctx.lineWidth = 1;
     for (var i = 1; i < COLS; i++) {
       ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, canvas.height); ctx.stroke();
@@ -265,7 +268,7 @@
     // comida
     if (food) {
       ctx.save();
-      ctx.shadowColor = "#ff4d8d"; ctx.shadowBlur = 18;
+      ctx.shadowColor = "#ff4d8d"; ctx.shadowBlur = 12;
       ctx.fillStyle = "#ff4d8d";
       ctx.beginPath();
       ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL * 0.28 + atePop * 3, 0, Math.PI * 2);
@@ -280,7 +283,7 @@
         var eHead = e === 0;
         ctx.fillStyle = eHead ? "#ff4d8d" : "rgba(255, 77, 141, 0.78)";
         ctx.shadowColor = "#ff4d8d";
-        ctx.shadowBlur = eHead ? 18 : 8;
+        ctx.shadowBlur = eHead ? 12 : 5;
         var epad = eHead ? 1.5 : 2.5;
         roundRect(es.x * CELL + epad, es.y * CELL + epad, CELL - epad * 2, CELL - epad * 2, 6);
         ctx.fill();
@@ -302,7 +305,7 @@
       var head = s === 0;
       ctx.fillStyle = head ? "#06d6a0" : "rgba(6,214,160," + (0.9 - s * 0.02) + ")";
       ctx.shadowColor = "#06d6a0";
-      ctx.shadowBlur = head ? 18 : 8;
+      ctx.shadowBlur = head ? 12 : 5;
       var pad = head ? 1.5 : 2.5;
       roundRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 6);
       ctx.fill();
@@ -346,41 +349,37 @@
     if (KEYS[e.code]) turn(KEYS[e.code]);
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".sk-touch__btn[data-dir]"), function (btn) {
-    btn.addEventListener("pointerdown", function (e) {
-      e.preventDefault();
-      var d = {
-        up: { x: 0, y: -1 }, down: { x: 0, y: 1 },
-        left: { x: -1, y: 0 }, right: { x: 1, y: 0 }
-      }[btn.getAttribute("data-dir")];
-      if (state === "playing") turn(d);
+  // selector de dificultad (sincroniza ambos overlays: inicio y fin)
+  var diffBtns = document.querySelectorAll(".sk-diff__btn");
+  var syncDiff = function () {
+    Array.prototype.forEach.call(diffBtns, function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-diff") === difficulty);
     });
-  });
-
-  // selector de dificultad
-  Array.prototype.forEach.call(document.querySelectorAll(".sk-diff__btn"), function (btn) {
+  };
+  Array.prototype.forEach.call(diffBtns, function (btn) {
     btn.addEventListener("click", function () {
       difficulty = btn.getAttribute("data-diff");
-      Array.prototype.forEach.call(document.querySelectorAll(".sk-diff__btn"), function (b) {
-        b.classList.toggle("is-active", b === btn);
-      });
-      if (state === "menu") { reset(); render(); }
+      syncDiff();
+      if (state === "menu" || state === "over") { reset(); render(); }
       else { updateHud(); }
     });
   });
 
   // toggle de muros (ON = choca, OFF = atraviesa los bordes)
+  var wallBtns = document.querySelectorAll(".sk-walls__btn");
   var syncWalls = function () {
-    if (els.walls) els.walls.textContent = "Muros: " + (walls ? "ON" : "OFF");
+    Array.prototype.forEach.call(wallBtns, function (b) {
+      b.textContent = "Muros: " + (walls ? "ON" : "OFF");
+    });
   };
-  if (els.walls) {
-    els.walls.addEventListener("click", function () {
+  Array.prototype.forEach.call(wallBtns, function (btn) {
+    btn.addEventListener("click", function () {
       walls = !walls;
       syncWalls();
-      if (state === "menu") { reset(); render(); }
+      if (state === "menu" || state === "over") { reset(); render(); }
     });
-    syncWalls();
-  }
+  });
+  if (wallBtns.length) syncWalls();
 
   // swipe
   var sx = 0, sy = 0;

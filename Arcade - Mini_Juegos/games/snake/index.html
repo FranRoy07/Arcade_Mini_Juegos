@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,7 +23,7 @@
   </nav>
 
   <div class="sk-stage">
-    <canvas id="game" width="480" height="480"></canvas>
+    <canvas id="game" width="680" height="680"></canvas>
 
     <div class="sk-hud">
       <div class="sk-stat"><span class="sk-stat__label">Puntos</span><span class="sk-stat__value" id="hud-score">0</span></div>
@@ -42,7 +43,7 @@
         <button class="sk-diff__btn" data-diff="hard" type="button">Difícil</button>
       </div>
       <div class="sk-walls">
-        <button id="btn-walls" class="sk-walls__btn" type="button">Muros: ON</button>
+        <button class="sk-walls__btn" type="button">Muros: ON</button>
       </div>
       <div class="sk-controls"><span><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Mover</span><span><kbd>P</kbd> Pausa</span></div>
       <button id="btn-play" class="sk-btn sk-btn--primary" type="button">JUGAR</button>
@@ -58,24 +59,22 @@
     </div>
 
     <div class="sk-overlay sk-overlay--hidden" id="overlay-over">
-      <p class="sk-overlay__kicker sk-overlay__kicker--danger" id="over-kicker">¡Chocaste!</p>
+      <p class="sk-overlay__kicker sk-overlay__kicker--danger" id="over-kicker">¡Perdiste!</p>
       <h2 class="sk-overlay__title sk-overlay__title--sm">Fin del juego</h2>
       <p class="sk-overlay__score">Puntos: <strong id="final-score">0</strong></p>
-      <p class="sk-overlay__best" id="final-best"></p>
-      <div class="sk-overlay__actions">
-        <button id="btn-retry" class="sk-btn sk-btn--primary" type="button">Reintentar</button>
-        <a class="sk-btn sk-btn--ghost" href="../../index.html">Menú</a>
+      <p class="sk-overlay__best" id="final-best">Récord: 0</p>
+      <div class="sk-diff">
+        <span>Dificultad:</span>
+        <button class="sk-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="sk-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="sk-diff__btn" data-diff="hard" type="button">Difícil</button>
       </div>
-    </div>
-
-    <div class="sk-touch">
-      <div class="sk-touch__pad">
-        <button class="sk-touch__btn" data-dir="up" type="button" aria-label="Arriba">&uarr;</button>
-        <div class="sk-touch__row">
-          <button class="sk-touch__btn" data-dir="left" type="button" aria-label="Izquierda">&larr;</button>
-          <button class="sk-touch__btn" data-dir="down" type="button" aria-label="Abajo">&darr;</button>
-          <button class="sk-touch__btn" data-dir="right" type="button" aria-label="Derecha">&rarr;</button>
-        </div>
+      <div class="sk-walls">
+        <button class="sk-walls__btn" type="button">Muros: ON</button>
+      </div>
+      <div class="sk-overlay__actions">
+        <button id="btn-retry" class="sk-btn sk-btn--primary" type="button">Jugar de nuevo</button>
+        <a class="sk-btn sk-btn--ghost" href="../../index.html">Menú</a>
       </div>
     </div>
   </div>

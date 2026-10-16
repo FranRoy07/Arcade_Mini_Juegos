@@ -16,34 +16,37 @@ body {
   display: grid;
   place-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .pg-stage {
   position: relative;
-  width: min(96vw, 900px);
+  width: min(96vw, calc((100dvh - var(--navH-safe, 8px)) * 1.6), 900px);
   aspect-ratio: 8 / 5;
-  max-height: 92vh;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 255, 0.25);
   background: #05070f;
+  transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
 }
+
 #game { display: block; width: 100%; height: 100%; touch-action: none; }
 
-.pg-hud { position: absolute; inset: 0; pointer-events: none; }
+.pg-hud { position: absolute; inset: 0; pointer-events: none; padding-top: var(--navH-safe, 8px); }
 .pg-score {
   position: absolute;
-  top: 10px;
+  top: calc(10px + var(--navH-safe, 8px));
   font-size: clamp(1.6rem, 5vw, 2.4rem);
   font-weight: 900;
 }
-.pg-score--left { left: 18px; color: var(--left); }
+.pg-score--left { left: calc(18px + var(--navH-safe, 8px)); color: var(--left); }
 .pg-score--right { right: 18px; color: var(--right); }
 
 .pg-pause {
   position: absolute;
-  top: 12px; left: 50%; transform: translateX(-50%);
+  top: calc(12px + var(--navH-safe, 8px)); left: 50%; transform: translateX(-50%);
   pointer-events: auto;
   width: 40px; height: 40px; border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -56,9 +59,11 @@ body {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 14px; padding: 24px; text-align: center;
-  background: radial-gradient(600px 400px at 50% 40%, rgba(9, 14, 32, 0.72), rgba(5, 7, 15, 0.93));
+  background: radial-gradient(600px 400px at 50% 40%, rgba(9, 14, 32, 0.92), rgba(5, 7, 15, 0.98));
   backdrop-filter: blur(6px);
-  z-index: 5;
+  z-index: 10;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .pg-hidden { display: none; }
 .pg-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--left); }
@@ -101,3 +106,61 @@ kbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: r
 .pg-btn--primary:hover { transform: translateY(-2px); }
 .pg-btn--ghost { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: var(--text); }
 .pg-btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Rotate hint for portrait mobile */
+.pg-rotate {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(5, 7, 15, 0.98);
+  z-index: 10000;
+  backdrop-filter: blur(8px);
+}
+.pg-rotate svg { width: 64px; height: 64px; color: var(--left); animation: pg-rotate-pulse 2s ease-in-out infinite; }
+@keyframes pg-rotate-pulse { 0%,100% { transform: rotate(-90deg) scale(1); } 50% { transform: rotate(-90deg) scale(1.1); } }
+.pg-rotate__text { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.pg-rotate__btn { margin-top: 8px; padding: 12px 28px; border-radius: 999px; border: 1px solid var(--left); background: transparent; color: var(--left); font-weight: 700; cursor: pointer; }
+.pg-rotate__btn:hover { background: rgba(0, 229, 255, 0.15); }
+
+@media (orientation: portrait) and (pointer: coarse) {
+  .pg-rotate { display: flex; }
+}
+
+/* Móvil: full-screen sin bordes redondeados, sin sombras, canvas con object-fit:contain */
+@media (pointer: coarse), (any-pointer: coarse) {
+  .pg-stage {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    aspect-ratio: auto;
+    box-shadow: none;
+  }
+  #game {
+    object-fit: contain;
+  }
+  .pg-score { top: calc(4px + var(--navH-safe, 8px)); }
+  .pg-score--left { left: calc(56px + var(--navH-safe, 8px)); }
+  .pg-pause { top: calc(4px + var(--navH-safe, 8px)); }
+  .pg-overlay { padding: 20px 16px; gap: 10px; }
+  .pg-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+  .pg-overlay__text { font-size: 0.9rem; max-width: 90%; }
+  .pg-btn { padding: 12px 24px; font-size: 0.9rem; }
+}
+
+/* Pantallas muy bajas (landscape móvil) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .pg-overlay { padding: 12px 12px; gap: 8px; }
+  .pg-overlay__title { font-size: 1.6rem; }
+  .pg-overlay__text { font-size: 0.82rem; }
+  .pg-btn { padding: 10px 20px; font-size: 0.85rem; }
+  .pg-hud { padding-top: calc(8px + var(--navH-safe, 8px)); }
+}

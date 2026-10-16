@@ -1,76 +1,129 @@
 /* =====================================================================
-   Navegación compartida para los minijuegos:
-   - "Atrás"  -> vuelve a la pantalla/página anterior (historial)
-   - "Menú"   -> vuelve al Hub principal
-   Es una barra fija (top-left) que no interfiere con el layout.
+   Navegación compartida — Botón flotante ☰ + panel
+   - Botón fijo en esquina superior-izquierda (safe-area)
+   - Se atenúa a los 3s sin interacción
+   - Panel con: Volver, Menú de juegos, Pantalla completa
+   - Expone --navH / --navH-safe (valor chico, ya no hay barra full-width)
    ===================================================================== */
+
+:root {
+  color-scheme: dark;
+  --navH: 0px;
+  --navH-safe: 8px;
+}
 
 .mg-nav {
   position: fixed;
-  top: 14px;
-  left: 14px;
+  top: calc(8px + env(safe-area-inset-top));
+  left: calc(8px + env(safe-area-inset-left));
   z-index: 99999;
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.mg-back {
+/* Botón flotante ☰ */
+.mg-menu__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(7, 9, 18, 0.72);
+  color: #eef1ff;
+  font-size: 1.4rem;
   line-height: 1;
-  text-decoration: none;
   cursor: pointer;
-  color: #05070f;
-  background: linear-gradient(135deg, #00e5ff, #7c4dff);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease, background 0.16s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, opacity 0.3s ease;
+  opacity: 0.9;
 }
-
-.mg-back:hover,
-.mg-back:focus-visible {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 14px 32px rgba(0, 229, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-  filter: brightness(1.05);
+.mg-menu__toggle:hover,
+.mg-menu__toggle:focus-visible {
+  transform: scale(1.06);
+  box-shadow: 0 12px 30px rgba(0, 229, 255, 0.25), inset 0 0 0 1px rgba(0, 229, 255, 0.3);
+  background: rgba(0, 229, 255, 0.12);
+  opacity: 1;
   outline: none;
 }
+.mg-menu__toggle:active { transform: scale(0.98); }
+.mg-menu__toggle.is-dimmed { opacity: 0.35; }
+.mg-menu__toggle.is-dimmed:hover { opacity: 1; }
 
-.mg-back:active { transform: translateY(0) scale(0.99); }
+/* Panel del menú */
+.mg-menu__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 180px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(7, 9, 18, 0.98), rgba(7, 9, 18, 0.9));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 229, 255, 0.1);
+  animation: mg-panel-in 0.12s ease-out;
+}
+@keyframes mg-panel-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mg-menu__panel.is-open { display: flex; }
 
-/* Variante secundaria para el botón "Atrás" */
-.mg-back--ghost {
-  color: #e7ecff;
-  background: rgba(10, 14, 28, 0.68);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(8px);
+.mg-menu__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #eef1ff;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.mg-menu__item:hover,
+.mg-menu__item:focus-visible {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
+  outline: none;
+}
+.mg-menu__item:active { background: rgba(0, 229, 255, 0.18); }
+.mg-menu__item--primary {
+  color: #04121a;
+  background: linear-gradient(135deg, #00e5ff, #7c4dff);
+  box-shadow: 0 6px 16px rgba(0, 229, 255, 0.3);
+}
+.mg-menu__item--primary:hover { filter: brightness(1.05); }
+.mg-menu__divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 2px 0;
 }
 
-.mg-back--ghost:hover,
-.mg-back--ghost:focus-visible {
-  border-color: rgba(0, 229, 255, 0.6);
-  background: rgba(0, 229, 255, 0.12);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-}
+/* Pantalla completa (inyectado por nav.js) */
+.mg-fs { white-space: nowrap; }
 
-/* Botón de pantalla completa (páginas de juego) */
-.mg-fs {
-  white-space: nowrap;
-  font-variant-numeric: normal;
-}
-
-.mg-fs:active { transform: translateY(0) scale(0.99); }
-
+/* Responsive */
 @media (max-width: 420px) {
-  .mg-back { padding: 9px 12px; font-size: 0.78rem; }
-  .mg-nav { gap: 8px; }
-  .mg-fs { padding: 9px 10px; }
+  .mg-menu__toggle { width: 36px; height: 36px; font-size: 1.2rem; }
+  .mg-menu__panel { min-width: 160px; }
+  .mg-menu__item { padding: 9px 12px; font-size: 0.8rem; }
 }
+
+/* Clase helper para reservar espacio mínimo (ya no hay barra grande) */
+.has-navbar { padding-top: var(--navH-safe); }

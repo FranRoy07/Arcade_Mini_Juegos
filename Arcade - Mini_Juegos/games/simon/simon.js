@@ -134,6 +134,8 @@
     var isRecord = newRecord;
     els.finalLevel.textContent = achieved;
     els.finalBest.textContent = isRecord ? "¡Nuevo récord!" : ("Récord: " + best);
+    syncDiffBtns();
+    syncModeBtns();
     els.overlayOver.classList.remove("sm-overlay--hidden");
   }
 
@@ -182,17 +184,22 @@
   els.btnPlay.addEventListener("click", start);
   els.btnRetry.addEventListener("click", start);
 
+  function syncDiffBtns() {
+    els.diffBtns.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-diff") === diff); });
+  }
+  function syncModeBtns() {
+    els.modeBtns.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-mode") === mode); });
+  }
   els.diffBtns.forEach(function (b) {
     b.addEventListener("click", function () {
-      els.diffBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
       diff = b.getAttribute("data-diff");
+      syncDiffBtns();
     });
   });
-
   els.modeBtns.forEach(function (b) {
     b.addEventListener("click", function () {
-      els.modeBtns.forEach(function (o) { o.classList.toggle("is-active", o === b); });
       mode = b.getAttribute("data-mode");
+      syncModeBtns();
     });
   });
 

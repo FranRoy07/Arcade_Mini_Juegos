@@ -2,15 +2,13 @@
    HUB / ARCADE - Render dinámico de tarjetas
    Lee window.GAMES (js/games.js) y construye:
      - grilla con buscador + chips de categoría + orden
-     - sección "Seguí jugando" (últimos juegos abiertos)
+     - chip "Recientes" en la fila de filtros (usa arcade_recent)
      - récord de cada juego (si declara 'best')
    ===================================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   var grid = document.getElementById("games-grid");
   var soonGrid = document.getElementById("soon-grid");
-  var recentWrap = document.getElementById("recent-wrap");
-  var recentGrid = document.getElementById("recent-grid");
   var searchInput = document.getElementById("search");
   var searchClear = document.getElementById("search-clear");
   var filtersEl = document.getElementById("filters");
@@ -49,7 +47,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function buildChips() {
     if (!filtersEl) return;
-    var chips = [{ label: "Todos", value: "all" }].concat(
+    // Chips: "Todos" + "Recientes" + categorías
+    var chips = [
+      { label: "Todos", value: "all" },
+      { label: "Recientes", value: "recent" }
+    ].concat(
       categories.map(function (c) { return { label: c, value: c }; })
     );
     filtersEl.innerHTML = "";
@@ -131,6 +133,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function applyFilters() {
     var list = playable.filter(function (g) {
+      if (state.category === "recent") {
+        var recents = readRecent();
+        return recents.indexOf(g.id) !== -1;
+      }
       var okCat = state.category === "all" || g.category === state.category;
       return okCat && matchesQuery(g);
     });
@@ -173,18 +179,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var ids = readRecent().filter(function (x) { return x !== id; });
     ids.unshift(id);
     lsSet(RECENT_KEY, ids.slice(0, RECENT_MAX).join(","));
-  }
-
-  function renderRecent() {
-    if (!recentWrap || !recentGrid) return;
-    var ids = readRecent();
-    recentGrid.innerHTML = "";
-    if (ids.length === 0) { recentWrap.hidden = true; return; }
-    ids.forEach(function (id) {
-      var g = playable.filter(function (x) { return x.id === id; })[0];
-      if (g) recentGrid.appendChild(buildCard(g));
-    });
-    recentWrap.hidden = false;
   }
 
   // ------------------------------ Buscador ----------------------------
@@ -239,7 +233,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // ------------------------------- Init -------------------------------
   buildChips();
   coming.forEach(function (g) { soonGrid.appendChild(buildCard(g)); });
-  renderRecent();
   applyAndRender();
 
   // --------------------------- Toggle de sonido -----------------------

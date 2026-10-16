@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="manifest" href="../../../manifest.webmanifest" />
   <meta name="theme-color" content="#0a1226" />
+  <meta name="color-scheme" content="dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,33 +22,67 @@
     <a class="mg-back" href="../../../index.html">&larr; Menú</a>
   </nav>
 
+  <button id="btn-mute" class="mm-sound" type="button">Sonido: ON</button>
+
   <main class="mm">
     <header class="mm-head">
       <p class="mm-kicker">Memoria · Números</p>
       <h1 class="mm-title">Encontrá los pares</h1>
-      <p class="mm-sub">Volteá dos cartas por turno. Si coinciden, quedan descubiertas. Tenés 30 segundos.</p>
+      <p class="mm-sub" id="sub-text">Volteá dos cartas por turno. Si coinciden, quedan descubiertas.</p>
     </header>
 
     <section class="mm-hud" aria-label="Estadísticas">
       <div class="mm-hud__stats">
         <div class="mm-stat">
-          <span class="mm-stat__label">Tiempo</span>
-          <span class="mm-stat__value" id="timer">30s</span>
+          <span class="mm-stat__label" id="stat-a-label">Tiempo</span>
+          <span class="mm-stat__value" id="stat-a">30s</span>
         </div>
         <div class="mm-stat">
-          <span class="mm-stat__label">Movimientos</span>
-          <span class="mm-stat__value" id="moves">0</span>
+          <span class="mm-stat__label" id="stat-b-label">Movimientos</span>
+          <span class="mm-stat__value" id="stat-b">0</span>
         </div>
         <div class="mm-stat">
-          <span class="mm-stat__label">Pares</span>
-          <span class="mm-stat__value" id="pairs">0 / 8</span>
+          <span class="mm-stat__label" id="stat-c-label">Pares</span>
+          <span class="mm-stat__value" id="stat-c">0 / 8</span>
         </div>
       </div>
       <div class="mm-timebar"><div class="mm-timebar__fill" id="timefill"></div></div>
+      <p class="mm-record" id="record"></p>
     </section>
 
-    <section class="mm-board" id="board" aria-label="Tablero de cartas"></section>
+    <section class="mm-board mm-board--hidden" id="board" aria-label="Tablero de cartas"></section>
   </main>
+
+  <div class="mm-start" id="overlay-start">
+    <div class="mm-start__box">
+      <p class="mm-start__kicker">Memoria · Números</p>
+      <h2 class="mm-start__title">Elegí modo y dificultad</h2>
+      <p class="mm-start__text" id="start-text"></p>
+
+      <div class="mm-opts">
+        <div class="mm-opt">
+          <span class="mm-opt__label">Modo</span>
+          <div class="mm-chips" id="mode-chips">
+            <button type="button" class="mm-chip is-active" data-mode="clasico">Clásico</button>
+            <button type="button" class="mm-chip" data-mode="zen">Zen</button>
+            <button type="button" class="mm-chip" data-mode="niveles">Niveles</button>
+            <button type="button" class="mm-chip" data-mode="duelo">Duelo</button>
+          </div>
+        </div>
+        <div class="mm-opt">
+          <span class="mm-opt__label">Dificultad</span>
+          <div class="mm-chips" id="diff-chips">
+            <button type="button" class="mm-chip" data-diff="easy">Fácil</button>
+            <button type="button" class="mm-chip is-active" data-diff="normal">Normal</button>
+            <button type="button" class="mm-chip" data-diff="hard">Difícil</button>
+          </div>
+        </div>
+        <button type="button" class="mm-chip mm-chip--wide" id="btn-preview">Vista previa: OFF</button>
+      </div>
+
+      <button type="button" class="mm-btn mm-btn--primary" id="btn-play">JUGAR</button>
+    </div>
+  </div>
 
   <div class="mm-modal mm-modal--hidden" id="modal">
     <div class="mm-modal__box">
@@ -55,13 +90,15 @@
       <h2 class="mm-modal__title" id="modal-title">¡Ganaste!</h2>
       <p class="mm-modal__text" id="modal-text"></p>
       <div class="mm-modal__actions">
-        <button class="mm-btn mm-btn--primary" id="modal-restart" type="button">Jugar de nuevo</button>
+        <button class="mm-btn mm-btn--primary" id="modal-retry" type="button">Jugar de nuevo</button>
+        <button class="mm-btn mm-btn--ghost" id="modal-change" type="button">Cambiar modo</button>
         <a class="mm-btn mm-btn--ghost" href="../../../index.html">Menú</a>
       </div>
     </div>
   </div>
 
   <script src="../../../js/arcade.js"></script>
+  <script src="../memoria-core.js"></script>
   <script src="memoria-numeros.js"></script>
   <script src="../../../js/nav.js"></script>
 </body>

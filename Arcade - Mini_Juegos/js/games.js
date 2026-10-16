@@ -47,13 +47,14 @@ window.GAMES = [
   {
     id: "memoria",
     title: "Juego de Memoria",
-    description: "Encontrá todos los pares. Dos modos: números y imágenes con efectos de sonido.",
+    description: "Encontrá los pares. Dos variantes (números e imágenes con sonido) con dificultad y cuatro modos: Clásico, Zen, Niveles y Duelo 2 jugadores.",
     thumb: "assets/thumbs/memoria.png",
     icon: "◈",
     path: "games/memoria/index.html",
     tags: ["Memoria", "Puzzle", "Parejas"],
     category: "Memoria",
-    accent: "#ff4d8d"
+    accent: "#ff4d8d",
+    best: { key: "memoria_best", label: "Menos movimientos", suffix: " mov" }
   },
   {
     id: "trivia",

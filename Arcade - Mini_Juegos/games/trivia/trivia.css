@@ -2,18 +2,18 @@
 *{
     margin: 0;
     padding:0;
-    box-sizing:border-box; /* Para que el tamaño de los elementos se mida por su borde, no por su contenido */
+    box-sizing:border-box;
 }
 
-/*Variables*/ /*Se crean usando doble guión desde la raíz <root> (ej: --mi-variable: valor;), para colores y/o tamaños*/
+/*Variables*/
 :root{
-    --background-color: #172128;
-    --question-color: #00ff00c5 ;
+    --background-color: #0a0f1a;
+    --question-color: #00ff00;
     --option-background-color: #1d2932;
-    --option-color: #e4e4e4;
-    --option-color-hover: #000;
+    --option-color: #f0f4ff;
+    --option-color-hover: #05070f;
 
-    --question-size: 2rem; /* 1rem = 16px, 2rem = 32px */
+    --question-size: 2rem;
     --option-size: 1.8rem;
 }
 
@@ -22,39 +22,41 @@
     font-family: 'Departure Mono';
     src: url(./assets/fonts/DepartureMono-Regular.woff2) format('woff2');
     font-display: swap;
-    /*Acá lo que se hizo fue definir una fuente personalizada para el proyecto*/
 }
 
 body{
-    background-color: var(--background-color); /* Se llama a la variable usando var(--nombre-de-la-variable) */
-    font-family: 'Departure Mono';    
+    background-color: var(--background-color);
+    font-family: 'Departure Mono';
+    color: var(--option-color);
 }
 
 .question{
     color: var(--question-color);
     font-size: var(--question-size);
     margin: 8px 8px 32px;
+    text-shadow: 0 0 12px rgba(0, 255, 0, 0.4);
 }
 
 .option{
     background-color: var(--option-background-color);
     color: var(--option-color);
     margin: 8px;
-    padding: 4px;
-    border-radius: 4px;
+    padding: 12px 16px;
+    border-radius: 8px;
     font-size: var(--option-size);
-    cursor: pointer; /* Cambia el cursor a una mano cuando se pasa por encima de las opciones */
-    &:hover{ /*Es como poner <option:hover> aparte*/
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    &:hover{
         background-color: var(--question-color);
         color: var(--option-color-hover);
+        border-color: var(--question-color);
+        transform: translateY(-1px);
     }
-
-
 }
 
-/*El after y before se refiere a si va antes o dsps del elemento al que se aplica el estilo*/
 .correct::after{
-    content: '✅'; /*Agregar símbolos con windows + . (punto)*/
+    content: '✅';
     margin-left: 16px;
 }
 
@@ -77,7 +79,7 @@ body{
     color: var(--option-color);
     text-align: center;
     margin: 8px 8px 32px;
-    font-size: var(--option-size) ;
+    font-size: var(--option-size);
 }
 
 .button-container{
@@ -86,13 +88,29 @@ body{
 
 #restartBtn{
     background-color: var(--question-color);
-    padding: 4px 8px;
+    color: var(--option-color-hover);
+    padding: 12px 24px;
     border-radius: 8px;
     cursor: pointer;
     font-size: var(--question-size);
+    border: none;
+    font-weight: 700;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
     &:hover{
-        border: 1px solid var(--question-color);
-        background-color: var(--background-color);
-        color: var(--question-color);
+        background-color: #00cc00;
+        transform: translateY(-1px);
     }
+}
+
+/* Móvil: botones más grandes, mejor contraste, scroll en opciones */
+@media (pointer: coarse) {
+    .question { font-size: 1.8rem; margin: 12px 12px 28px; }
+    .option { 
+        font-size: 1.7rem; 
+        padding: 14px 18px; 
+        margin: 10px 12px; 
+        border-width: 2px;
+    }
+    #restartBtn { padding: 14px 28px; font-size: 1.8rem; }
+    .total { font-size: 1.7rem; }
 }

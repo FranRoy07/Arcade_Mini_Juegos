@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,6 +21,15 @@
     <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
     <a class="mg-back" href="../../index.html">&larr; Menú</a>
   </nav>
+
+  <!-- Rotate hint for portrait mobile -->
+  <div class="bo-rotate" id="rotate-hint" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M4 12a8 8 0 0 1 8-8V0l4 4-4 4v-4a4 4 0 0 0-4 4h12a4 4 0 0 1 0 8H8v4a8 8 0 0 1-8-8z"/>
+    </svg>
+    <span class="bo-rotate__text">Girá el teléfono para jugar</span>
+    <button class="bo-rotate__btn" type="button" id="rotate-dismiss">Jugar igual</button>
+  </div>
 
   <div class="bo-stage">
     <canvas id="game" width="800" height="500"></canvas>
@@ -61,6 +71,12 @@
       <h2 class="bo-overlay__title bo-overlay__title--sm" id="over-title">Sin vidas</h2>
       <p class="bo-overlay__score">Puntos: <strong id="over-score">0</strong> · Nivel alcanzado: <strong id="over-level">1</strong></p>
       <p class="bo-best" id="over-best"></p>
+      <div class="bo-diff">
+        <span>Dificultad:</span>
+        <button class="bo-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="bo-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="bo-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
       <div class="bo-overlay__actions">
         <button id="btn-retry" class="bo-btn bo-btn--primary" type="button">Reintentar</button>
         <a class="bo-btn bo-btn--ghost" href="../../index.html">Menú</a>
@@ -71,5 +87,17 @@
   <script src="../../js/arcade.js"></script>
   <script src="breakout.js"></script>
   <script src="../../js/nav.js"></script>
+  <script>
+    (function () {
+      var rh = document.getElementById('rotate-hint');
+      var dismiss = document.getElementById('rotate-dismiss');
+      if (rh && dismiss) {
+        dismiss.addEventListener('click', function () {
+          rh.hidden = true;
+          rh.style.display = 'none';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/thumbs/stickrun.svg">
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,6 +21,15 @@
     <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
     <a class="mg-back" href="../../index.html">&larr; Menú</a>
   </nav>
+
+  <!-- Rotate hint for portrait mobile -->
+  <div class="sr-rotate" id="rotate-hint" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M4 12a8 8 0 0 1 8-8V0l4 4-4 4v-4a4 4 0 0 0-4 4h12a4 4 0 0 1 0 8H8v4a8 8 0 0 1-8-8z"/>
+    </svg>
+    <span class="sr-rotate__text">Girá el teléfono para jugar</span>
+    <button class="sr-rotate__btn" type="button" id="rotate-dismiss">Jugar igual</button>
+  </div>
 
   <div class="sr-stage">
     <canvas id="game" width="960" height="540"></canvas>
@@ -86,8 +96,8 @@
     <!-- Controles táctiles -->
     <div class="sr-touch">
       <div class="sr-touch__cluster">
-        <button id="btn-brake" class="sr-touch__btn sr-touch__btn--brake" type="button">FRENAR</button>
         <button id="btn-run" class="sr-touch__btn sr-touch__btn--run" type="button">CORRER</button>
+        <button id="btn-brake" class="sr-touch__btn sr-touch__btn--brake" type="button">FRENAR</button>
       </div>
       <div class="sr-touch__cluster">
         <button id="btn-duck" class="sr-touch__btn" type="button">AGACHAR</button>
@@ -99,5 +109,17 @@
   <script src="../../js/arcade.js"></script>
   <script src="stickrun.js"></script>
   <script src="../../js/nav.js"></script>
+  <script>
+    (function () {
+      var rh = document.getElementById('rotate-hint');
+      var dismiss = document.getElementById('rotate-dismiss');
+      if (rh && dismiss) {
+        dismiss.addEventListener('click', function () {
+          rh.hidden = true;
+          rh.style.display = 'none';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

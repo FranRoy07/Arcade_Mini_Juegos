@@ -36,6 +36,8 @@
     btnResume: document.getElementById("btn-resume"),
     diffBtns: Array.prototype.slice.call(document.querySelectorAll(".bo-diff__btn"))
   };
+  var stage = document.querySelector(".bo-stage");
+  function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
 
   var BEST_KEY = "breakout_best";
   var PADDLE_W_BASE = 120, PADDLE_H = 16, PADDLE_Y = H - 40;
@@ -170,13 +172,14 @@
     els.overlayPause.classList.add("bo-hidden");
     els.overlayOver.classList.add("bo-hidden");
     state = "playing";
+    setPlaying(true);
     last = performance.now();
     if (!raf) raf = requestAnimationFrame(loop);
   }
 
   function togglePause() {
-    if (state === "playing") { state = "paused"; els.overlayPause.classList.remove("bo-hidden"); }
-    else if (state === "paused") { state = "playing"; els.overlayPause.classList.add("bo-hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
+    if (state === "playing") { state = "paused"; setPlaying(false); els.overlayPause.classList.remove("bo-hidden"); }
+    else if (state === "paused") { state = "playing"; setPlaying(true); els.overlayPause.classList.add("bo-hidden"); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
   }
 
   function loseLife() {
@@ -191,6 +194,7 @@
 
   function gameOver() {
     state = "over";
+    setPlaying(false);
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     newRecord = score > best;
     if (newRecord) { best = score; if (A.storage) A.storage.set(BEST_KEY, best); }
@@ -200,6 +204,7 @@
     els.overScore.textContent = String(score);
     els.overLevel.textContent = String(level);
     els.overBest.textContent = newRecord ? "¡Nuevo récord!" : ("Récord: " + best);
+    syncDiffBtns();
     els.overlayOver.classList.remove("bo-hidden");
     S.over();
     vibrate(80);
@@ -463,13 +468,16 @@
   els.btnResume.addEventListener("click", togglePause);
   els.pause.addEventListener("click", togglePause);
 
+  function syncDiffBtns() {
+    els.diffBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-diff") === diff); });
+  }
   els.diffBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      els.diffBtns.forEach(function (b) { b.classList.remove("is-active"); });
-      btn.classList.add("is-active");
       diff = btn.getAttribute("data-diff");
+      syncDiffBtns();
     });
   });
+  syncDiffBtns();
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state === "playing") togglePause();

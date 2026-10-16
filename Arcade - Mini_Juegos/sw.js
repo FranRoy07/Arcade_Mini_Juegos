@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v4";
+var VERSION = "arcade-v11";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -83,6 +83,7 @@ var ASSETS = [
   "./games/memoria/index.html",
   "./games/memoria/memoria.css",
   "./games/memoria/memoria.js",
+  "./games/memoria/memoria-core.js",
   "./games/memoria/logo.png",
   "./games/memoria/numeros/index.html",
   "./games/memoria/numeros/memoria-numeros.css",
@@ -156,7 +157,7 @@ self.addEventListener("install", function (event) {
     caches.open(CACHE).then(function (cache) {
       return Promise.all(
         ASSETS.map(function (url) {
-          return cache.add(url).catch(function () { return null; });
+          return cache.add(new Request(url, { cache: "reload" })).catch(function () { return null; });
         })
       );
     }).then(function () {

@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,6 +21,15 @@
     <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
     <a class="mg-back" href="../../index.html">&larr; Menú</a>
   </nav>
+
+  <!-- Rotate hint for portrait mobile -->
+  <div class="pr-rotate" id="rotate-hint" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M4 12a8 8 0 0 1 8-8V0l4 4-4 4v-4a4 4 0 0 0-4 4h12a4 4 0 0 1 0 8H8v4a8 8 0 0 1-8-8z"/>
+    </svg>
+    <span class="pr-rotate__text">Girá el teléfono para jugar</span>
+    <button class="pr-rotate__btn" type="button" id="rotate-dismiss">Jugar igual</button>
+  </div>
 
   <div class="pr-stage">
     <div id="game-canvas" class="pr-canvas"></div>
@@ -93,13 +103,16 @@
       </div>
     </div>
 
-    <!-- Controles táctiles -->
+    <!-- Controles táctiles: ← + SALTAR (izq) · SALTAR + → (der) -->
     <div class="pr-touch">
-      <div class="pr-touch__side">
+      <div class="pr-touch__side pr-touch__side--left">
         <button class="pr-touch__btn" data-dir="left" type="button" aria-label="Izquierda">&larr;</button>
+        <button class="pr-touch__btn pr-touch__btn--jump" data-dir="up" type="button" aria-label="Saltar">SALTAR</button>
+      </div>
+      <div class="pr-touch__side pr-touch__side--right">
+        <button class="pr-touch__btn pr-touch__btn--jump" data-dir="up" type="button" aria-label="Saltar">SALTAR</button>
         <button class="pr-touch__btn" data-dir="right" type="button" aria-label="Derecha">&rarr;</button>
       </div>
-      <button class="pr-touch__btn pr-touch__btn--jump" data-dir="up" type="button" aria-label="Saltar">SALTAR</button>
     </div>
   </div>
 
@@ -107,5 +120,17 @@
   <script src="src/phaser.min.js"></script>
   <script src="src/plataforma.js"></script>
   <script src="../../js/nav.js"></script>
+  <script>
+    (function () {
+      var rh = document.getElementById('rotate-hint');
+      var dismiss = document.getElementById('rotate-dismiss');
+      if (rh && dismiss) {
+        dismiss.addEventListener('click', function () {
+          rh.hidden = true;
+          rh.style.display = 'none';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
