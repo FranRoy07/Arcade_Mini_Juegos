@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ahorcado · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="ahorcado.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="ah-stage">
+    <div class="ah-hud">
+      <div class="ah-stat" id="stat-streak"><span class="ah-stat__label">Racha</span><span class="ah-stat__value" id="hud-streak">0</span></div>
+      <div class="ah-stat" id="stat-best"><span class="ah-stat__label">Récord</span><span class="ah-stat__value ah-stat__value--best" id="hud-best">0</span></div>
+      <div class="ah-stat ah-stat--errors"><span class="ah-stat__label">Fallos</span><span class="ah-stat__value" id="hud-errors">0/6</span></div>
+      <button id="btn-mute" class="ah-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="ah-bar">
+      <span class="ah-chip" id="hud-cat"></span>
+      <button id="btn-new" class="ah-btn ah-btn--ghost" type="button">Nueva partida</button>
+      <button id="btn-pause" class="ah-tool" type="button" style="display:none">⏸ Pausa</button>
+    </div>
+
+    <div class="ah-figure-wrap">
+      <svg class="ah-figure" viewBox="0 0 240 260" aria-hidden="true">
+        <g class="ah-gallows">
+          <line x1="20" y1="232" x2="112" y2="232" />
+          <line x1="66" y1="232" x2="66" y2="34" />
+          <line x1="66" y1="34" x2="172" y2="34" />
+          <line x1="172" y1="34" x2="172" y2="50" />
+        </g>
+        <g class="ah-part" data-part="1">
+          <circle cx="172" cy="72" r="22" />
+          <path d="M161 66 l9 9 M170 66 l-9 9" />
+          <path d="M175 66 l9 9 M184 66 l-9 9" />
+          <path d="M164 88 q8 -9 16 0" />
+        </g>
+        <g class="ah-part" data-part="2"><line x1="172" y1="94" x2="172" y2="158" /></g>
+        <g class="ah-part" data-part="3"><line x1="172" y1="108" x2="142" y2="140" /></g>
+        <g class="ah-part" data-part="4"><line x1="172" y1="108" x2="202" y2="140" /></g>
+        <g class="ah-part" data-part="5"><line x1="172" y1="158" x2="146" y2="206" /></g>
+        <g class="ah-part" data-part="6"><line x1="172" y1="158" x2="198" y2="206" /></g>
+        <g class="ah-part" data-part="7"><path d="M138 56 q-5 7 0 11 q5 -4 0 -11z" /></g>
+        <g class="ah-part" data-part="8"><path d="M206 56 q-5 7 0 11 q5 -4 0 -11z" /></g>
+      </svg>
+      <div class="ah-word" id="word" aria-label="Palabra"></div>
+    </div>
+
+    <div class="ah-kb" id="kb" role="group" aria-label="Teclado de letras"></div>
+
+    <div class="ah-overlay" id="overlay-start">
+      <p class="ah-overlay__kicker">Mini Juegos</p>
+      <h1 class="ah-overlay__title">AHORCADO</h1>
+      <p class="ah-overlay__text">Adiviná la palabra letra por letra antes de que se complete el dibujo. Si te equivocás demasiadas veces, perdés la racha.</p>
+      <div class="ah-modes">
+        <span>Modo:</span>
+        <button class="ah-mode__btn is-active" data-mode="solo" type="button">1 Jugador</button>
+        <button class="ah-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
+      </div>
+      <div class="ah-diffs">
+        <span>Dificultad:</span>
+        <button class="ah-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="ah-diff__btn" data-diff="normal" type="button">Normal</button>
+        <button class="ah-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <p class="ah-mode-desc"></p>
+      <div class="ah-secret" id="secret-wrap" hidden>
+        <label for="secret-input">Palabra secreta (la escribe el Jugador 1):</label>
+        <input id="secret-input" class="ah-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="18" placeholder="Escribí una palabra">
+      </div>
+      <div class="ah-controls">
+        <span>Tocá las letras o usá el teclado</span>
+      </div>
+      <button id="btn-play" class="ah-btn ah-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="ah-overlay ah-overlay--hidden" id="overlay-over">
+      <p class="ah-overlay__kicker" id="over-kicker">¡Ganaste!</p>
+      <h2 class="ah-overlay__title ah-overlay__title--sm" id="over-title">¡Adivinaste!</h2>
+      <p class="ah-overlay__word" id="over-word"></p>
+      <p class="ah-overlay__score" id="over-text"></p>
+      <p class="ah-overlay__best" id="over-best"></p>
+      <div class="ah-modes">
+        <span>Modo:</span>
+        <button class="ah-mode__btn is-active" data-mode="solo" type="button">1 Jugador</button>
+        <button class="ah-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
+      </div>
+      <div class="ah-diffs">
+        <span>Dificultad:</span>
+        <button class="ah-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="ah-diff__btn" data-diff="normal" type="button">Normal</button>
+        <button class="ah-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="ah-overlay__actions">
+        <button id="btn-retry" class="ah-btn ah-btn--primary" type="button">Reintentar</button>
+        <a class="ah-btn ah-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="ah-overlay ah-overlay--hidden" id="overlay-pause">
+      <p class="ah-overlay__kicker">Pausa</p>
+      <h2 class="ah-overlay__title ah-overlay__title--sm">Juego en pausa</h2>
+      <p class="ah-mode-desc"></p>
+      <div class="ah-modes">
+        <span>Modo:</span>
+        <button class="ah-mode__btn is-active" data-mode="solo" type="button">1 Jugador</button>
+        <button class="ah-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
+      </div>
+      <div class="ah-diffs">
+        <span>Dificultad:</span>
+        <button class="ah-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="ah-diff__btn" data-diff="normal" type="button">Normal</button>
+        <button class="ah-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="ah-overlay__actions">
+        <button id="btn-resume" class="ah-btn ah-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="ah-btn ah-btn--ghost" type="button">Nueva partida</button>
+        <a class="ah-btn ah-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="ahorcado.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

@@ -175,6 +175,18 @@ window.GAMES = [
     accent: "#facc15",
     best: { key: "conecta4_wins", label: "Victorias" }
   },
+  {
+    id: "ahorcado",
+    title: "Ahorcado",
+    description: "Adiviná la palabra letra por letra antes de completar el dibujo. Tres dificultades, pista de categoría y modos 1 o 2 Jugadores.",
+    thumb: "assets/thumbs/ahorcado.svg",
+    icon: "Ñ",
+    path: "games/ahorcado/index.html",
+    tags: ["Palabras", "Letras", "Clásico"],
+    category: "Palabras",
+    accent: "#b388ff",
+    best: { key: "ahorcado_best", label: "Mejor racha" }
+  },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */
   /* Tarjeta única al final del Hub. Cuando agregues un juego real,
