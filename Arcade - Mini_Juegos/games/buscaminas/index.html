@@ -33,6 +33,7 @@
     <div class="bm-bar">
       <span class="bm-mode-tag" id="hud-mode"></span>
       <button id="btn-new" class="bm-btn bm-btn--ghost" type="button">Nueva partida</button>
+      <button id="btn-pause" class="bm-tool" type="button" style="display:none">⏸ Pausa</button>
       <button id="btn-mute" class="bm-tool" type="button">Sonido: ON</button>
     </div>
 
@@ -57,6 +58,7 @@
         <button class="bm-diff__btn" data-diff="normal" type="button">Medio</button>
         <button class="bm-diff__btn" data-diff="hard" type="button">Difícil</button>
       </div>
+      <p class="bm-mode-desc"></p>
       <div class="bm-controls">
         <span>Tocá para descubrir · clic derecho pone bandera</span>
         <span>En el celular: activá <strong>Bandera</strong></span>
@@ -84,6 +86,30 @@
       </div>
       <div class="bm-overlay__actions">
         <button id="btn-retry" class="bm-btn bm-btn--primary" type="button">Reintentar</button>
+        <a class="bm-btn bm-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="bm-overlay bm-overlay--hidden" id="overlay-pause">
+      <p class="bm-overlay__kicker">Pausa</p>
+      <h2 class="bm-overlay__title bm-overlay__title--sm">Juego en pausa</h2>
+      <p class="bm-mode-desc"></p>
+      <div class="bm-modes">
+        <span>Modo:</span>
+        <button class="bm-mode__btn is-active" data-mode="clasico" type="button">Clásico</button>
+        <button class="bm-mode__btn" data-mode="sinBanderas" type="button">Sin banderas</button>
+        <button class="bm-mode__btn" data-mode="zen" type="button">Zen</button>
+        <button class="bm-mode__btn" data-mode="contrarreloj" type="button">Contrarreloj</button>
+      </div>
+      <div class="bm-diffs">
+        <span>Nivel:</span>
+        <button class="bm-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="bm-diff__btn" data-diff="normal" type="button">Medio</button>
+        <button class="bm-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="bm-overlay__actions">
+        <button id="btn-resume" class="bm-btn bm-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="bm-btn bm-btn--ghost" type="button">Nueva partida</button>
         <a class="bm-btn bm-btn--ghost" href="../../index.html">Menú</a>
       </div>
     </div>

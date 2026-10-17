@@ -244,6 +244,14 @@ body {
 .bm-mode__btn.is-active,
 .bm-diff__btn.is-active { color: #051018; background: var(--brand); border-color: transparent; }
 
+.bm-mode-desc {
+  margin: 0;
+  max-width: 380px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
 .bm-overlay__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 @media (max-width: 420px) {

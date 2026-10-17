@@ -17,10 +17,14 @@
     hard:   { cols: 30, rows: 16, mines: 99, name: "Difícil", limit: 600, stage: "min(96vw, 1020px)" }
   };
   var MODES = {
-    clasico:      { name: "Clásico",      flags: true,  noTimer: false, noLose: false, countdown: false, record: true },
-    sinBanderas:  { name: "Sin banderas", flags: false, noTimer: false, noLose: false, countdown: false, record: true },
-    zen:          { name: "Zen",          flags: true,  noTimer: true,  noLose: true,  countdown: false, record: false },
-    contrarreloj: { name: "Contrarreloj", flags: true,  noTimer: false, noLose: false, countdown: true,  record: true }
+    clasico:      { name: "Clásico",      flags: true,  noTimer: false, noLose: false, countdown: false, record: true,
+                    desc: "Descubrí todas las casillas sin pisar una mina. Marcá las minas con banderas. Se guarda tu mejor tiempo." },
+    sinBanderas:  { name: "Sin banderas", flags: false, noTimer: false, noLose: false, countdown: false, record: true,
+                    desc: "Como el Clásico, pero sin banderas: resolvé todo con lógica pura. Se guarda tu mejor tiempo." },
+    zen:          { name: "Zen",          flags: true,  noTimer: true,  noLose: true,  countdown: false, record: false, pauseable: true,
+                    desc: "Sin presión: no hay reloj y las minas no te eliminan. Podés pausar y cambiar de modo o nivel en pleno juego." },
+    contrarreloj: { name: "Contrarreloj", flags: true,  noTimer: false, noLose: false, countdown: true,  record: true,
+                    desc: "Tenés tiempo limitado según el nivel (1:30 / 5:00 / 10:00) para despejar todo el campo." }
   };
 
   var els = {
@@ -32,17 +36,23 @@
     hudMode: document.getElementById("hud-mode"),
     btnFlag: document.getElementById("btn-flag"),
     btnNew: document.getElementById("btn-new"),
+    btnPause: document.getElementById("btn-pause"),
     btnMute: document.getElementById("btn-mute"),
     overlayStart: document.getElementById("overlay-start"),
     overlayOver: document.getElementById("overlay-over"),
+    overlayPause: document.getElementById("overlay-pause"),
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new"),
     overKicker: document.getElementById("over-kicker"),
     overTitle: document.getElementById("over-title"),
     overText: document.getElementById("over-text"),
     overBest: document.getElementById("over-best")
   };
   if (!els.board) return;
+
+  var modeDescs = Array.prototype.slice.call(document.querySelectorAll(".bm-mode-desc"));
 
   var diff = "easy", mode = "clasico";
   var COLS = 9, ROWS = 9, MINES = 10;
@@ -51,6 +61,7 @@
   var cellEls = [];
   var started = false;
   var over = false;
+  var paused = false;
   var flagMode = false;
   var flags = 0;
   var revealedCount = 0;
@@ -195,8 +206,22 @@
   function startGame() {
     applyConfig();
     resetGame();
+    paused = false;
     els.overlayStart.classList.add("bm-overlay--hidden");
     els.overlayOver.classList.add("bm-overlay--hidden");
+    els.overlayPause.classList.add("bm-overlay--hidden");
+  }
+
+  function pause() {
+    if (over || paused) return;
+    if (!MODES[mode].pauseable) return;
+    paused = true;
+    els.overlayPause.classList.remove("bm-overlay--hidden");
+  }
+
+  function resume() {
+    paused = false;
+    els.overlayPause.classList.add("bm-overlay--hidden");
   }
 
   // ------------------------------ Paint ------------------------------
@@ -357,6 +382,7 @@
   }
 
   els.board.addEventListener("click", function (e) {
+    if (paused) return;
     var i = indexFromEvent(e);
     if (i < 0) return;
     var r = Math.floor(i / COLS), c = i % COLS;
@@ -365,6 +391,7 @@
   });
 
   els.board.addEventListener("contextmenu", function (e) {
+    if (paused) return;
     var i = indexFromEvent(e);
     if (i < 0) return;
     e.preventDefault();
@@ -383,7 +410,10 @@
   function syncControls() {
     var m = MODES[mode];
     els.btnFlag.style.display = m.flags ? "" : "none";
+    els.btnPause.style.display = m.pauseable ? "" : "none";
     if (!m.flags) flagMode = false;
+    if (!m.pauseable && paused) resume();
+    modeDescs.forEach(function (el) { el.textContent = m.desc; });
     syncFlagBtn();
     syncModeBtns();
     syncDiffBtns();
@@ -424,6 +454,18 @@
   els.btnNew.addEventListener("click", startGame);
   els.btnPlay.addEventListener("click", startGame);
   els.btnRetry.addEventListener("click", startGame);
+
+  els.btnPause.addEventListener("click", pause);
+  els.btnResume.addEventListener("click", resume);
+  els.btnPauseNew.addEventListener("click", function () {
+    applyConfig();
+    resetGame();
+    resume();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && !over && !paused && MODES[mode].pauseable) pause();
+  });
 
   function syncMute() {
     els.btnMute.textContent = "Sonido: " + (typeof sound.isMuted === "function" && sound.isMuted() ? "OFF" : "ON");
