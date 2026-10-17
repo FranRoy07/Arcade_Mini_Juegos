@@ -28,6 +28,8 @@
     overText: document.getElementById("over-text"),
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
+    btnView: document.getElementById("btn-view"),
+    btnResult: document.getElementById("btn-result"),
     diffRow: document.getElementById("diff-row"),
     modeBtns: Array.prototype.slice.call(document.querySelectorAll(".c4-mode__btn")),
     diffBtns: Array.prototype.slice.call(document.querySelectorAll(".c4-diff__btn"))
@@ -42,6 +44,7 @@
   var busy = false;
   var diff = "normal";
   var mode = "cpu";
+  var overlayToken = 0;
   var wins = A.storage ? A.storage.getNum(WINS_KEY, 0) : 0;
 
   function inb(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
@@ -265,7 +268,12 @@
     syncHud();
     syncModeBtns();
     syncDiffBtns();
-    els.overlayOver.classList.remove("c4-hidden");
+    // Deja ver la línea ganadora (pulso) antes de mostrar el resultado.
+    els.btnResult.classList.add("c4-hidden");
+    var token = ++overlayToken;
+    setTimeout(function () {
+      if (over && token === overlayToken) els.overlayOver.classList.remove("c4-hidden");
+    }, 1200);
   }
 
   function playMove(c, p) {
@@ -295,12 +303,14 @@
   }
 
   function newGame() {
+    overlayToken++;
     resetState();
     buildDom();
     syncHud();
     els.startWins.textContent = (wins > 0 && mode === "cpu") ? ("Victorias vs CPU: " + wins) : "";
     els.overlayStart.classList.add("c4-hidden");
     els.overlayOver.classList.add("c4-hidden");
+    els.btnResult.classList.add("c4-hidden");
   }
 
   // ------------------------------ Entrada ------------------------------
@@ -359,6 +369,15 @@
   els.btnNew.addEventListener("click", newGame);
   els.btnPlay.addEventListener("click", newGame);
   els.btnRetry.addEventListener("click", newGame);
+
+  els.btnView.addEventListener("click", function () {
+    els.overlayOver.classList.add("c4-hidden");
+    els.btnResult.classList.remove("c4-hidden");
+  });
+  els.btnResult.addEventListener("click", function () {
+    els.overlayOver.classList.remove("c4-hidden");
+    els.btnResult.classList.add("c4-hidden");
+  });
 
   function syncMute() {
     els.btnMute.textContent = "Sonido: " + (typeof S.isMuted === "function" && S.isMuted() ? "OFF" : "ON");

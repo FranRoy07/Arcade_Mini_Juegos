@@ -181,10 +181,11 @@
   function enemyTarget() {
     var head = enemy[0];
     var ph = snake[0];
+    var tail = snake[snake.length - 1];
     var dPlayer = Math.abs(head.x - ph.x) + Math.abs(head.y - ph.y);
     var aggro = cfg().aggro || 0;
-    if (aggro > 0 && dPlayer <= aggro) return ph;
-    return food || ph;
+    if (aggro > 0 && dPlayer <= aggro) return ph; // ataca la cabeza si la tiene cerca
+    return tail;                                   // si no, persigue la cola del jugador
   }
 
   function blocksEnemy(x, y) {

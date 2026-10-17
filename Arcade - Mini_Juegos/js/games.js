@@ -142,7 +142,7 @@ window.GAMES = [
   {
     id: "buscaminas",
     title: "Buscaminas",
-    description: "Despejá el tablero sin pisar una mina. Los números indican las minas vecinas: usá la lógica y las banderas para ganar en el menor tiempo.",
+    description: "Despejá el tablero sin pisar una mina. Tres dificultades (¡hasta 16×30!), modos Clásico, Sin banderas, Zen y Contrarreloj, y récord por dificultad.",
     thumb: "assets/thumbs/buscaminas.svg",
     icon: "✦",
     path: "games/buscaminas/index.html",

@@ -100,7 +100,36 @@ body {
   to { transform: translateY(0) scale(1); }
 }
 
-.c4-slot.is-win { box-shadow: 0 0 0 3px #fff, 0 0 24px rgba(255, 255, 255, 0.9); }
+.c4-slot.is-win {
+  box-shadow: 0 0 0 3px #fff, 0 0 24px rgba(255, 255, 255, 0.9);
+  animation: c4-win-pulse 0.9s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes c4-win-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255, 255, 255, 0.7); transform: scale(1); }
+  50% { box-shadow: 0 0 0 4px #fff, 0 0 34px rgba(255, 255, 255, 1); transform: scale(1.06); }
+}
+
+.c4-result {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 12;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(18, 26, 46, 0.92);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.c4-result:hover { border-color: var(--brand); }
+@media (prefers-reduced-motion: reduce) {
+  .c4-slot.is-win { animation: none; }
+}
 
 .c4-btn {
   display: inline-flex;

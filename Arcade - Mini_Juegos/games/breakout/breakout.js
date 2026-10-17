@@ -41,7 +41,7 @@
 
   var BEST_KEY = "breakout_best";
   var PADDLE_W_BASE = 120, PADDLE_H = 16, PADDLE_Y = H - 40;
-  var BALL_R = 8, BASE_SPEED = 340;
+  var BALL_R = 8, BASE_SPEED = 430;
   var COLS = 10, SIDE_PAD = 40, TOP_PAD = 72, GAP = 6, BRICK_H = 22;
   var ROW_COLORS = ["#ff4d6d", "#fb923c", "#facc15", "#34d399", "#22d3ee", "#a78bfa", "#f472b6"];
 
@@ -80,7 +80,7 @@
 
   function speedForLevel(l) {
     var s = diffSettings(diff).speedMul;
-    return Math.min(720, BASE_SPEED * s + (l - 1) * 40);
+    return Math.min(820, BASE_SPEED * s + (l - 1) * 50);
   }
 
   function buildBricks() {
@@ -240,8 +240,8 @@
   }
 
   function step(dt) {
-    if (keys.ArrowLeft || keys.KeyA) paddle.x -= 680 * dt;
-    if (keys.ArrowRight || keys.KeyD) paddle.x += 680 * dt;
+    if (keys.ArrowLeft || keys.KeyA) paddle.x -= 760 * dt;
+    if (keys.ArrowRight || keys.KeyD) paddle.x += 760 * dt;
     paddle.x = clamp(paddle.x, 0, W - paddle.w);
 
     if (!launched) {

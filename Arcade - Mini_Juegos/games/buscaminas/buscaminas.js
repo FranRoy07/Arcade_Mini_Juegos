@@ -1,5 +1,8 @@
 /* =====================================================================
-   BUSCAMINAS — 9×9 con 10 minas. Récord = mejor tiempo (segundos).
+   BUSCAMINAS — dificultades + modos.
+   Dificultades: Fácil 9×9/10 · Medio 16×16/40 · Difícil 16×30/99.
+   Modos: Clásico · Sin banderas · Zen (sin presión) · Contrarreloj.
+   Récord = mejor tiempo por dificultad (Clásico/Sin banderas/Contrarreloj).
    Usa Arcade.storage (récord) y Arcade.sound (efectos).
    ===================================================================== */
 (function () {
@@ -8,14 +11,25 @@
   var Arcade = window.Arcade || {};
   var sound = Arcade.sound || {};
 
-  var BEST_KEY = "buscaminas_best";
-  var COLS = 9, ROWS = 9, MINES = 10;
+  var DIFFS = {
+    easy:   { cols: 9,  rows: 9,  mines: 10, name: "Fácil",   limit: 90,  stage: "" },
+    normal: { cols: 16, rows: 16, mines: 40, name: "Medio",   limit: 300, stage: "min(96vw, 620px)" },
+    hard:   { cols: 30, rows: 16, mines: 99, name: "Difícil", limit: 600, stage: "min(96vw, 1020px)" }
+  };
+  var MODES = {
+    clasico:      { name: "Clásico",      flags: true,  noTimer: false, noLose: false, countdown: false, record: true },
+    sinBanderas:  { name: "Sin banderas", flags: false, noTimer: false, noLose: false, countdown: false, record: true },
+    zen:          { name: "Zen",          flags: true,  noTimer: true,  noLose: true,  countdown: false, record: false },
+    contrarreloj: { name: "Contrarreloj", flags: true,  noTimer: false, noLose: false, countdown: true,  record: true }
+  };
 
   var els = {
+    stage: document.querySelector(".bm-stage"),
     board: document.getElementById("board"),
     mines: document.getElementById("hud-mines"),
     time: document.getElementById("hud-time"),
     best: document.getElementById("hud-best"),
+    hudMode: document.getElementById("hud-mode"),
     btnFlag: document.getElementById("btn-flag"),
     btnNew: document.getElementById("btn-new"),
     btnMute: document.getElementById("btn-mute"),
@@ -30,6 +44,9 @@
   };
   if (!els.board) return;
 
+  var diff = "easy", mode = "clasico";
+  var COLS = 9, ROWS = 9, MINES = 10;
+
   var board = [];
   var cellEls = [];
   var started = false;
@@ -39,8 +56,7 @@
   var revealedCount = 0;
   var startTime = 0;
   var tickId = null;
-  var newRecord = false;
-  var best = Arcade.storage ? Arcade.storage.getNum(BEST_KEY, 0) : 0;
+  var best = 0;
 
   function idx(r, c) { return r * COLS + c; }
 
@@ -56,33 +72,67 @@
     return out;
   }
 
-  function fmtBest() { return best > 0 ? best + "s" : "—"; }
+  function bestKey(d) { return d === "easy" ? "buscaminas_best" : "buscaminas_best_" + d; }
 
-  function updateHud() {
-    els.mines.textContent = Math.max(0, MINES - flags);
-    els.best.textContent = fmtBest();
+  function loadBest() {
+    best = Arcade.storage ? Arcade.storage.getNum(bestKey(diff), 0) : 0;
+  }
+
+  function fmtBest() {
+    if (!MODES[mode].record) return "—";
+    return best > 0 ? best + "s" : "—";
   }
 
   function fmtTime(sec) { return sec + "s"; }
 
+  function fmtClock(sec) {
+    var s = Math.max(0, Math.ceil(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function updateHud() {
+    els.mines.textContent = String(Math.max(0, MINES - flags));
+    els.best.textContent = fmtBest();
+    if (els.hudMode) els.hudMode.textContent = DIFFS[diff].name + " · " + MODES[mode].name;
+  }
+
   function startTimer() {
     started = true;
     startTime = Date.now();
-    tickId = setInterval(function () {
-      var s = Math.floor((Date.now() - startTime) / 1000);
-      els.time.textContent = fmtTime(s);
-    }, 250);
+    if (tickId) { clearInterval(tickId); tickId = null; }
+    if (MODES[mode].noTimer) { els.time.textContent = "—"; return; }
+    els.time.textContent = MODES[mode].countdown ? fmtClock(DIFFS[diff].limit) : "0s";
+    tickId = setInterval(tick, 200);
   }
 
-  function stopTimer() {
-    if (tickId) { clearInterval(tickId); tickId = null; }
-  }
+  function stopTimer() { if (tickId) { clearInterval(tickId); tickId = null; } }
 
   function elapsedSeconds() {
     return Math.max(1, Math.round((Date.now() - startTime) / 1000));
   }
 
+  function tick() {
+    if (!started || over) return;
+    var elapsed = (Date.now() - startTime) / 1000;
+    if (MODES[mode].countdown) {
+      var remain = DIFFS[diff].limit - elapsed;
+      els.time.textContent = fmtClock(remain);
+      if (remain <= 0) timeUp();
+    } else {
+      els.time.textContent = fmtTime(Math.floor(elapsed));
+    }
+  }
+
   // ------------------------------ Setup ------------------------------
+  function applyConfig() {
+    var d = DIFFS[diff];
+    COLS = d.cols; ROWS = d.rows; MINES = d.mines;
+    if (els.stage) els.stage.style.width = d.stage || "";
+    els.board.style.setProperty("--cols", String(COLS));
+  }
+
   function buildDom() {
     els.board.innerHTML = "";
     cellEls = [];
@@ -108,14 +158,12 @@
     for (var i = 0; i < ROWS * COLS; i++) {
       if (!forbidden[i]) pool.push(i);
     }
-    // Fisher-Yates parcial: elegimos MINES al azar
     for (var k = 0; k < MINES && k < pool.length; k++) {
       var j = k + Math.floor(Math.random() * (pool.length - k));
       var t = pool[k]; pool[k] = pool[j]; pool[j] = t;
       board[pool[k]].mine = true;
     }
 
-    // Calcular adyacentes
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
         if (board[idx(r, c)].mine) continue;
@@ -137,15 +185,15 @@
     flagMode = false;
     flags = 0;
     revealedCount = 0;
-    newRecord = false;
-    els.time.textContent = "0s";
-    if (Arcade.storage) best = Arcade.storage.getNum(BEST_KEY, 0);
+    els.time.textContent = MODES[mode].noTimer ? "—" : (MODES[mode].countdown ? fmtClock(DIFFS[diff].limit) : "0s");
+    loadBest();
     updateHud();
-    syncFlagBtn();
+    syncControls();
     buildDom();
   }
 
   function startGame() {
+    applyConfig();
     resetGame();
     els.overlayStart.classList.add("bm-overlay--hidden");
     els.overlayOver.classList.add("bm-overlay--hidden");
@@ -207,7 +255,16 @@
 
     if (!started) { placeMines(r, c); startTimer(); }
 
-    if (cell.mine) { lose(idx(r, c)); return; }
+    if (cell.mine) {
+      if (MODES[mode].noLose) {
+        cell.revealed = true;
+        paintMine(idx(r, c), false);
+        if (typeof sound.tick === "function") sound.tick();
+        return;
+      }
+      lose(idx(r, c));
+      return;
+    }
 
     if (typeof sound.blip === "function") sound.blip();
     floodReveal(r, c);
@@ -215,7 +272,7 @@
   }
 
   function toggleFlag(r, c) {
-    if (over) return;
+    if (over || !MODES[mode].flags) return;
     var cell = board[idx(r, c)];
     if (cell.revealed) return;
     cell.flagged = !cell.flagged;
@@ -233,22 +290,47 @@
     over = true;
     stopTimer();
     var secs = elapsedSeconds();
-    els.time.textContent = fmtTime(secs);
-    newRecord = best === 0 || secs < best;
-    if (newRecord) {
-      best = secs;
-      if (Arcade.storage) Arcade.storage.set(BEST_KEY, best);
+    if (!MODES[mode].noTimer) els.time.textContent = fmtTime(secs);
+    var rec = false;
+    if (MODES[mode].record) {
+      var key = bestKey(diff);
+      var b = Arcade.storage ? Arcade.storage.getNum(key, 0) : 0;
+      rec = b === 0 || secs < b;
+      if (rec) { b = secs; if (Arcade.storage) Arcade.storage.set(key, b); }
+      best = b;
     }
     updateHud();
 
     els.overKicker.className = "bm-overlay__kicker is-win";
     els.overKicker.textContent = "¡Ganaste!";
     els.overTitle.textContent = "¡Campo despejado!";
-    els.overText.innerHTML = "Tiempo: <strong>" + secs + "s</strong>";
-    els.overBest.textContent = newRecord ? "¡Nuevo récord!" : ("Récord: " + best + "s");
+    els.overText.innerHTML = MODES[mode].noTimer
+      ? ("Modo " + MODES[mode].name + " · " + DIFFS[diff].name)
+      : ("Tiempo: <strong>" + secs + "s</strong> · " + DIFFS[diff].name);
+    els.overBest.textContent = MODES[mode].record
+      ? (rec ? "¡Nuevo récord!" : (best > 0 ? ("Récord: " + best + "s") : ""))
+      : "";
     els.overlayOver.classList.remove("bm-overlay--hidden");
     if (typeof sound.win === "function") sound.win();
     if (Arcade.vibrate) Arcade.vibrate(40);
+  }
+
+  function timeUp() {
+    if (over) return;
+    over = true;
+    stopTimer();
+    els.time.textContent = "0:00";
+    for (var i = 0; i < board.length; i++) {
+      if (board[i].mine && !board[i].revealed) paintMine(i, false);
+    }
+    els.overKicker.className = "bm-overlay__kicker is-lose";
+    els.overKicker.textContent = "¡Se acabó!";
+    els.overTitle.textContent = "Tiempo agotado";
+    els.overText.textContent = "No llegaste a despejar el campo a tiempo.";
+    els.overBest.textContent = best > 0 ? ("Récord: " + best + "s") : "";
+    els.overlayOver.classList.remove("bm-overlay--hidden");
+    if (typeof sound.over === "function") sound.over();
+    if (Arcade.vibrate) Arcade.vibrate(80);
   }
 
   function lose(explodedIndex) {
@@ -261,7 +343,7 @@
     els.overKicker.textContent = "¡Boom!";
     els.overTitle.textContent = "Pisaste una mina";
     els.overText.textContent = "Probá de nuevo y cuidá los números.";
-    els.overBest.textContent = best > 0 ? ("Récord: " + best + "s") : "";
+    els.overBest.textContent = MODES[mode].record && best > 0 ? ("Récord: " + best + "s") : "";
     els.overlayOver.classList.remove("bm-overlay--hidden");
     if (typeof sound.over === "function") sound.over();
     if (Arcade.vibrate) Arcade.vibrate(80);
@@ -278,7 +360,7 @@
     var i = indexFromEvent(e);
     if (i < 0) return;
     var r = Math.floor(i / COLS), c = i % COLS;
-    if (flagMode) toggleFlag(r, c);
+    if (flagMode && MODES[mode].flags) toggleFlag(r, c);
     else reveal(r, c);
   });
 
@@ -286,7 +368,7 @@
     var i = indexFromEvent(e);
     if (i < 0) return;
     e.preventDefault();
-    if (over) return;
+    if (over || !MODES[mode].flags) return;
     var r = Math.floor(i / COLS), c = i % COLS;
     if (board[i].revealed) return;
     toggleFlag(r, c);
@@ -298,9 +380,44 @@
     els.btnFlag.setAttribute("aria-pressed", flagMode ? "true" : "false");
   }
 
+  function syncControls() {
+    var m = MODES[mode];
+    els.btnFlag.style.display = m.flags ? "" : "none";
+    if (!m.flags) flagMode = false;
+    syncFlagBtn();
+    syncModeBtns();
+    syncDiffBtns();
+  }
+
   els.btnFlag.addEventListener("click", function () {
     flagMode = !flagMode;
     syncFlagBtn();
+  });
+
+  // ------------------------------ Selectores ------------------------------
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".bm-mode__btn"));
+  var diffBtns = Array.prototype.slice.call(document.querySelectorAll(".bm-diff__btn"));
+
+  function syncModeBtns() {
+    modeBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-mode") === mode); });
+  }
+  function syncDiffBtns() {
+    diffBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-diff") === diff); });
+  }
+
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      mode = b.getAttribute("data-mode");
+      applyConfig();
+      resetGame();
+    });
+  });
+  diffBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      diff = b.getAttribute("data-diff");
+      applyConfig();
+      resetGame();
+    });
   });
 
   // Event handlers
@@ -318,6 +435,7 @@
 
   // ------------------------------- Init ------------------------------
   syncMute();
+  applyConfig();
   resetGame();
   els.overlayStart.classList.remove("bm-overlay--hidden");
   els.overlayOver.classList.add("bm-overlay--hidden");

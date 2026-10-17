@@ -31,18 +31,34 @@
     </div>
 
     <div class="bm-bar">
+      <span class="bm-mode-tag" id="hud-mode"></span>
       <button id="btn-new" class="bm-btn bm-btn--ghost" type="button">Nueva partida</button>
       <button id="btn-mute" class="bm-tool" type="button">Sonido: ON</button>
     </div>
 
-    <div class="bm-board" id="board" role="grid" aria-label="Tablero de buscaminas"></div>
+    <div class="bm-board-wrap">
+      <div class="bm-board" id="board" role="grid" aria-label="Tablero de buscaminas"></div>
+    </div>
 
     <div class="bm-overlay" id="overlay-start">
       <p class="bm-overlay__kicker">Mini Juegos</p>
       <h1 class="bm-overlay__title">BUSCAMINAS</h1>
       <p class="bm-overlay__text">Descubrí todas las casillas sin pisar una mina. Los números indican cuántas minas hay alrededor. Ganá en el menor tiempo posible.</p>
+      <div class="bm-modes">
+        <span>Modo:</span>
+        <button class="bm-mode__btn is-active" data-mode="clasico" type="button">Clásico</button>
+        <button class="bm-mode__btn" data-mode="sinBanderas" type="button">Sin banderas</button>
+        <button class="bm-mode__btn" data-mode="zen" type="button">Zen</button>
+        <button class="bm-mode__btn" data-mode="contrarreloj" type="button">Contrarreloj</button>
+      </div>
+      <div class="bm-diffs">
+        <span>Nivel:</span>
+        <button class="bm-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="bm-diff__btn" data-diff="normal" type="button">Medio</button>
+        <button class="bm-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
       <div class="bm-controls">
-        <span>Clic toca · clic derecho pone bandera</span>
+        <span>Tocá para descubrir · clic derecho pone bandera</span>
         <span>En el celular: activá <strong>Bandera</strong></span>
       </div>
       <button id="btn-play" class="bm-btn bm-btn--primary" type="button">JUGAR</button>
@@ -53,6 +69,19 @@
       <h2 class="bm-overlay__title bm-overlay__title--sm" id="over-title">¡Campo despejado!</h2>
       <p class="bm-overlay__score" id="over-text"></p>
       <p class="bm-overlay__best" id="over-best"></p>
+      <div class="bm-modes">
+        <span>Modo:</span>
+        <button class="bm-mode__btn is-active" data-mode="clasico" type="button">Clásico</button>
+        <button class="bm-mode__btn" data-mode="sinBanderas" type="button">Sin banderas</button>
+        <button class="bm-mode__btn" data-mode="zen" type="button">Zen</button>
+        <button class="bm-mode__btn" data-mode="contrarreloj" type="button">Contrarreloj</button>
+      </div>
+      <div class="bm-diffs">
+        <span>Nivel:</span>
+        <button class="bm-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="bm-diff__btn" data-diff="normal" type="button">Medio</button>
+        <button class="bm-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
       <div class="bm-overlay__actions">
         <button id="btn-retry" class="bm-btn bm-btn--primary" type="button">Reintentar</button>
         <a class="bm-btn bm-btn--ghost" href="../../index.html">Menú</a>
