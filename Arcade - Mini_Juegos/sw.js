@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v15";
+var VERSION = "arcade-v16";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -43,6 +43,7 @@ var ASSETS = [
   "./assets/thumbs/2048.svg",
   "./assets/thumbs/ahorcado.svg",
   "./assets/thumbs/atrapa.svg",
+  "./assets/thumbs/blackjack.svg",
   "./assets/thumbs/breakout.svg",
   "./assets/thumbs/buscaminas.svg",
   "./assets/thumbs/conecta4.svg",
@@ -64,6 +65,11 @@ var ASSETS = [
   "./games/ahorcado/index.html",
   "./games/ahorcado/ahorcado.css",
   "./games/ahorcado/ahorcado.js",
+
+  // Blackjack
+  "./games/blackjack/index.html",
+  "./games/blackjack/blackjack.css",
+  "./games/blackjack/blackjack.js",
 
   // Atrapa al Topo
   "./games/atrapa/index.html",

@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Blackjack / 21 · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="blackjack.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="bj-stage">
+    <div class="bj-hud">
+      <div class="bj-stat"><span class="bj-stat__label">Fichas</span><span class="bj-stat__value" id="hud-chips">100</span></div>
+      <div class="bj-stat"><span class="bj-stat__label">Apuesta</span><span class="bj-stat__value" id="hud-bet">0</span></div>
+      <div class="bj-stat"><span class="bj-stat__label">Mejor ganancia</span><span class="bj-stat__value bj-stat__value--best" id="hud-best">0</span></div>
+      <button id="btn-mute" class="bj-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="bj-bar">
+      <span class="bj-chip" id="hud-diff"></span>
+      <button id="btn-reset" class="bj-btn bj-btn--ghost" type="button">Reiniciar fichas</button>
+    </div>
+
+    <div class="bj-table">
+      <div class="bj-hand bj-hand--dealer">
+        <div class="bj-hand__label">Crupier · <span id="dealer-sum">0</span></div>
+        <div class="bj-cards" id="dealer-cards"></div>
+      </div>
+      <div class="bj-hand bj-hand--player">
+        <div class="bj-hand__label">Jugador · <span id="player-sum">0</span></div>
+        <div class="bj-cards" id="player-cards"></div>
+      </div>
+    </div>
+
+    <div class="bj-actions bj-actions--bet" id="actions-bet">
+      <div class="bj-bet">
+        <button class="bj-chip-btn" data-bet="5" type="button">+5</button>
+        <button class="bj-chip-btn" data-bet="10" type="button">+10</button>
+        <button class="bj-chip-btn" data-bet="25" type="button">+25</button>
+        <button class="bj-chip-btn" data-bet="-5" type="button">-5</button>
+        <button class="bj-chip-btn" data-bet="-10" type="button">-10</button>
+        <button class="bj-chip-btn" data-bet="max" type="button">MAX</button>
+      </div>
+      <button id="btn-deal" class="bj-btn bj-btn--primary" type="button">Repartir</button>
+    </div>
+
+    <div class="bj-actions bj-actions--play bj-actions--hidden" id="actions-play">
+      <button id="btn-hit" class="bj-btn" type="button">Pedir carta</button>
+      <button id="btn-stand" class="bj-btn" type="button">Plantarse</button>
+      <button id="btn-double" class="bj-btn bj-btn--accent" type="button">Doblar</button>
+    </div>
+
+    <p class="bj-status" id="status">Apostá y repartí para empezar.</p>
+
+    <div class="bj-overlay" id="overlay-start">
+      <p class="bj-overlay__kicker">Mini Juegos</p>
+      <h1 class="bj-overlay__title">BLACKJACK / 21</h1>
+      <div class="bj-diffs">
+        <span>Dificultad:</span>
+        <button class="bj-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="bj-diff__btn" data-diff="normal" type="button">Normal</button>
+        <button class="bj-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="bj-help">
+        <p class="bj-help__title">¿¿Cómo jugar??</p>
+        <ul class="bj-help__list">
+          <li><strong>Objetivo:</strong> sumar 21 o acercarte lo máximo sin pasarte (&gt;21 = bust/pierdes).</li>
+          <li><strong>Cartas:</strong> 2-10 = valor nominal. J/Q/K = 10. As = 1 u 11 (se elige el mejor para no pasarse).</li>
+          <li><strong>Reparto:</strong> recibís 2 cartas visibles; el crupier recibe 1 visible y 1 oculta.</li>
+          <li><strong>Jugador:</strong> "Pedir carta" para recibir otra; "Plantarse" para quedarse; "Doblar" duplica apuesta, recibe 1 carta y se planta (si hay fichas).</li>
+          <li><strong>Crupier:</strong> revela su carta oculta y juega según dificultad (Fácil: se planta con soft 17; Normal: pide con soft 17; Difícil: más agresivo).</li>
+          <li><strong>Resultados:</strong> Blackjack natural (As+10 en 2 cartas) gana salvo empate. Empate = push (devuelve apuesta). Ganás si tu mano &gt; crupier y &lt;=21. Perdés si superás 21 o crupier mejor.</li>
+        </ul>
+      </div>
+      <button id="btn-start" class="bj-btn bj-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="bj-overlay bj-overlay--hidden" id="overlay-over">
+      <p class="bj-overlay__kicker" id="over-kicker">Resultado</p>
+      <h2 class="bj-overlay__title bj-overlay__title--sm" id="over-title">Fin de ronda</h2>
+      <p class="bj-overlay__score" id="over-text"></p>
+      <p class="bj-overlay__best" id="over-best"></p>
+      <div class="bj-diffs">
+        <span>Dificultad:</span>
+        <button class="bj-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+        <button class="bj-diff__btn" data-diff="normal" type="button">Normal</button>
+        <button class="bj-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="bj-overlay__actions">
+        <button id="btn-next" class="bj-btn bj-btn--primary" type="button">Siguiente ronda</button>
+        <a class="bj-btn bj-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="blackjack.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

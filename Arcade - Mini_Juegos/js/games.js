@@ -187,6 +187,18 @@ window.GAMES = [
     accent: "#b388ff",
     best: { key: "ahorcado_best", label: "Mejor racha" }
   },
+  {
+    id: "blackjack",
+    title: "Blackjack / 21",
+    description: "Llegá a 21 sin pasarte. Jugá contra el crupier en tres dificultades. Gestioná tus fichas y buscá tu mejor ganancia.",
+    thumb: "assets/thumbs/blackjack.svg",
+    icon: "♦",
+    path: "games/blackjack/index.html",
+    tags: ["Cartas", "Blackjack", "Estrategia"],
+    category: "Cartas",
+    accent: "#4ade80",
+    best: { key: "blackjack_best", label: "Mejor ganancia", suffix: "$" }
+  },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */
   /* Tarjeta única al final del Hub. Cuando agregues un juego real,
