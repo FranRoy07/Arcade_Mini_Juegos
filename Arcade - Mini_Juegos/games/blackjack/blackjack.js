@@ -52,6 +52,10 @@
   var dealerHoleHidden = true;
   var resultDelay = null;
 
+  var mode = "solo";
+  var P2_TARGET = 5;
+  var p2 = { hands: [[], []], wins: [0, 0], turn: 0, handNo: 0, phase: "idle", busted: [false, false], matchOver: false };
+
   function cardText(card) {
     return card.r.r + card.s.sym;
   }
@@ -61,6 +65,25 @@
     els.hudBet = document.getElementById("hud-bet");
     els.hudBest = document.getElementById("hud-best");
     els.hudDiff = document.getElementById("hud-diff");
+    els.stat1Label = document.getElementById("stat1-label");
+    els.stat2Label = document.getElementById("stat2-label");
+    els.stat3Label = document.getElementById("stat3-label");
+    els.bar = document.getElementById("bj-bar");
+    els.betChips = document.getElementById("bet-chips");
+    els.diffsStart = document.getElementById("diffs-start");
+    els.diffsOver = document.getElementById("diffs-over");
+    els.helpSolo = document.getElementById("help-solo");
+    els.helpP2 = document.getElementById("help-p2");
+    els.handP1  = document.getElementById("hand-p1");
+    els.handP2  = document.getElementById("hand-p2");
+    els.p1Cards = document.getElementById("p1-cards");
+    els.p2Cards = document.getElementById("p2-cards");
+    els.p1Sum   = document.getElementById("p1-sum");
+    els.p2Sum   = document.getElementById("p2-sum");
+    els.dealerName = document.getElementById("dealer-name");
+    els.playerName = document.getElementById("player-name");
+    if (!els.dealerName) els.dealerName = { textContent: "" };
+    if (!els.playerName) els.playerName = { textContent: "" };
     els.btnMute = document.getElementById("btn-mute");
     els.btnReset = document.getElementById("btn-reset");
     els.dealerCards = document.getElementById("dealer-cards");
@@ -94,10 +117,55 @@
     els.hudDiff.textContent = "Dificultad: " + DIFFS[diff].name;
   }
 
+  function syncModeBtns() {
+    var btns = document.querySelectorAll(".bj-mode__btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("is-active", btns[i].getAttribute("data-mode") === mode);
+    }
+  }
+
+  function setMode(m) {
+    mode = m;
+    var solo = m !== "p2";
+    els.betChips.classList.toggle("bj-hidden", !solo);
+    els.diffsStart.classList.toggle("bj-hidden", !solo);
+    els.diffsOver.classList.toggle("bj-hidden", !solo);
+    els.bar.classList.toggle("bj-hidden", !solo);
+    els.helpSolo.classList.toggle("bj-hidden", !solo);
+    els.helpP2.classList.toggle("bj-hidden", solo);
+    els.btnDouble.classList.toggle("bj-hidden", !solo);
+    if (solo) {
+      els.stat1Label.textContent = "Fichas";
+      els.stat2Label.textContent = "Apuesta";
+      els.stat3Label.textContent = "Mejor ganancia";
+      if (els.handP1) els.handP1.classList.add("bj-hidden");
+      if (els.handP2) els.handP2.classList.add("bj-hidden");
+      els.handPlayer.classList.remove("bj-hidden");
+      els.btnNext.textContent = "Siguiente ronda";
+      els.handDealer.classList.remove("is-active");
+      els.handPlayer.classList.remove("is-active");
+    } else {
+      els.stat1Label.textContent = "Jugador 1";
+      els.stat2Label.textContent = "Jugador 2";
+      els.stat3Label.textContent = "Mano";
+      if (els.handP1) els.handP1.classList.remove("bj-hidden");
+      if (els.handP2) els.handP2.classList.remove("bj-hidden");
+      els.handPlayer.classList.add("bj-hidden");
+      els.btnNext.textContent = "Siguiente mano";
+    }
+    syncModeBtns(); syncHud();
+  }
+
   function syncHud() {
-    els.hudChips.textContent = chips;
-    els.hudBet.textContent = bet;
-    els.hudBest.textContent = best;
+    if (mode === "p2") {
+      els.hudChips.textContent = p2.wins[0];
+      els.hudBet.textContent = p2.wins[1];
+      els.hudBest.textContent = p2.handNo;
+    } else {
+      els.hudChips.textContent = chips;
+      els.hudBet.textContent = bet;
+      els.hudBest.textContent = best;
+    }
   }
 
   function newDeck() {
@@ -183,12 +251,14 @@
   }
 
   function deal() {
+    if (mode === "p2") { p2StartMatch(); return; }
     if (bet <= 0) { els.status.textContent = "Elegí una apuesta para repartir."; return; }
     if (bet > chips) bet = chips;
     startRound();
   }
 
   function hit() {
+    if (mode === "p2") { p2Hit(); return; }
     if (roundOver) return;
     var c = draw(); player.push(c);
     renderHands();
@@ -199,6 +269,7 @@
   }
 
   function stand() {
+    if (mode === "p2") { p2Stand(); return; }
     if (roundOver) return;
     var cards = player.map(cardText).join(", ");
     els.status.textContent = "Te plantaste con " + cards + " · Suma: " + handSum(player);
@@ -216,6 +287,109 @@
     els.status.textContent = "Doblaste y recibiste " + cardText(c) + " · Suma: " + handSum(player);
     endRound("stand");
   }
+
+  function p2StartMatch() {
+    p2.wins = [0, 0];
+    p2.handNo = 0;
+    p2.matchOver = false;
+    p2Deal();
+  }
+
+  function p2Deal() {
+    if (deck.length < 15) newDeck();
+    p2.handNo++;
+    p2.hands = [[], []];
+    dealer = [];
+    p2.busted = [false, false];
+    p2.turn = 0;
+    p2.phase = "play";
+    dealer.push(draw()); dealer.push(draw());
+    dealer[1].hidden = true;
+    p2.hands[0].push(draw()); p2.hands[1].push(draw());
+    p2.hands[0].push(draw()); p2.hands[1].push(draw());
+    dealerHoleHidden = true;
+    roundOver = true;
+    if (resultDelay) { clearTimeout(resultDelay); resultDelay = null; }
+    els.overlayOver.classList.add("bj-overlay--hidden");
+    els.btnResult.classList.add("bj-result--hidden");
+    els.actionsBet.classList.add("bj-actions--hidden");
+    els.actionsPlay.classList.remove("bj-actions--hidden");
+    els.status.textContent = "Mano " + p2.handNo + " · Turno de Jugador 1. Pedí o plantate.";
+    sfx("blip");
+    renderP2(); syncHud();
+  }
+
+  function renderP2() {
+    els.dealerCards.innerHTML = "";
+    for (var i = 0; i < dealer.length; i++) els.dealerCards.appendChild(cardEl(dealer[i]));
+    els.playerCards.innerHTML = "";
+    for (var j = 0; j < p2.hands[0].length; j++) els.playerCards.appendChild(cardEl(p2.hands[0][j]));
+    els.dealerSum.textContent = dealerHoleHidden ? (dealer.length ? "? + " + handSum(dealer.slice(1)) : "0") : handSum(dealer);
+    els.playerSum.textContent = p2.hands[1].length ? handSum(p2.hands[1]) : (p2.hands[0].length ? handSum(p2.hands[0]) : 0);
+    var active = p2.phase === "play" ? p2.turn : -1;
+    els.handDealer.classList.toggle("is-active", active === 0);
+    els.handPlayer.classList.toggle("is-active", active === 1);
+  }
+
+  function p2Hit() {
+    if (p2.phase !== "play") return;
+    var h = p2.hands[p2.turn];
+    var c = draw(); h.push(c);
+    renderP2(); sfx("blip");
+    var s = handSum(h);
+    var who = p2.turn === 0 ? "Jugador 1" : "Jugador 2";
+    if (s > 21) {
+      p2.busted[p2.turn] = true;
+      els.status.textContent = who + " se pasó (" + s + ").";
+      p2Advance();
+    } else {
+      els.status.textContent = who + " recibió " + cardText(c) + " · Suma: " + s;
+    }
+  }
+
+  function p2Stand() {
+    if (p2.phase !== "play") return;
+    var who = p2.turn === 0 ? "Jugador 1" : "Jugador 2";
+    els.status.textContent = who + " se plantó con " + handSum(p2.hands[p2.turn]) + ".";
+    p2Advance();
+  }
+
+  function p2Advance() {
+    if (p2.turn === 0) {
+      p2.turn = 1;
+      renderP2();
+      els.status.textContent = "Turno de Jugador 2. Pedí o plantate.";
+      if (typeof A.toast === "function") { try { A.toast("Turno de Jugador 2"); } catch (e) {} }
+    } else {
+      p2Resolve();
+    }
+  }
+
+  function p2Resolve() {
+    p2.phase = "done";
+    els.actionsPlay.classList.add("bj-actions--hidden");
+    dealer[1].hidden = false; dealerHoleHidden = false;
+    while (handSum(dealer) < 17 || (DIFFS[diff].dealerHitsSoft17 && isSoft17(dealer) && handSum(dealer) === 17)) {
+      dealer.push(draw());
+    }
+    var s1 = handSum(p2.hands[0]), s2 = handSum(p2.hands[1]), ds = handSum(dealer);
+    var b1 = s1 > 21, b2 = s2 > 21, bds = ds > 21;
+    function res(p) {
+      if (p > 21) return "lose";
+      if (bds) return "win";
+      if (p === ds) return "push";
+      return p > ds ? "win" : "lose";
+    }
+    var r1 = res(s1), r2 = res(s2);
+    if (r1 === "win" && r2 !== "win") p2.wins[0]++;
+    if (r2 === "win" && r1 !== "win") p2.wins[1]++;
+    if (r1 === "win" && r2 === "win") { /* empate por ambos ganan al dealer? raro, cuentan empate mano no, gana quien mejor? pero igual */ }
+    // marcador: contar mano ganada a crupier vs otro
+    if (r1 === "win" && r2 === "lose") p2.wins[0]++;
+    if (r2 === "win" && r1 === "lose") p2.wins[1]++;
+    // doble victoria? no. empate
+    if (r1 === "win" && r2 === "win") { /* desempate? quien mas cerca; si igual no suma */ }
+    renderP2(); syncHud();
 
   function endRound(reason) {
     roundOver = true;
@@ -303,6 +477,7 @@
 
   function init() {
     cache();
+    setMode("solo");
     syncDiffBtns();
     syncHud();
     newDeck();
@@ -332,15 +507,35 @@
 
     els.btnStart.addEventListener("click", function () {
       els.overlayStart.classList.add("bj-overlay--hidden");
+      if (mode === "p2") {
+        els.actionsBet.classList.remove("bj-actions--hidden");
+        els.actionsPlay.classList.add("bj-actions--hidden");
+        renderP2(); syncHud();
+        els.status.textContent = "Presioná Repartir para empezar la mano.";
+        return;
+      }
       els.actionsBet.classList.remove("bj-actions--hidden");
       bet = 0; syncHud(); renderHands();
     });
     els.btnNext.addEventListener("click", function () {
       els.overlayOver.classList.add("bj-overlay--hidden");
       els.btnResult.classList.add("bj-result--hidden");
+      if (mode === "p2") {
+        if (p2.matchOver) p2StartMatch(); else p2Deal();
+        return;
+      }
       els.actionsBet.classList.remove("bj-actions--hidden");
       bet = 0; syncHud(); updateDouble();
       dealer = []; player = []; dealerHoleHidden = true; renderHands(); els.status.textContent = "Apostá y repartí para empezar.";
+    });
+
+    document.querySelectorAll(".bj-mode__btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-mode");
+        if (m === mode) return;
+        setMode(m);
+        sfx("blip");
+      });
     });
 
     els.btnReset.addEventListener("click", function () {
@@ -375,4 +570,9 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
+

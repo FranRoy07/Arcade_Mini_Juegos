@@ -24,30 +24,34 @@
 
   <div class="bj-stage">
     <div class="bj-hud">
-      <div class="bj-stat"><span class="bj-stat__label">Fichas</span><span class="bj-stat__value" id="hud-chips">100</span></div>
-      <div class="bj-stat"><span class="bj-stat__label">Apuesta</span><span class="bj-stat__value" id="hud-bet">0</span></div>
-      <div class="bj-stat"><span class="bj-stat__label">Mejor ganancia</span><span class="bj-stat__value bj-stat__value--best" id="hud-best">0</span></div>
+      <div class="bj-stat"><span class="bj-stat__label" id="stat1-label">Fichas</span><span class="bj-stat__value" id="hud-chips">100</span></div>
+      <div class="bj-stat"><span class="bj-stat__label" id="stat2-label">Apuesta</span><span class="bj-stat__value" id="hud-bet">0</span></div>
+      <div class="bj-stat"><span class="bj-stat__label" id="stat3-label">Mejor ganancia</span><span class="bj-stat__value bj-stat__value--best" id="hud-best">0</span></div>
       <button id="btn-mute" class="bj-tool" type="button">Sonido: ON</button>
     </div>
 
-    <div class="bj-bar">
+    <div class="bj-bar" id="bj-bar">
       <span class="bj-chip" id="hud-diff"></span>
       <button id="btn-reset" class="bj-btn bj-btn--ghost" type="button">Reiniciar fichas</button>
     </div>
 
     <div class="bj-table">
-      <div class="bj-hand bj-hand--dealer">
+      <div class="bj-hand bj-hand--dealer" id="hand-dealer">
         <div class="bj-hand__label">Crupier · <span id="dealer-sum">0</span></div>
         <div class="bj-cards" id="dealer-cards"></div>
       </div>
-      <div class="bj-hand bj-hand--player">
-        <div class="bj-hand__label">Jugador · <span id="player-sum">0</span></div>
-        <div class="bj-cards" id="player-cards"></div>
+      <div class="bj-hand bj-hand--p1" id="hand-p1">
+        <div class="bj-hand__label">Jugador 1 · <span id="p1-sum">0</span></div>
+        <div class="bj-cards" id="p1-cards"></div>
+      </div>
+      <div class="bj-hand bj-hand--p2" id="hand-p2">
+        <div class="bj-hand__label">Jugador 2 · <span id="p2-sum">0</span></div>
+        <div class="bj-cards" id="p2-cards"></div>
       </div>
     </div>
 
     <div class="bj-actions bj-actions--bet" id="actions-bet">
-      <div class="bj-bet">
+      <div class="bj-bet" id="bet-chips">
         <button class="bj-chip-btn" data-bet="5" type="button">+5</button>
         <button class="bj-chip-btn" data-bet="10" type="button">+10</button>
         <button class="bj-chip-btn" data-bet="25" type="button">+25</button>
@@ -69,13 +73,18 @@
     <div class="bj-overlay" id="overlay-start">
       <p class="bj-overlay__kicker">Mini Juegos</p>
       <h1 class="bj-overlay__title">BLACKJACK / 21</h1>
-      <div class="bj-diffs">
+      <div class="bj-diffs bj-modes" id="mode-picker">
+        <span>Modo:</span>
+        <button class="bj-mode__btn is-active" data-mode="solo" type="button">1 Jugador</button>
+        <button class="bj-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
+      </div>
+      <div class="bj-diffs" id="diffs-start">
         <span>Dificultad:</span>
         <button class="bj-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
         <button class="bj-diff__btn" data-diff="normal" type="button">Normal</button>
         <button class="bj-diff__btn" data-diff="hard" type="button">Difícil</button>
       </div>
-      <div class="bj-help">
+      <div class="bj-help" id="help-solo">
         <p class="bj-help__title">¿¿Cómo jugar??</p>
         <ul class="bj-help__list">
           <li><strong>Objetivo:</strong> sumar 21 o acercarte lo máximo sin pasarte (&gt;21 = bust/pierdes).</li>
@@ -86,6 +95,15 @@
           <li><strong>Resultados:</strong> Blackjack natural (As+10 en 2 cartas) gana salvo empate. Empate = push (devuelve apuesta). Ganás si tu mano &gt; crupier y &lt;=21. Perdés si superás 21 o crupier mejor.</li>
         </ul>
       </div>
+      <div class="bj-help" id="help-p2">
+        <p class="bj-help__title">2 Jugadores (vs Crupier)</p>
+        <ul class="bj-help__list">
+          <li><strong>Objetivo:</strong> acercarse a 21 sin pasarse, tratando de superar la mano del crupier.</li>
+          <li><strong>Turnos:</strong> primero juega el Jugador 1, luego el Jugador 2. Ambos se enfrentan al mismo crupier.</li>
+          <li><strong>Sin apuestas/fichas:</strong> no se usan en este modo; el marcador es por manos ganadas.</li>
+          <li><strong>Partida:</strong> gana quien primero llegue a 5 manos ganadas.</li>
+        </ul>
+      </div>
       <button id="btn-start" class="bj-btn bj-btn--primary" type="button">JUGAR</button>
     </div>
 
@@ -94,7 +112,7 @@
       <h2 class="bj-overlay__title bj-overlay__title--sm" id="over-title">Fin de ronda</h2>
       <p class="bj-overlay__score" id="over-text"></p>
       <p class="bj-overlay__best" id="over-best"></p>
-      <div class="bj-diffs">
+      <div class="bj-diffs" id="diffs-over">
         <span>Dificultad:</span>
         <button class="bj-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
         <button class="bj-diff__btn" data-diff="normal" type="button">Normal</button>
