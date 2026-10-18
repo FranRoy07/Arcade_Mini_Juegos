@@ -321,17 +321,16 @@
 
   function renderP2() {
     els.dealerCards.innerHTML = "";
-    for (var i = 0; i < dealer.length; i++) els.dealerCards.appendChild(cardEl(dealer[i]));
-    els.playerCards.innerHTML = "";
-    for (var j = 0; j < p2.hands[0].length; j++) els.playerCards.appendChild(cardEl(p2.hands[0][j]));
-    els.dealerSum.textContent = dealerHoleHidden ? (dealer.length ? "? + " + handSum(dealer.slice(1)) : "0") : handSum(dealer);
-    els.playerSum.textContent = p2.hands[1].length ? handSum(p2.hands[1]) : (p2.hands[0].length ? handSum(p2.hands[0]) : 0);
-    var active = p2.phase === "play" ? p2.turn : -1;
-    els.handDealer.classList.toggle("is-active", active === 0);
-    els.handPlayer.classList.toggle("is-active", active === 1);
+    for (var i=0;i<dealer.length;i++) els.dealerCards.appendChild(cardEl(dealer[i]));
+    els.dealerSum.textContent = dealerHoleHidden ? (dealer.length?"? + "+handSum(dealer.slice(1)):"0"):handSum(dealer);
+    if(els.p1Cards){els.p1Cards.innerHTML="";for(var j=0;j<p2.hands[0].length;j++)els.p1Cards.appendChild(cardEl(p2.hands[0][j]));els.p1Sum.textContent=handSum(p2.hands[0]);}
+    if(els.p2Cards){els.p2Cards.innerHTML="";for(var k=0;k<p2.hands[1].length;k++)els.p2Cards.appendChild(cardEl(p2.hands[1][k]));els.p2Sum.textContent=handSum(p2.hands[1]);}
+    var active=p2.phase==="play"?p2.turn:-1;
+    if(els.handP1)els.handP1.classList.toggle("is-active",active===0);
+    if(els.handP2)els.handP2.classList.toggle("is-active",active===1);
+    els.handDealer.classList.toggle("is-active",false);
   }
-
-  function p2Hit() {
+function p2Hit() {
     if (p2.phase !== "play") return;
     var h = p2.hands[p2.turn];
     var c = draw(); h.push(c);
