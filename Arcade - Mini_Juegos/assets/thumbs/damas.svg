@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Damas: tablero de 8x8 con fichas rojas y blancas">
+  <defs>
+    <linearGradient id="dm-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1410"/>
+      <stop offset="1" stop-color="#070503"/>
+    </linearGradient>
+    <radialGradient id="dm-red" cx="0.34" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ff8a8a"/>
+      <stop offset="1" stop-color="#dc2626"/>
+    </radialGradient>
+    <radialGradient id="dm-white" cx="0.34" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d4c9b8"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#dm-bg)"/>
+
+  <!-- tablero 8x8 -->
+  <g transform="translate(340,30)">
+    <rect x="0" y="0" width="300" height="300" rx="10" fill="#8b6914"/>
+    <!-- casillas claras y oscuras -->
+    <g>
+      <!-- fila 0 -->
+      <rect x="0"   y="0"   width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="37.5" y="0"  width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="75"  y="0"   width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="112.5" y="0" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="150" y="0"   width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="187.5" y="0" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="225" y="0"   width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="262.5" y="0" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <!-- fila 1 -->
+      <rect x="0"   y="37.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="37.5" y="37.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="75"  y="37.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="112.5" y="37.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="150" y="37.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="187.5" y="37.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="225" y="37.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="262.5" y="37.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <!-- fila 2 -->
+      <rect x="0"   y="75" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="37.5" y="75" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="75"  y="75" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="112.5" y="75" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="150" y="75" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="187.5" y="75" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="225" y="75" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="262.5" y="75" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <!-- fila 3 -->
+      <rect x="0"   y="112.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="37.5" y="112.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="75"  y="112.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="112.5" y="112.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="150" y="112.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="187.5" y="112.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="225" y="112.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="262.5" y="112.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <!-- fila 4 -->
+      <rect x="0"   y="150" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="37.5" y="150" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="75"  y="150" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="112.5" y="150" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="150" y="150" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="187.5" y="150" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="225" y="150" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="262.5" y="150" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <!-- fila 5 -->
+      <rect x="0"   y="187.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="37.5" y="187.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="75"  y="187.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="112.5" y="187.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="150" y="187.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="187.5" y="187.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="225" y="187.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="262.5" y="187.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <!-- fila 6 -->
+      <rect x="0"   y="225" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="37.5" y="225" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="75"  y="225" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="112.5" y="225" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="150" y="225" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="187.5" y="225" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="225" y="225" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="262.5" y="225" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <!-- fila 7 -->
+      <rect x="0"   y="262.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="37.5" y="262.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="75"  y="262.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="112.5" y="262.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="150" y="262.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="187.5" y="262.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+      <rect x="225" y="262.5" width="37.5" height="37.5" fill="#5c3d1e"/>
+      <rect x="262.5" y="262.5" width="37.5" height="37.5" fill="#e8d5a8"/>
+    </g>
+
+    <!-- fichas rojas (jugador, abajo) -->
+    <circle cx="56.25"  cy="243.75" r="15" fill="url(#dm-red)"/>
+    <circle cx="131.25" cy="243.75" r="15" fill="url(#dm-red)"/>
+    <circle cx="206.25" cy="243.75" r="15" fill="url(#dm-red)"/>
+    <circle cx="281.25" cy="243.75" r="15" fill="url(#dm-red)"/>
+    <circle cx="18.75"  cy="281.25" r="15" fill="url(#dm-red)"/>
+    <circle cx="93.75"  cy="281.25" r="15" fill="url(#dm-red)"/>
+
+    <!-- fichas blancas (CPU, arriba) -->
+    <circle cx="18.75"  cy="18.75" r="15" fill="url(#dm-white)"/>
+    <circle cx="93.75"  cy="18.75" r="15" fill="url(#dm-white)"/>
+    <circle cx="168.75" cy="18.75" r="15" fill="url(#dm-white)"/>
+    <circle cx="243.75" cy="18.75" r="15" fill="url(#dm-white)"/>
+    <circle cx="56.25"  cy="56.25" r="15" fill="url(#dm-white)"/>
+    <circle cx="206.25" cy="56.25" r="15" fill="url(#dm-white)"/>
+
+    <!-- ficha coronada (dama) -->
+    <circle cx="131.25" cy="206.25" r="16" fill="url(#dm-red)" stroke="#facc15" stroke-width="3"/>
+    <text x="131.25" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#facc15">★</text>
+  </g>
+
+  <text x="32" y="60" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="2" fill="#e8d5a8">DAMAS</text>
+  <text x="34" y="98" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="19" fill="#a89878">Capturá todas las fichas rivales</text>
+  <text x="34" y="128" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="15" fill="#786848">Captura obligatoria · Coroná tus damas</text>
+</svg>

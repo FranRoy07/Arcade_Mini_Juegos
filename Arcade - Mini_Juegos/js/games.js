@@ -199,6 +199,18 @@ window.GAMES = [
     accent: "#4ade80",
     best: { key: "blackjack_best", label: "Mejor ganancia", suffix: "$" }
   },
+  {
+    id: "damas",
+    title: "Damas",
+    description: "Clásicas damas 8×8 con captura obligatoria. Jugá contra la CPU en tres dificultades o contra un amigo en el mismo dispositivo.",
+    thumb: "assets/thumbs/damas.svg",
+    icon: "⛀",
+    path: "games/damas/index.html",
+    tags: ["Tablero", "Estrategia", "Clásico"],
+    category: "Tablero",
+    accent: "#e8d5a8",
+    best: { key: "damas_wins", label: "Victorias vs CPU" }
+  },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */
   /* Tarjeta única al final del Hub. Cuando agregues un juego real,

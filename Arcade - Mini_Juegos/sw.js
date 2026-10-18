@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v16";
+var VERSION = "arcade-v17";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -47,6 +47,7 @@ var ASSETS = [
   "./assets/thumbs/breakout.svg",
   "./assets/thumbs/buscaminas.svg",
   "./assets/thumbs/conecta4.svg",
+  "./assets/thumbs/damas.svg",
   "./assets/thumbs/memoria.png",
   "./assets/thumbs/plataforma.jpg",
   "./assets/thumbs/pong.svg",
@@ -90,6 +91,11 @@ var ASSETS = [
   "./games/conecta4/index.html",
   "./games/conecta4/conecta4.css",
   "./games/conecta4/conecta4.js",
+
+  // Damas
+  "./games/damas/index.html",
+  "./games/damas/damas.css",
+  "./games/damas/damas.js",
 
   // Memoria (hub + modos)
   "./games/memoria/index.html",

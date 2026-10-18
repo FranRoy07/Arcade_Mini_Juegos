@@ -411,6 +411,7 @@
     mode = m;
     syncModeBtns();
     syncModeDesc();
+    syncHud();
     sfx("blip");
     if (mode === "p2") {
       paused = false;

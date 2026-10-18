@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Damas · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="damas.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="dm-stage">
+    <div class="dm-hud">
+      <span class="dm-turn" id="hud-turn">Tu turno</span>
+      <span class="dm-wins" id="hud-wins"></span>
+      <button id="btn-new" class="dm-tool" type="button">Nueva</button>
+      <button id="btn-mute" class="dm-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="dm-board" id="board" role="grid" aria-label="Tablero de Damas"></div>
+
+    <div class="dm-overlay" id="overlay-start">
+      <p class="dm-overlay__kicker">Mini Juegos</p>
+      <h1 class="dm-overlay__title">DAMAS</h1>
+      <p class="dm-overlay__text">Mové tus fichas en diagonal y capturá todas las del rival. La captura es obligatoria si hay disponible. Coroná en la última fila para ganar una dama.</p>
+      <p class="dm-wins" id="start-wins"></p>
+      <div class="dm-mode">
+        <span>Modo:</span>
+        <button class="dm-mode__btn is-active" data-mode="cpu" type="button">vs CPU</button>
+        <button class="dm-mode__btn" data-mode="two" type="button">2 Jugadores</button>
+      </div>
+      <div class="dm-diff" id="diff-row">
+        <span>CPU:</span>
+        <button class="dm-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="dm-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="dm-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="dm-help">
+        <ul>
+          <li>Fichas rojas: vos (jugador 1). Fichas blancas: rival.</li>
+          <li>Mové una casilla en diagonal hacia adelante.</li>
+          <li>Si podés capturar, ¡debes hacerlo!</li>
+          <li>Al llegar a la fila final, tu ficha se corona (dama) y se mueve en ambas direcciones.</li>
+        </ul>
+      </div>
+      <button id="btn-play" class="dm-btn dm-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="dm-overlay dm-hidden" id="overlay-over">
+      <p class="dm-overlay__kicker dm-overlay__kicker--sm" id="over-kicker">Fin</p>
+      <h2 class="dm-overlay__title dm-overlay__title--sm" id="over-title">¡Ganaste!</h2>
+      <p class="dm-overlay__text" id="over-text"></p>
+      <div class="dm-mode">
+        <span>Modo:</span>
+        <button class="dm-mode__btn is-active" data-mode="cpu" type="button">vs CPU</button>
+        <button class="dm-mode__btn" data-mode="two" type="button">2 Jugadores</button>
+      </div>
+      <div class="dm-diff">
+        <span>CPU:</span>
+        <button class="dm-diff__btn" data-diff="easy" type="button">Fácil</button>
+        <button class="dm-diff__btn is-active" data-diff="normal" type="button">Normal</button>
+        <button class="dm-diff__btn" data-diff="hard" type="button">Difícil</button>
+      </div>
+      <div class="dm-overlay__actions">
+        <button id="btn-view" class="dm-btn dm-btn--ghost" type="button">Ver tablero</button>
+        <button id="btn-retry" class="dm-btn dm-btn--primary" type="button">Reintentar</button>
+        <a class="dm-btn dm-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <button id="btn-result" class="dm-result dm-hidden" type="button">Resultado</button>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="damas.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>
