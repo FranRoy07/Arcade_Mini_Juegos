@@ -1,0 +1,24 @@
+  function finish(result, text) {
+    if (result === "win") { if (chips > best) { best = chips; if (A.storage) A.storage.set("blackjack_best", best); } sfx("win"); vibrate(40); }
+    if (result === "lose") { sfx("hit"); vibrate([0, 40, 60, 40]); }
+    if (result === "push") { sfx("blip"); }
+    syncHud();
+    if (A.storage) A.storage.set("blackjack_chips", chips);
+
+    els.overKicker.textContent = result === "win" ? "¡Ganaste!" : result === "lose" ? "Perdiste" : "Empate";
+    els.overKicker.classList.toggle("is-win", result === "win");
+    els.overKicker.classList.toggle("is-lose", result === "lose");
+    els.overKicker.classList.toggle("is-push", result === "push");
+    els.overTitle.textContent = result === "win" ? "Buena mano" : result === "lose" ? "Mala suerte" : "Push";
+    els.overText.textContent = text + " · Fichas: " + chips;
+    els.overBest.textContent = "Mejor ganancia: " + best;
+    els.actionsPlay.classList.add("bj-actions--hidden");
+    els.actionsBet.classList.add("bj-actions--hidden");
+    renderHands();
+    setTimeout(function () {
+      els.overlayOver.classList.remove("bj-overlay--hidden");
+      bet = 0;
+      syncHud();
+      updateDouble();
+    }, 1200);
+  }

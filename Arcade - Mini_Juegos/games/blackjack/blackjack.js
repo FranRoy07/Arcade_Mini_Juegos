@@ -50,6 +50,7 @@
   var dealer = [];
   var roundOver = true;
   var dealerHoleHidden = true;
+  var resultDelay = null;
 
   function cardText(card) {
     return card.r.r + card.s.sym;
@@ -77,6 +78,8 @@
     els.overlayOver = document.getElementById("overlay-over");
     els.btnStart = document.getElementById("btn-start");
     els.btnNext = document.getElementById("btn-next");
+    els.btnView = document.getElementById("btn-view");
+    els.btnResult = document.getElementById("btn-result");
     els.overKicker = document.getElementById("over-kicker");
     els.overTitle = document.getElementById("over-title");
     els.overText = document.getElementById("over-text");
@@ -160,6 +163,8 @@
 
   function startRound() {
     roundOver = false;
+    if (resultDelay) { clearTimeout(resultDelay); resultDelay = null; }
+    els.overlayOver.classList.add("bj-overlay--hidden");
     dealerHoleHidden = true;
     player = []; dealer = [];
     if (deck.length < 15) newDeck();
@@ -171,9 +176,6 @@
     els.status.textContent = "Tu turno. Pedí, plantate o doblá.";
     sfx("blip");
     updateDouble();
-    if (isBlackjack(player)) {
-      // dealer reveals later in endRound? but handle
-    }
   }
 
   function updateDouble() {
@@ -198,6 +200,8 @@
 
   function stand() {
     if (roundOver) return;
+    var cards = player.map(cardText).join(", ");
+    els.status.textContent = "Te plantaste con " + cards + " · Suma: " + handSum(player);
     endRound("stand");
   }
 
@@ -224,7 +228,7 @@
 
     var ps = handSum(player);
     if (ps > 21) {
-      var text = "Te pasaste (" + ps + "). Perdés. Tus cartas: " + player.map(cardText).join(", ") + ". Crupier: " + dealer.map(cardText).join(", ") + " (" + handSum(dealer) + ").";
+      var text = "Te pasaste (" + ps + "). Perdés. Tus cartas: " + player.map(cardText).join(", ") + " (" + ps + "). Crupier: " + dealer.map(cardText).join(", ") + " (" + handSum(dealer) + ").";
       finish("lose", text); return;
     }
 
@@ -284,12 +288,17 @@
     els.overTitle.textContent = result === "win" ? "Buena mano" : result === "lose" ? "Mala suerte" : "Push";
     els.overText.textContent = text + " · Fichas: " + chips;
     els.overBest.textContent = "Mejor ganancia: " + best;
-    els.overlayOver.classList.remove("bj-overlay--hidden");
-    els.actionsBet.classList.remove("bj-actions--hidden");
-    bet = 0;
-    syncHud();
-    updateDouble();
+    els.actionsPlay.classList.add("bj-actions--hidden");
+    els.actionsBet.classList.add("bj-actions--hidden");
     renderHands();
+    els.btnResult.classList.add("bj-result--hidden");
+    if (resultDelay) clearTimeout(resultDelay);
+    resultDelay = setTimeout(function () {
+      els.overlayOver.classList.remove("bj-overlay--hidden");
+      bet = 0;
+      syncHud();
+      updateDouble();
+    }, 1200);
   }
 
   function init() {
@@ -312,6 +321,15 @@
     els.btnStand.addEventListener("click", stand);
     els.btnDouble.addEventListener("click", dbl);
 
+    els.btnView.addEventListener("click", function () {
+      els.overlayOver.classList.add("bj-overlay--hidden");
+      els.btnResult.classList.remove("bj-result--hidden");
+    });
+    els.btnResult.addEventListener("click", function () {
+      els.overlayOver.classList.remove("bj-overlay--hidden");
+      els.btnResult.classList.add("bj-result--hidden");
+    });
+
     els.btnStart.addEventListener("click", function () {
       els.overlayStart.classList.add("bj-overlay--hidden");
       els.actionsBet.classList.remove("bj-actions--hidden");
@@ -319,6 +337,7 @@
     });
     els.btnNext.addEventListener("click", function () {
       els.overlayOver.classList.add("bj-overlay--hidden");
+      els.btnResult.classList.add("bj-result--hidden");
       els.actionsBet.classList.remove("bj-actions--hidden");
       bet = 0; syncHud(); updateDouble();
       dealer = []; player = []; dealerHoleHidden = true; renderHands(); els.status.textContent = "Apostá y repartí para empezar.";
