@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cocina · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="cocina.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="ck-stage">
+    <div class="ck-hud">
+      <div class="ck-stat"><span class="ck-stat__label">Puntos</span><span class="ck-stat__value" id="hud-score">0</span></div>
+      <div class="ck-stat"><span class="ck-stat__label">Nivel</span><span class="ck-stat__value" id="hud-level">1</span></div>
+      <div class="ck-stat ck-stat--combo" id="stat-combo"><span class="ck-stat__label">Combo</span><span class="ck-stat__value" id="hud-combo">x0</span></div>
+      <div class="ck-lives" id="hud-lives" aria-label="Vidas"></div>
+      <button id="btn-pause" class="ck-tool" type="button">⏸ Pausa</button>
+      <button id="btn-mute" class="ck-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="ck-orders" id="orders" aria-label="Pedidos"></div>
+
+    <div class="ck-tray" id="tray" aria-label="Plato">
+      <span class="ck-tray__label">Plato:</span>
+      <div class="ck-tray__slots" id="tray-slots"></div>
+    </div>
+
+    <div class="ck-kb" id="kb" role="group" aria-label="Ingredientes"></div>
+
+    <div class="ck-overlay" id="overlay-start">
+      <p class="ck-overlay__kicker">Mini Juegos</p>
+      <h1 class="ck-overlay__title">COCINA</h1>
+      <p class="ck-overlay__text">Los pedidos llegan con una receta. Tocá el pedido y después los ingredientes en el orden correcto para servirlo antes de que se venza el tiempo.</p>
+      <div class="ck-help">
+        <ul>
+          <li>Tocá un pedido para seleccionarlo (se resalta).</li>
+          <li>Después tocá los ingredientes en el orden de la receta.</li>
+          <li>Si te equivocás, el pedido pierde tiempo.</li>
+          <li>Si un pedido se vence, perdés una vida. Tenés 3.</li>
+          <li>Cada 5 pedidos servidos sube el nivel: recetas más largas y clientes más apurados.</li>
+        </ul>
+      </div>
+      <button id="btn-play" class="ck-btn ck-btn--primary" type="button">JUGAR</button>
+    </div>
+
+    <div class="ck-overlay ck-hidden" id="overlay-over">
+      <p class="ck-overlay__kicker ck-overlay__kicker--sm" id="over-kicker">Fin del turno</p>
+      <h2 class="ck-overlay__title ck-overlay__title--sm" id="over-title">Se acabaron los clientes</h2>
+      <p class="ck-overlay__text" id="over-text"></p>
+      <p class="ck-overlay__best" id="over-best"></p>
+      <div class="ck-overlay__actions">
+        <button id="btn-view" class="ck-btn ck-btn--ghost" type="button">Ver cocina</button>
+        <button id="btn-retry" class="ck-btn ck-btn--primary" type="button">Reintentar</button>
+        <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="ck-overlay ck-hidden" id="overlay-pause">
+      <p class="ck-overlay__kicker">Pausa</p>
+      <h2 class="ck-overlay__title ck-overlay__title--sm">Cocina en pausa</h2>
+      <p class="ck-overlay__text">Los pedidos te esperan (bueno, no mucho).</p>
+      <div class="ck-overlay__actions">
+        <button id="btn-resume" class="ck-btn ck-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="ck-btn ck-btn--ghost" type="button">Nueva partida</button>
+        <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <button id="btn-result" class="ck-result ck-hidden" type="button">Resultado</button>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="cocina.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

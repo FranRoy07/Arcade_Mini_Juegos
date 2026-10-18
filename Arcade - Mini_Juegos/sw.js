@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v17";
+var VERSION = "arcade-v18";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -47,6 +47,7 @@ var ASSETS = [
   "./assets/thumbs/breakout.svg",
   "./assets/thumbs/buscaminas.svg",
   "./assets/thumbs/conecta4.svg",
+  "./assets/thumbs/cocina.svg",
   "./assets/thumbs/damas.svg",
   "./assets/thumbs/memoria.png",
   "./assets/thumbs/plataforma.jpg",
@@ -86,6 +87,11 @@ var ASSETS = [
   "./games/buscaminas/index.html",
   "./games/buscaminas/buscaminas.css",
   "./games/buscaminas/buscaminas.js",
+
+  // Cocina
+  "./games/cocina/index.html",
+  "./games/cocina/cocina.css",
+  "./games/cocina/cocina.js",
 
   // Conecta 4
   "./games/conecta4/index.html",

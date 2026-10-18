@@ -211,6 +211,18 @@ window.GAMES = [
     accent: "#e8d5a8",
     best: { key: "damas_wins", label: "Victorias vs CPU" }
   },
+  {
+    id: "cocina",
+    title: "Cocina",
+    description: "Serví los pedidos tocando los ingredientes en el orden de la receta antes de que se venza el tiempo. Combo, niveles y clientes muy apurados.",
+    thumb: "assets/thumbs/cocina.svg",
+    icon: "♨",
+    path: "games/cocina/index.html",
+    tags: ["Reflejos", "Tiempo", "Cocina"],
+    category: "Reflejos",
+    accent: "#ff9f43",
+    best: { key: "cocina_best", label: "Récord" }
+  },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */
   /* Tarjeta única al final del Hub. Cuando agregues un juego real,

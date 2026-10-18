@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Cocina: serví pedidos a tiempo">
+  <defs>
+    <linearGradient id="ck-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2712"/>
+      <stop offset="1" stop-color="#17110b"/>
+    </linearGradient>
+    <linearGradient id="ck-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9f43"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#ck-bg)"/>
+  <g transform="translate(70,110)">
+    <ellipse cx="90" cy="140" rx="105" ry="18" fill="#000" opacity="0.35"/>
+    <path d="M-10 70 h200 a14 14 0 0 1 0 28 h-4 a50 50 0 0 1 -96 0 h-96 a14 14 0 0 1 0 -28z" fill="#8a94a6"/>
+    <rect x="-30" y="64" width="24" height="14" rx="7" fill="#5c6473"/>
+    <ellipse cx="90" cy="66" rx="88" ry="20" fill="#b7c0d0"/>
+    <ellipse cx="90" cy="62" rx="72" ry="14" fill="#e8b04b"/>
+    <circle cx="62" cy="58" r="10" fill="#c0392b"/>
+    <circle cx="92" cy="64" r="9" fill="#e74c3c"/>
+    <circle cx="120" cy="57" r="8" fill="#c0392b"/>
+    <path d="M40 40 q10 -18 0 -30 M70 36 q10 -18 0 -30 M100 40 q10 -18 0 -30" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.55"/>
+  </g>
+  <g font-family="'Segoe UI',system-ui,Arial,sans-serif">
+    <text x="330" y="165" font-size="62" font-weight="900" fill="#f8f1e7" letter-spacing="4">COCINA</text>
+    <text x="330" y="215" font-size="28" font-weight="800" fill="#ff9f43" letter-spacing="2">SERVÍ A TIEMPO</text>
+    <g transform="translate(330,240)" font-size="30">
+      <text x="0" y="0">🍞🥩🧀</text>
+      <text x="110" y="0">🥬🍅🥚</text>
+    </g>
+  </g>
+</svg>
