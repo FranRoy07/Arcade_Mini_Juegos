@@ -74,22 +74,18 @@
     els.diffsOver = document.getElementById("diffs-over");
     els.helpSolo = document.getElementById("help-solo");
     els.helpP2 = document.getElementById("help-p2");
+    els.handDealer = document.getElementById("hand-dealer");
     els.handP1  = document.getElementById("hand-p1");
     els.handP2  = document.getElementById("hand-p2");
+    els.p1Name  = document.getElementById("p1-name");
     els.p1Cards = document.getElementById("p1-cards");
     els.p2Cards = document.getElementById("p2-cards");
     els.p1Sum   = document.getElementById("p1-sum");
     els.p2Sum   = document.getElementById("p2-sum");
-    els.dealerName = document.getElementById("dealer-name");
-    els.playerName = document.getElementById("player-name");
-    if (!els.dealerName) els.dealerName = { textContent: "" };
-    if (!els.playerName) els.playerName = { textContent: "" };
     els.btnMute = document.getElementById("btn-mute");
     els.btnReset = document.getElementById("btn-reset");
     els.dealerCards = document.getElementById("dealer-cards");
-    els.playerCards = document.getElementById("player-cards");
     els.dealerSum = document.getElementById("dealer-sum");
-    els.playerSum = document.getElementById("player-sum");
     els.actionsBet = document.getElementById("actions-bet");
     els.actionsPlay = document.getElementById("actions-play");
     els.btnDeal = document.getElementById("btn-deal");
@@ -138,19 +134,19 @@
       els.stat1Label.textContent = "Fichas";
       els.stat2Label.textContent = "Apuesta";
       els.stat3Label.textContent = "Mejor ganancia";
-      if (els.handP1) els.handP1.classList.add("bj-hidden");
-      if (els.handP2) els.handP2.classList.add("bj-hidden");
-      els.handPlayer.classList.remove("bj-hidden");
+      if (els.p1Name) els.p1Name.textContent = "Tu mano";
+      els.handP1.classList.remove("bj-hidden");
+      els.handP2.classList.add("bj-hidden");
       els.btnNext.textContent = "Siguiente ronda";
       els.handDealer.classList.remove("is-active");
-      els.handPlayer.classList.remove("is-active");
+      els.handP1.classList.remove("is-active");
     } else {
       els.stat1Label.textContent = "Jugador 1";
       els.stat2Label.textContent = "Jugador 2";
       els.stat3Label.textContent = "Mano";
-      if (els.handP1) els.handP1.classList.remove("bj-hidden");
-      if (els.handP2) els.handP2.classList.remove("bj-hidden");
-      els.handPlayer.classList.add("bj-hidden");
+      if (els.p1Name) els.p1Name.textContent = "Jugador 1";
+      els.handP1.classList.remove("bj-hidden");
+      els.handP2.classList.remove("bj-hidden");
       els.btnNext.textContent = "Siguiente mano";
     }
     syncModeBtns(); syncHud();
@@ -223,10 +219,10 @@
   function renderHands() {
     els.dealerCards.innerHTML = "";
     for (var i = 0; i < dealer.length; i++) els.dealerCards.appendChild(cardEl(dealer[i]));
-    els.playerCards.innerHTML = "";
-    for (var j = 0; j < player.length; j++) els.playerCards.appendChild(cardEl(player[j]));
+    els.p1Cards.innerHTML = "";
+    for (var j = 0; j < player.length; j++) els.p1Cards.appendChild(cardEl(player[j]));
     els.dealerSum.textContent = dealerHoleHidden ? (dealer.length ? "? + " + handSum(dealer.slice(1)) : "0") : handSum(dealer);
-    els.playerSum.textContent = handSum(player);
+    els.p1Sum.textContent = handSum(player);
   }
 
   function startRound() {
@@ -308,7 +304,6 @@
     p2.hands[0].push(draw()); p2.hands[1].push(draw());
     p2.hands[0].push(draw()); p2.hands[1].push(draw());
     dealerHoleHidden = true;
-    roundOver = true;
     if (resultDelay) { clearTimeout(resultDelay); resultDelay = null; }
     els.overlayOver.classList.add("bj-overlay--hidden");
     els.btnResult.classList.add("bj-result--hidden");
@@ -321,16 +316,21 @@
 
   function renderP2() {
     els.dealerCards.innerHTML = "";
-    for (var i=0;i<dealer.length;i++) els.dealerCards.appendChild(cardEl(dealer[i]));
-    els.dealerSum.textContent = dealerHoleHidden ? (dealer.length?"? + "+handSum(dealer.slice(1)):"0"):handSum(dealer);
-    if(els.p1Cards){els.p1Cards.innerHTML="";for(var j=0;j<p2.hands[0].length;j++)els.p1Cards.appendChild(cardEl(p2.hands[0][j]));els.p1Sum.textContent=handSum(p2.hands[0]);}
-    if(els.p2Cards){els.p2Cards.innerHTML="";for(var k=0;k<p2.hands[1].length;k++)els.p2Cards.appendChild(cardEl(p2.hands[1][k]));els.p2Sum.textContent=handSum(p2.hands[1]);}
-    var active=p2.phase==="play"?p2.turn:-1;
-    if(els.handP1)els.handP1.classList.toggle("is-active",active===0);
-    if(els.handP2)els.handP2.classList.toggle("is-active",active===1);
-    els.handDealer.classList.toggle("is-active",false);
+    for (var i = 0; i < dealer.length; i++) els.dealerCards.appendChild(cardEl(dealer[i]));
+    els.dealerSum.textContent = dealerHoleHidden ? (dealer.length ? "? + " + handSum(dealer.slice(1)) : "0") : handSum(dealer);
+    els.p1Cards.innerHTML = "";
+    for (var j = 0; j < p2.hands[0].length; j++) els.p1Cards.appendChild(cardEl(p2.hands[0][j]));
+    els.p1Sum.textContent = handSum(p2.hands[0]);
+    els.p2Cards.innerHTML = "";
+    for (var k = 0; k < p2.hands[1].length; k++) els.p2Cards.appendChild(cardEl(p2.hands[1][k]));
+    els.p2Sum.textContent = handSum(p2.hands[1]);
+    var active = p2.phase === "play" ? p2.turn : -1;
+    els.handP1.classList.toggle("is-active", active === 0);
+    els.handP2.classList.toggle("is-active", active === 1);
+    els.handDealer.classList.remove("is-active");
   }
-function p2Hit() {
+
+  function p2Hit() {
     if (p2.phase !== "play") return;
     var h = p2.hands[p2.turn];
     var c = draw(); h.push(c);
@@ -372,23 +372,37 @@ function p2Hit() {
       dealer.push(draw());
     }
     var s1 = handSum(p2.hands[0]), s2 = handSum(p2.hands[1]), ds = handSum(dealer);
-    var b1 = s1 > 21, b2 = s2 > 21, bds = ds > 21;
     function res(p) {
       if (p > 21) return "lose";
-      if (bds) return "win";
+      if (ds > 21) return "win";
       if (p === ds) return "push";
       return p > ds ? "win" : "lose";
     }
+    function resLabel(r) { return r === "win" ? "gana" : r === "lose" ? "pierde" : "empate"; }
     var r1 = res(s1), r2 = res(s2);
-    if (r1 === "win" && r2 !== "win") p2.wins[0]++;
-    if (r2 === "win" && r1 !== "win") p2.wins[1]++;
-    if (r1 === "win" && r2 === "win") { /* empate por ambos ganan al dealer? raro, cuentan empate mano no, gana quien mejor? pero igual */ }
-    // marcador: contar mano ganada a crupier vs otro
-    if (r1 === "win" && r2 === "lose") p2.wins[0]++;
-    if (r2 === "win" && r1 === "lose") p2.wins[1]++;
-    // doble victoria? no. empate
-    if (r1 === "win" && r2 === "win") { /* desempate? quien mas cerca; si igual no suma */ }
+    if (r1 === "win") p2.wins[0]++;
+    if (r2 === "win") p2.wins[1]++;
+    if (p2.wins[0] >= P2_TARGET || p2.wins[1] >= P2_TARGET) p2.matchOver = true;
+
+    var detail = "J1: " + s1 + " (" + resLabel(r1) + ") · J2: " + s2 + " (" + resLabel(r2) + ") · Crupier: " + ds;
+    els.overKicker.textContent = p2.matchOver
+      ? (p2.wins[0] > p2.wins[1] ? "¡Jugador 1 gana la partida!" : "¡Jugador 2 gana la partida!")
+      : "Mano " + p2.handNo;
+    els.overKicker.classList.toggle("is-win", p2.matchOver && p2.wins[0] > p2.wins[1]);
+    els.overKicker.classList.toggle("is-lose", p2.matchOver && p2.wins[1] > p2.wins[0]);
+    els.overKicker.classList.toggle("is-push", !p2.matchOver);
+    els.overTitle.textContent = p2.matchOver ? "Fin de partida" : "Resultado de la mano";
+    els.overText.textContent = detail;
+    els.overBest.textContent = "Marcador: J1 " + p2.wins[0] + " — " + p2.wins[1] + " J2";
+    els.btnNext.textContent = p2.matchOver ? "Revancha" : "Siguiente mano";
     renderP2(); syncHud();
+    sfx(p2.matchOver ? "win" : "blip");
+    els.btnResult.classList.add("bj-result--hidden");
+    if (resultDelay) clearTimeout(resultDelay);
+    resultDelay = setTimeout(function () {
+      els.overlayOver.classList.remove("bj-overlay--hidden");
+    }, 1200);
+  }
 
   function endRound(reason) {
     roundOver = true;
@@ -569,9 +583,4 @@ function p2Hit() {
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
 })();
-
