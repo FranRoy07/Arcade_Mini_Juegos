@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v23";
+var VERSION = "arcade-v24";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -42,6 +42,7 @@ var ASSETS = [
   // Miniaturas del hub
   "./assets/thumbs/2048.svg",
   "./assets/thumbs/ahorcado.svg",
+  "./assets/thumbs/aleteo.svg",
   "./assets/thumbs/atrapa.svg",
   "./assets/thumbs/blackjack.svg",
   "./assets/thumbs/breakout.svg",
@@ -98,6 +99,11 @@ var ASSETS = [
   "./games/penales/index.html",
   "./games/penales/penales.css",
   "./games/penales/penales.js",
+
+  // Aleteo
+  "./games/aleteo/index.html",
+  "./games/aleteo/aleteo.css",
+  "./games/aleteo/aleteo.js",
 
   // Conecta 4
   "./games/conecta4/index.html",

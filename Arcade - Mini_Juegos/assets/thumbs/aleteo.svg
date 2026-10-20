@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1565c0"/>
+      <stop offset="100%" style="stop-color:#0d47a1"/>
+    </linearGradient>
+    <linearGradient id="bird" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd600"/>
+      <stop offset="100%" style="stop-color:#ffb300"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo cielo -->
+  <rect width="128" height="128" fill="url(#sky)"/>
+  <!-- Tubos -->
+  <g fill="#2e7d32">
+    <rect x="85" y="0" width="28" height="40"/>
+    <rect x="81" y="36" width="36" height="8"/>
+    <rect x="85" y="88" width="28" height="40"/>
+    <rect x="81" y="84" width="36" height="8"/>
+  </g>
+  <!-- Suelo -->
+  <rect x="0" y="112" width="128" height="16" fill="#3e2723"/>
+  <rect x="0" y="112" width="128" height="3" fill="#4d341d"/>
+  <!-- Pájaro -->
+  <g transform="translate(32, 56)">
+    <!-- Ala -->
+    <ellipse cx="6" cy="2" rx="10" ry="5" fill="#ffd600" transform="rotate(-20 6 2)"/>
+    <ellipse cx="4" cy="1" rx="7" ry="3" fill="#ffb300" transform="rotate(-20 4 1)"/>
+    <!-- Cuerpo -->
+    <ellipse cx="0" cy="0" rx="12" ry="8" fill="url(#bird)"/>
+    <ellipse cx="2" cy="2" rx="7" ry="4" fill="#fff8d0"/>
+    <!-- Ojo -->
+    <circle cx="7" cy="-2" r="3" fill="#111"/>
+    <circle cx="8" cy="-3" r="1" fill="#fff"/>
+    <!-- Pico -->
+    <path d="M12,0 L20,3 L12,6 Z" fill="#ff6d00"/>
+  </g>
+  <!-- Nubes decorativas -->
+  <g fill="rgba(255,255,255,0.12)">
+    <circle cx="10" cy="20" r="8"/>
+    <circle cx="22" cy="15" r="7"/>
+    <circle cx="110" cy="30" r="6"/>
+    <circle cx="118" cy="25" r="5"/>
+  </g>
+</svg>

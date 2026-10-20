@@ -235,6 +235,18 @@ window.GAMES = [
     accent: "#4ade80",
     best: { key: "penales_wins", label: "Victorias" }
   },
+  {
+    id: "aleteo",
+    title: "Aleteo",
+    description: "Tocá para aletear y esquivá los tubos. Modo Infinito o Niveles (10). Tres dificultades cambian separación y velocidad. Récord guardado.",
+    thumb: "assets/thumbs/aleteo.svg",
+    icon: "🐦",
+    path: "games/aleteo/index.html",
+    tags: ["Arcade", "Reflejos", "Skill", "Infinito", "Niveles"],
+    category: "Arcade",
+    accent: "#ffd600",
+    best: { key: "flappy_best_endless_normal", label: "Récord" }
+  },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */
   /* Tarjeta única al final del Hub. Cuando agregues un juego real,
