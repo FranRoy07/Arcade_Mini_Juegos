@@ -223,6 +223,18 @@ window.GAMES = [
     accent: "#ff9f43",
     best: { key: "cocina_best", label: "Récord" }
   },
+  {
+    id: "penales",
+    title: "Penales",
+    description: "Tanda de penales: tirador, arquero, completo o 2 jugadores. 5 tiros por lado, muerte súbita si hay empate. Dificultad cambia % atajar del arquero CPU.",
+    thumb: "assets/thumbs/penales.svg",
+    icon: "⚽",
+    path: "games/penales/index.html",
+    tags: ["Deportes", "Fútbol", "Reflejos", "2 Jugadores"],
+    category: "Deportes",
+    accent: "#4ade80",
+    best: { key: "penales_wins", label: "Victorias" }
+  },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */
   /* Tarjeta única al final del Hub. Cuando agregues un juego real,

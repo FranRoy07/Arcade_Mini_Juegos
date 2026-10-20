@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Penales · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="penales.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="pn-stage">
+    <div class="pn-hud">
+      <div class="pn-stat"><span class="pn-stat__label" id="stat1-label">Jugador 1</span><span class="pn-stat__value" id="hud-p1">0</span></div>
+      <div class="pn-stat"><span class="pn-stat__label" id="stat2-label">Jugador 2</span><span class="pn-stat__value" id="hud-p2">0</span></div>
+      <div class="pn-stat"><span class="pn-stat__label" id="stat3-label">Ronda</span><span class="pn-stat__value" id="hud-round">1</span></div>
+      <button id="btn-mute" class="pn-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="pn-field">
+      <!-- Contenedor del arco: relative, tamaño = arco SVG -->
+      <div class="pn-goalbox" id="goalbox">
+        <svg class="pn-goal" viewBox="0 0 300 200" preserveAspectRatio="none">
+          <defs>
+            <clipPath id="goal-mouth"><rect x="60" y="20" width="180" height="140"/></clipPath>
+          </defs>
+          <!-- Postes y travesaño -->
+          <path d="M60,160 V20 H240 V160" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Red -->
+          <g clip-path="url(#goal-mouth)" stroke="#fff" stroke-width="1" opacity="0.35">
+            <g id="net-vertical"></g>
+            <g id="net-horizontal"></g>
+          </g>
+          <!-- Punto de penal (bajo el arco) -->
+          <circle cx="150" cy="185" r="6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg>
+
+        <!-- Balón -->
+        <div class="pn-ball" id="ball" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#333" stroke-width="1.5"/></svg>
+        </div>
+
+        <!-- Arquero: dos guantes de arquero con 5 dedos visibles (negro/gris) -->
+        <div class="pn-keeper" id="keeper" aria-hidden="true">
+          <svg viewBox="0 0 120 80" class="pn-keeper__svg">
+            <!-- Guante izquierdo - palma hacia el espectador, 5 dedos -->
+            <g class="pn-keeper__glove pn-keeper__glove--left" transform="translate(10, 10)">
+              <!-- Palma base -->
+              <path d="M8,10 Q15,2 35,2 Q42,8 44,18 Q46,30 40,42 Q35,50 20,55 Q5,60 0,50 Q-2,40 0,30 Q2,20 8,10 Z" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+              <!-- Pulgar (dedo 1) -->
+              <path d="M8,12 Q4,8 2,18 Q0,25 6,30 Q10,28 12,22 Q10,18 8,12 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Índice (dedo 2) -->
+              <path d="M18,2 Q20,0 25,2 Q27,10 26,22 Q25,30 20,32 Q18,28 18,2 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Medio (dedo 3) -->
+              <path d="M24,2 Q26,0 30,2 Q32,12 30,24 Q28,32 24,34 Q22,30 24,2 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Anular (dedo 4) -->
+              <path d="M30,4 Q32,2 36,4 Q38,12 36,22 Q34,28 30,30 Q28,26 30,4 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Meñique (dedo 5) -->
+              <path d="M36,8 Q38,6 40,8 Q41,14 39,20 Q37,24 34,22 Q33,18 36,8 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Muñequera -->
+              <rect x="6" y="55" width="32" height="10" rx="2" fill="#111" stroke="#333" stroke-width="1"/>
+              <!-- Detalle palma (líneas de agarre) -->
+              <g stroke="#444" stroke-width="1" fill="none">
+                <path d="M12,22 Q20,28 28,24"/>
+                <path d="M14,28 Q20,32 26,28"/>
+                <path d="M16,34 Q20,36 24,34"/>
+              </g>
+            </g>
+            <!-- Guante derecho - espejo -->
+            <g class="pn-keeper__glove pn-keeper__glove--right" transform="translate(70, 10)">
+              <!-- Palma base (espejo) -->
+              <path d="M32,10 Q25,2 5,2 Q-2,8 0,18 Q-4,30 4,42 Q15,50 30,55 Q38,60 44,50 Q46,40 44,30 Q42,20 40,10 Q36,10 32,10 Z" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+              <!-- Pulgar (dedo 1 - espejo) -->
+              <path d="M32,12 Q36,8 38,18 Q40,25 34,30 Q30,28 28,22 Q30,18 32,12 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Índice (dedo 2 - espejo) -->
+              <path d="M22,2 Q20,0 15,2 Q13,10 14,22 Q15,30 20,32 Q22,28 22,2 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Medio (dedo 3 - espejo) -->
+              <path d="M16,2 Q14,0 10,2 Q8,12 10,24 Q12,32 16,34 Q18,30 16,2 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Anular (dedo 4 - espejo) -->
+              <path d="M10,4 Q8,2 4,4 Q2,12 4,22 Q6,28 10,30 Q12,26 10,4 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Meñique (dedo 5 - espejo) -->
+              <path d="M4,8 Q2,6 0,8 Q-1,14 1,20 Q3,24 6,22 Q7,18 4,8 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+              <!-- Muñequera (espejo) -->
+              <rect x="2" y="55" width="32" height="10" rx="2" fill="#111" stroke="#333" stroke-width="1"/>
+              <!-- Detalle palma (líneas de agarre - espejo) -->
+              <g stroke="#444" stroke-width="1" fill="none">
+                <path d="M28,22 Q20,28 12,24"/>
+                <path d="M26,28 Q20,32 14,28"/>
+                <path d="M24,34 Q20,36 16,34"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Zonas guía 3x3 (visuales, no interactivas) -->
+        <div class="pn-zones" id="zones" aria-hidden="true"></div>
+
+        <!-- Superficie de tiro: cubre la boca del arco (x 20-80%, y 10-80%) -->
+        <div class="pn-goalhit" id="goalhit" aria-label="Área de tiro"></div>
+      </div>
+
+      <p class="pn-status" id="status">Seleccioná modo y dificultad para empezar.</p>
+    </div>
+
+    <div class="pn-overlay" id="overlay-start">
+      <div class="pn-overlay__inner">
+        <p class="pn-overlay__kicker">Mini Juegos</p>
+        <h1 class="pn-overlay__title">PENALES</h1>
+        <div class="pn-modes" id="mode-picker">
+          <span>Modo:</span>
+          <button class="pn-mode__btn is-active" data-mode="tirador" type="button">Tirador</button>
+          <button class="pn-mode__btn" data-mode="arquero" type="button">Arquero</button>
+          <button class="pn-mode__btn" data-mode="completo" type="button">Completo</button>
+          <button class="pn-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
+        </div>
+        <div class="pn-diffs" id="diffs-start">
+          <span>Dificultad:</span>
+          <button class="pn-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+          <button class="pn-diff__btn" data-diff="normal" type="button">Normal</button>
+          <button class="pn-diff__btn" data-diff="hard" type="button">Difícil</button>
+        </div>
+        <div class="pn-help" id="help-tirador">
+          <p class="pn-help__title">Modo Tirador</p>
+          <ul class="pn-help__list">
+            <li><strong>Objetivo:</strong> meter goles eligiendo zona en el arco.</li>
+            <li><strong>Arquero (CPU):</strong> se tira a una zona según la dificultad (% acierto).</li>
+            <li><strong>Dificultad:</strong> Fácil 25% · Normal 45% · Difícil 65% de atajar.</li>
+            <li><strong>Partida:</strong> 5 penales por lado. Si hay empate, muerte súbita.</li>
+            <li><strong>Controles:</strong> PC = clic en el arco; Celu = arrastrá y soltá (o tap).</li>
+          </ul>
+        </div>
+        <div class="pn-help" id="help-arquero">
+          <p class="pn-help__title">Modo Arquero</p>
+          <ul class="pn-help__list">
+            <li><strong>Objetivo:</strong> atajar penales tocando la zona del arco.</li>
+            <li><strong>Tirador (CPU):</strong> patea a zona aleatoria.</li>
+            <li><strong>Dificultad:</strong> cambia la velocidad del balón.</li>
+            <li><strong>Partida:</strong> 5 penales por lado. Si hay empate, muerte súbita.</li>
+            <li><strong>Controles:</strong> PC = clic en el arco; Celu = arrastrá y soltá (o tap).</li>
+          </ul>
+        </div>
+        <div class="pn-help" id="help-completo">
+          <p class="pn-help__title">Modo Completo</p>
+          <ul class="pn-help__list">
+            <li><strong>Objetivo:</strong> alternás Tirador y Arquero cada ronda.</li>
+            <li><strong>Dificultad:</strong> Fácil 25% · Normal 45% · Difícil 65% de atajar CPU.</li>
+            <li><strong>Partida:</strong> 5 rondas (tirás y atajás). Muerte súbita si empate.</li>
+            <li><strong>Controles:</strong> PC = clic en el arco; Celu = arrastrá y soltá (o tap).</li>
+          </ul>
+        </div>
+        <div class="pn-help" id="help-p2">
+          <p class="pn-help__title">2 Jugadores</p>
+          <ul class="pn-help__list">
+            <li><strong>Objetivo:</strong> tirador vs arquero local por turnos.</li>
+            <li><strong>Turnos:</strong> J1 tira, J2 ataja; luego se invierten.</li>
+            <li><strong>Sin dificultad:</strong> puramente habilidad.</li>
+            <li><strong>Partida:</strong> 5 rondas cada uno. Muerte súbita si empate.</li>
+            <li><strong>Controles:</strong> PC = clic en el arco; Celu = arrastrá y soltá (o tap).</li>
+          </ul>
+        </div>
+        <button id="btn-start" class="pn-btn pn-btn--primary" type="button">JUGAR</button>
+      </div>
+    </div>
+
+    <div class="pn-overlay pn-overlay--hidden" id="overlay-over">
+      <div class="pn-overlay__inner">
+        <p class="pn-overlay__kicker" id="over-kicker">Resultado</p>
+        <h2 class="pn-overlay__title" id="over-title">Fin de ronda</h2>
+        <p class="pn-overlay__score" id="over-text"></p>
+        <p class="pn-overlay__best" id="over-best"></p>
+        <div class="pn-diffs" id="diffs-over">
+          <span>Dificultad:</span>
+          <button class="pn-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+          <button class="pn-diff__btn" data-diff="normal" type="button">Normal</button>
+          <button class="pn-diff__btn" data-diff="hard" type="button">Difícil</button>
+        </div>
+        <div class="pn-overlay__actions">
+          <button id="btn-view" class="pn-btn pn-btn--ghost" type="button">Ver detalle</button>
+          <button id="btn-next" class="pn-btn pn-btn--primary" type="button">Revancha</button>
+          <a class="pn-btn pn-btn--ghost" href="../../index.html">Menú</a>
+        </div>
+      </div>
+    </div>
+
+    <button id="btn-result" class="pn-result pn-result--hidden" type="button">Resultado</button>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="penales.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

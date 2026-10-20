@@ -217,16 +217,15 @@ body {
 .ck-key__name { font-size: 0.6rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
 
 /* --------------------------- Overlays ---------------------------- */
+/* Safe centering: overlay uses flex-start, inner wrapper uses margin:auto for vertical centering that doesn't clip on overflow */
 .ck-overlay {
   position: absolute;
   inset: -70px -16px -40px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
+  justify-content: flex-start; /* inner handles centering safely */
   text-align: center;
-  padding: 24px;
   background: radial-gradient(600px 420px at 50% 30%, rgba(58, 39, 18, 0.98), rgba(23, 17, 11, 0.99));
   border-radius: 20px;
   z-index: 10;
@@ -234,6 +233,16 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 .ck-hidden { display: none; }
+
+.ck-overlay__inner {
+  width: 100%;
+  max-width: 380px;
+  margin: auto 0; /* vertical auto margins = safe centering, no clipping when content overflows */
+  padding: 40px 24px 24px; /* padding-top clears nav (inset -70px) */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
 .ck-overlay__kicker { margin: 0; font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brand); }
 .ck-overlay__kicker--sm { color: var(--muted); }
@@ -283,7 +292,7 @@ body {
 .ck-mode__desc { margin: 0; max-width: 360px; color: var(--muted); font-size: 0.82rem; font-style: italic; }
 .ck-record { margin: 0; color: var(--brand); font-weight: 800; font-size: 0.88rem; }
 
-.ck-overlay__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.ck-overlay__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
 .ck-btn {
   display: inline-flex;
@@ -329,9 +338,12 @@ body {
 
 @media (pointer: coarse) {
   .ck-btn { padding: 14px 32px; font-size: 1rem; }
-  .ck-overlay { padding: 20px 16px; }
+  .ck-overlay__inner { padding: 36px 16px 20px; gap: 10px; }
   .ck-overlay__title { font-size: clamp(1.8rem, 7vw, 2.6rem); }
   .ck-overlay__text { font-size: 1rem; }
+  .ck-modes, .ck-diffs { gap: 6px; }
+  .ck-help { font-size: 0.82rem; }
+  .ck-help ul { gap: 4px; padding-left: 16px; }
   .ck-key { padding: 14px 4px 11px; }
   .ck-key__emoji { font-size: 1.75rem; }
 }

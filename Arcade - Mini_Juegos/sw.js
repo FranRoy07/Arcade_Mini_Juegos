@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v20";
+var VERSION = "arcade-v23";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -50,6 +50,7 @@ var ASSETS = [
   "./assets/thumbs/cocina.svg",
   "./assets/thumbs/damas.svg",
   "./assets/thumbs/memoria.png",
+  "./assets/thumbs/penales.svg",
   "./assets/thumbs/plataforma.jpg",
   "./assets/thumbs/pong.svg",
   "./assets/thumbs/simon.svg",
@@ -92,6 +93,11 @@ var ASSETS = [
   "./games/cocina/index.html",
   "./games/cocina/cocina.css",
   "./games/cocina/cocina.js",
+
+  // Penales
+  "./games/penales/index.html",
+  "./games/penales/penales.css",
+  "./games/penales/penales.js",
 
   // Conecta 4
   "./games/conecta4/index.html",

@@ -79,6 +79,8 @@
     btnResume: document.getElementById("btn-resume"),
     btnPauseNew: document.getElementById("btn-pause-new"),
     btnPauseEnd: document.getElementById("btn-pause-end"),
+    btnModes: document.getElementById("btn-modes"),
+    btnModesPause: document.getElementById("btn-modes-pause"),
     turnKicker: document.getElementById("turn-kicker"),
     turnTitle: document.getElementById("turn-title"),
     turnText: document.getElementById("turn-text"),
@@ -683,6 +685,23 @@
 
   els.btnPause.addEventListener("click", function () {
     if (paused) resume(); else pause();
+  });
+
+  // Cambiar modo: desde overlay-over
+  els.btnModes.addEventListener("click", function () {
+    els.overlayOver.classList.add("ck-hidden");
+    els.btnResult.classList.add("ck-hidden");
+    els.overlayStart.classList.remove("ck-hidden");
+    S.blip();
+  });
+  // Cambiar modo: desde overlay-pause (abandona partida en pausa)
+  els.btnModesPause.addEventListener("click", function () {
+    els.overlayPause.classList.add("ck-hidden");
+    paused = false;
+    running = false;
+    over = true;
+    els.overlayStart.classList.remove("ck-hidden");
+    S.blip();
   });
 
   els.btnView.addEventListener("click", function () {

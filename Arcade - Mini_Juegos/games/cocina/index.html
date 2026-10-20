@@ -43,68 +43,78 @@
     <div class="ck-kb" id="kb" role="group" aria-label="Ingredientes"></div>
 
     <div class="ck-overlay" id="overlay-start">
-      <p class="ck-overlay__kicker">Mini Juegos</p>
-      <h1 class="ck-overlay__title">COCINA</h1>
-      <p class="ck-overlay__text">Los pedidos llegan con una receta. Tocá el pedido y después los ingredientes en el orden correcto para servirlo antes de que se venza el tiempo.</p>
+      <div class="ck-overlay__inner">
+        <p class="ck-overlay__kicker">Mini Juegos</p>
+        <h1 class="ck-overlay__title">COCINA</h1>
+        <p class="ck-overlay__text">Los pedidos llegan con una receta. Tocá el pedido y después los ingredientes en el orden correcto para servirlo antes de que se venza el tiempo.</p>
 
-      <div class="ck-modes" id="mode-picker">
-        <span class="ck-pick__label">Modo:</span>
-        <button class="ck-mode__btn is-active" data-mode="classic" type="button">Clásico</button>
-        <button class="ck-mode__btn" data-mode="timed" type="button">Contrarreloj</button>
-        <button class="ck-mode__btn" data-mode="levels" type="button">Niveles</button>
-        <button class="ck-mode__btn" data-mode="zen" type="button">Zen</button>
-        <button class="ck-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
-      </div>
-      <div class="ck-diffs" id="diff-picker">
-        <span class="ck-pick__label">Dificultad:</span>
-        <button class="ck-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
-        <button class="ck-diff__btn" data-diff="normal" type="button">Normal</button>
-        <button class="ck-diff__btn" data-diff="hard" type="button">Difícil</button>
-      </div>
-      <p class="ck-mode__desc" id="mode-desc"></p>
+        <div class="ck-modes" id="mode-picker">
+          <span class="ck-pick__label">Modo:</span>
+          <button class="ck-mode__btn is-active" data-mode="classic" type="button">Clásico</button>
+          <button class="ck-mode__btn" data-mode="timed" type="button">Contrarreloj</button>
+          <button class="ck-mode__btn" data-mode="levels" type="button">Niveles</button>
+          <button class="ck-mode__btn" data-mode="zen" type="button">Zen</button>
+          <button class="ck-mode__btn" data-mode="p2" type="button">2 Jugadores</button>
+        </div>
+        <div class="ck-diffs" id="diff-picker">
+          <span class="ck-pick__label">Dificultad:</span>
+          <button class="ck-diff__btn is-active" data-diff="easy" type="button">Fácil</button>
+          <button class="ck-diff__btn" data-diff="normal" type="button">Normal</button>
+          <button class="ck-diff__btn" data-diff="hard" type="button">Difícil</button>
+        </div>
+        <p class="ck-mode__desc" id="mode-desc"></p>
 
-      <div class="ck-help">
-        <ul>
-          <li>Tocá un pedido para seleccionarlo (se resalta).</li>
-          <li>Después tocá los ingredientes en el orden de la receta.</li>
-          <li>Si te equivocás, el pedido pierde tiempo y se corta el combo.</li>
-          <li>Cada plato servido suma; el nivel sube y apura a los clientes.</li>
-        </ul>
+        <div class="ck-help">
+          <ul>
+            <li>Tocá un pedido para seleccionarlo (se resalta).</li>
+            <li>Después tocá los ingredientes en el orden de la receta.</li>
+            <li>Si te equivocás, el pedido pierde tiempo y se corta el combo.</li>
+            <li>Cada plato servido suma; el nivel sube y apura a los clientes.</li>
+          </ul>
+        </div>
+        <p class="ck-record" id="start-record"></p>
+        <button id="btn-play" class="ck-btn ck-btn--primary" type="button">JUGAR</button>
       </div>
-      <p class="ck-record" id="start-record"></p>
-      <button id="btn-play" class="ck-btn ck-btn--primary" type="button">JUGAR</button>
     </div>
 
     <div class="ck-overlay ck-hidden" id="overlay-over">
-      <p class="ck-overlay__kicker ck-overlay__kicker--sm" id="over-kicker">Fin del turno</p>
-      <h2 class="ck-overlay__title ck-overlay__title--sm" id="over-title">Se acabaron los clientes</h2>
-      <p class="ck-overlay__text" id="over-text"></p>
-      <p class="ck-overlay__best" id="over-best"></p>
-      <div class="ck-overlay__actions">
-        <button id="btn-view" class="ck-btn ck-btn--ghost" type="button">Ver cocina</button>
-        <button id="btn-retry" class="ck-btn ck-btn--primary" type="button">Reintentar</button>
-        <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+      <div class="ck-overlay__inner">
+        <p class="ck-overlay__kicker ck-overlay__kicker--sm" id="over-kicker">Fin del turno</p>
+        <h2 class="ck-overlay__title ck-overlay__title--sm" id="over-title">Se acabaron los clientes</h2>
+        <p class="ck-overlay__text" id="over-text"></p>
+        <p class="ck-overlay__best" id="over-best"></p>
+        <div class="ck-overlay__actions">
+          <button id="btn-view" class="ck-btn ck-btn--ghost" type="button">Ver cocina</button>
+          <button id="btn-retry" class="ck-btn ck-btn--primary" type="button">Reintentar</button>
+          <button id="btn-modes" class="ck-btn ck-btn--ghost" type="button">Cambiar modo</button>
+          <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+        </div>
       </div>
     </div>
 
     <div class="ck-overlay ck-hidden" id="overlay-pause">
-      <p class="ck-overlay__kicker">Pausa</p>
-      <h2 class="ck-overlay__title ck-overlay__title--sm">Cocina en pausa</h2>
-      <p class="ck-overlay__text">Los pedidos te esperan (bueno, no mucho).</p>
-      <div class="ck-overlay__actions">
-        <button id="btn-resume" class="ck-btn ck-btn--primary" type="button">Reanudar</button>
-        <button id="btn-pause-end" class="ck-btn ck-btn--ghost ck-hidden" type="button">Terminar y ver puntaje</button>
-        <button id="btn-pause-new" class="ck-btn ck-btn--ghost" type="button">Nueva partida</button>
-        <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+      <div class="ck-overlay__inner">
+        <p class="ck-overlay__kicker">Pausa</p>
+        <h2 class="ck-overlay__title ck-overlay__title--sm">Cocina en pausa</h2>
+        <p class="ck-overlay__text">Los pedidos te esperan (bueno, no mucho).</p>
+        <div class="ck-overlay__actions">
+          <button id="btn-resume" class="ck-btn ck-btn--primary" type="button">Reanudar</button>
+          <button id="btn-pause-end" class="ck-btn ck-btn--ghost ck-hidden" type="button">Terminar y ver puntaje</button>
+          <button id="btn-pause-new" class="ck-btn ck-btn--ghost" type="button">Nueva partida</button>
+          <button id="btn-modes-pause" class="ck-btn ck-btn--ghost" type="button">Cambiar modo</button>
+          <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+        </div>
       </div>
     </div>
 
     <div class="ck-overlay ck-hidden" id="overlay-turn">
-      <p class="ck-overlay__kicker" id="turn-kicker">Cambio de turno</p>
-      <h2 class="ck-overlay__title ck-overlay__title--sm" id="turn-title">Turno de P2</h2>
-      <p class="ck-overlay__text" id="turn-text"></p>
-      <button id="btn-turn" class="ck-btn ck-btn--primary" type="button">Empezar tanda</button>
-      <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+      <div class="ck-overlay__inner">
+        <p class="ck-overlay__kicker" id="turn-kicker">Cambio de turno</p>
+        <h2 class="ck-overlay__title ck-overlay__title--sm" id="turn-title">Turno de P2</p>
+        <p class="ck-overlay__text" id="turn-text"></p>
+        <button id="btn-turn" class="ck-btn ck-btn--primary" type="button">Empezar tanda</button>
+        <a class="ck-btn ck-btn--ghost" href="../../index.html">Menú</a>
+      </div>
     </div>
 
     <button id="btn-result" class="ck-result ck-hidden" type="button">Resultado</button>
