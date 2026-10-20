@@ -37,7 +37,8 @@
     overBest: document.getElementById("over-best"),
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
-    btnResume: document.getElementById("btn-resume")
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new")
   };
   var stage = document.querySelector(".pr-stage");
   function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
@@ -478,5 +479,6 @@
   els.btnPlay.addEventListener("click", startGame);
   els.btnRetry.addEventListener("click", startGame);
   els.btnResume.addEventListener("click", togglePause);
+  els.btnPauseNew.addEventListener("click", startGame);
   els.pause.addEventListener("click", togglePause);
 })();

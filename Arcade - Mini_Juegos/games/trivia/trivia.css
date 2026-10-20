@@ -142,7 +142,11 @@ body{
 }
 
 .tr-overlay__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--question-color); }
-.tr-overlay__title { margin: 0; font-size: clamp(1.8rem, 7vw, 2.6rem); }
+.tr-overlay__title {
+  margin: 0; font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 900;
+  background: linear-gradient(120deg, #ffffff, var(--question-color) 60%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .tr-overlay__text { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .tr-overlay__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 

@@ -57,6 +57,7 @@
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
     btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new"),
     btnJump: document.getElementById("btn-jump"),
     btnDuck: document.getElementById("btn-duck"),
     btnRun: document.getElementById("btn-run"),
@@ -931,6 +932,7 @@
   if (els.btnPlay) els.btnPlay.addEventListener("click", start);
   if (els.btnRetry) els.btnRetry.addEventListener("click", start);
   if (els.btnResume) els.btnResume.addEventListener("click", togglePause);
+  if (els.btnPauseNew) els.btnPauseNew.addEventListener("click", start);
   if (els.pause) els.pause.addEventListener("click", togglePause);
 
   if (els.btnJump) {

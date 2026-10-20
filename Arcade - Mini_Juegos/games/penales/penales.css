@@ -110,7 +110,7 @@ body {
   width: 22%;
   aspect-ratio: 3/2;
   left: 50%;
-  top: 75%; /* guantes centrados verticalmente en la zona de atajada */
+  top: 45%; /* base = centro del arco (boca y 10-80%) */
   transform: translate(-50%, -50%);
   transition: left 0.35s ease-out, top 0.35s ease-out, transform 0.35s ease-out;
   pointer-events: none;

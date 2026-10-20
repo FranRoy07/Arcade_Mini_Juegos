@@ -34,6 +34,7 @@
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
     btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new"),
     diffBtns: Array.prototype.slice.call(document.querySelectorAll(".bo-diff__btn"))
   };
   var stage = document.querySelector(".bo-stage");
@@ -469,6 +470,7 @@
   els.btnPlay.addEventListener("click", start);
   els.btnRetry.addEventListener("click", start);
   els.btnResume.addEventListener("click", togglePause);
+  els.btnPauseNew.addEventListener("click", start);
   els.pause.addEventListener("click", togglePause);
 
   function syncDiffBtns() {

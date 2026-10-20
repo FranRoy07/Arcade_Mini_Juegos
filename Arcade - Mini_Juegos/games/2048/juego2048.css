@@ -131,7 +131,12 @@ body {
   display: flex; flex-direction: column; gap: 14px;
 }
 .g-hidden { display: none; }
-.g-overlay__title { margin: 0; font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+.g-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); }
+.g-overlay__title {
+  margin: 0; font-size: 1.6rem; font-weight: 900;
+  background: linear-gradient(120deg, #ffffff, var(--accent) 60%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .g-overlay__text { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .g-overlay__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 

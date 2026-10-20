@@ -132,6 +132,7 @@
   var best = 0;
   var holeComplete = false;
   var ballInHole = false;
+  var sinkStart = 0; // timestamp when ball entered the cup
   var waterPenalty = false;
   var paused = false;
 
@@ -291,6 +292,7 @@
     ball.stopped = true;
     holeComplete = false;
     ballInHole = false;
+    sinkStart = 0;
     waterPenalty = false;
     strokes = 0;
     updateHUD();
@@ -523,6 +525,7 @@
     var cupRadius = ball.r * 1.5;
     if (dist < cupRadius && Math.abs(ball.vx) < 0.5 && Math.abs(ball.vy) < 0.5) {
       ballInHole = true;
+      sinkStart = performance.now();
       ball.vx = 0;
       ball.vy = 0;
       ball.stopped = true;
@@ -630,16 +633,76 @@
     // Draw cup (hole)
     drawCup(ctx, h.cup.x * cw, h.cup.y * ch);
 
-    // Draw ball
-    drawBall(ctx);
+    if (ballInHole) {
+      // Sink effect: ripple behind ball, ball shrinking into cup
+      drawSink(ctx, h.cup.x * cw, h.cup.y * ch);
+    } else {
+      // Draw ball
+      drawBall(ctx);
 
-    // Draw aim line
-    if (aiming && ball.stopped) {
-      drawAim(ctx);
+      // Draw aim line
+      if (aiming && ball.stopped) {
+        drawAim(ctx);
+      }
     }
 
     // Draw flag on cup
     drawFlag(ctx, h.cup.x * cw, h.cup.y * ch);
+
+    // "¡HOYO!" floating text above everything
+    if (ballInHole) {
+      drawSinkText(ctx, h.cup.x * cw, h.cup.y * ch);
+    }
+  }
+
+  // --------- Sink effect (ball in cup): ripple + shrinking ball ---------
+  function drawSink(ctx, cupX, cupY) {
+    var now = performance.now();
+    var elapsed = now - sinkStart;
+
+    // Ripple: expanding ring from the cup (800ms)
+    var t2 = Math.min(elapsed / 800, 1);
+    if (t2 < 1) {
+      var rippleR = ball.r * 1.2 + t2 * ball.r * 5;
+      ctx.strokeStyle = "rgba(74, 222, 128, " + (0.7 * (1 - t2)).toFixed(3) + ")";
+      ctx.lineWidth = 3 * (1 - t2) + 1;
+      ctx.beginPath();
+      ctx.arc(cupX, cupY, rippleR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Ball shrinking into the cup (450ms), drawn on top of the dark hole
+    var t = Math.min(elapsed / 450, 1);
+    if (t < 1) {
+      var r = ball.r * (1 - t);
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y + t * ball.r * 0.4, r, 0, Math.PI * 2);
+      ctx.fill();
+      // Highlight shrinks too
+      ctx.fillStyle = "rgba(255,255,255,0.3)";
+      ctx.beginPath();
+      ctx.arc(ball.x - r * 0.3, ball.y + t * ball.r * 0.4 - r * 0.3, r * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // --------- "¡HOYO!" floating text (900ms) ---------
+  function drawSinkText(ctx, cupX, cupY) {
+    var now = performance.now();
+    var t = Math.min((now - sinkStart) / 900, 1);
+    var rise = t * 40; // sube 40px
+    var alpha = t < 0.5 ? 1 : 1 - (t - 0.5) / 0.5;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.font = "bold 22px 'Segoe UI', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.shadowColor = "rgba(74, 222, 128, 0.9)";
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = "#4ade80";
+    ctx.fillText("\u00A1HOYO!", cupX, cupY - 46 - rise);
+    ctx.shadowBlur = 0;
+    ctx.restore();
   }
 
   function drawObstacle(ctx, o, cw, ch) {
@@ -697,8 +760,12 @@
     ctx.moveTo(x, y - ball.r * 1.2);
     ctx.lineTo(x, y - 40);
     ctx.stroke();
-    // Flag
-    ctx.fillStyle = "#ef4444";
+    // Flag: blinks red/gold while the ball is in the hole
+    var flagColor = "#ef4444";
+    if (ballInHole) {
+      flagColor = Math.floor((performance.now() - sinkStart) / 160) % 2 ? "#ffd166" : "#ef4444";
+    }
+    ctx.fillStyle = flagColor;
     ctx.beginPath();
     ctx.moveTo(x, y - 40);
     ctx.lineTo(x + 24, y - 34);

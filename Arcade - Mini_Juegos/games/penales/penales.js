@@ -67,13 +67,13 @@
     return { x: 20 + z.x * 0.6, y: 10 + z.y * 0.7 };
   }
 
-  // Arquero: columnas 30/50/70%, filas según zona (top 42%, mid 62%, bot 80%)
-  // top de keeper = y% del goalbox; centrado vertical con translate(-50%, -50%)
+  // Arquero: columnas 30/50/70%, filas según zona (top 22%, mid 45%, bot 68%)
+  // base del keeper = centro del arco (45%); top = y% del goalbox; centrado con translate(-50%, -50%)
   function zoneToKeeperPos(z) {
     var col = z % 3; // 0,1,2
     var row = Math.floor(z / 3); // 0,1,2
     var x = 30 + col * 20; // 30, 50, 70
-    var y = 42 + row * 20; // 42, 62, 80
+    var y = 22 + row * 23; // 22, 45, 68 (centros de las zonas 3x3)
     return { x: x, y: y, col: col };
   }
 
@@ -539,9 +539,9 @@
     // Balón al punto de penal (50%, 92.5%)
     els.ball.style.left = "50%";
     els.ball.style.top = "92.5%";
-    // Arquero al centro, pies en línea de gol
+    // Arquero al centro del arco (50%, 45%)
     els.keeper.style.left = "50%";
-    els.keeper.style.top = "80%";
+    els.keeper.style.top = "45%";
     els.keeper.classList.remove("pn-keeper--dive-left", "pn-keeper--dive-right", "pn-keeper--dive-center");
   }
 

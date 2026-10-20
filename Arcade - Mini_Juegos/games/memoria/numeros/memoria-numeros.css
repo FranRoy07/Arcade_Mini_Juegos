@@ -295,7 +295,11 @@ body {
   color: var(--muted);
 }
 
-.mm-modal__title { margin: 0; font-size: 1.8rem; font-weight: 900; }
+.mm-modal__title {
+  margin: 0; font-size: 1.8rem; font-weight: 900;
+  background: linear-gradient(120deg, #ffffff, var(--accent) 55%, var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .mm-modal__text { margin: 12px 0 22px; color: var(--muted); line-height: 1.5; }
 
 .mm-modal__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }

@@ -29,7 +29,8 @@
     finalBest: document.getElementById("final-best"),
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
-    btnResume: document.getElementById("btn-resume")
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new")
   };
   var stage = document.querySelector(".sk-stage");
   function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
@@ -400,6 +401,7 @@
   els.btnPlay.addEventListener("click", start);
   els.btnRetry.addEventListener("click", start);
   els.btnResume.addEventListener("click", togglePause);
+  els.btnPauseNew.addEventListener("click", start);
   els.mute.textContent = "Sonido: " + (S.isMuted() ? "OFF" : "ON");
   els.mute.addEventListener("click", function () {
     var m = S.toggle();

@@ -428,6 +428,11 @@ body::before {
 .filters::-webkit-scrollbar { display: none; }
 .chip { scroll-snap-align: start; flex-shrink: 0; }
 
+/* PC: los chips se acomodan en varias filas para que ninguno quede cortado */
+@media (min-width: 769px) {
+  .filters { flex-wrap: wrap; }
+}
+
 .chip {
   padding: 8px 14px;
   border-radius: 999px;
