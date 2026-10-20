@@ -4,23 +4,73 @@
 //Variables
 let selectedQuestions = [];
 let score = 0;
+let paused = false;
+let currentQuestionIndex = 0;
+let currentTimeoutId = null;
+let currentQuestionData = null;
 
+// DOM elements (initialized in init)
+let btnPause, overlayPause, btnResume, btnPauseNew;
+let questionContainer, optionContainer, resultContainer;
 
-//Seleccionar los elementos del DOM
-const questionContainer = document.querySelector('#question-container');
-const optionContainer = document.querySelector('#option-container');
-const resultContainer = document.querySelector('#result-container');
+// Pause functions
+function pause() {
+  if (paused) return;
+  paused = true;
+  if (currentTimeoutId) {
+    clearTimeout(currentTimeoutId);
+    currentTimeoutId = null;
+  }
+  btnPause.textContent = "▶ Seguir";
+  overlayPause.classList.remove("tr-overlay--hidden");
+}
 
-//Punto de entrada del programa
-showTopics();
+function resume() {
+  if (!paused) return;
+  paused = false;
+  btnPause.textContent = "⏸ Pausa";
+  overlayPause.classList.add("tr-overlay--hidden");
+  // If we were in the middle of a question, resume the timeout
+  if (currentQuestionData && currentQuestionIndex < selectedQuestions.length) {
+    currentTimeoutId = setTimeout(() => {
+      showQuestion(currentQuestionIndex + 1);
+    }, 1000);
+  }
+}
+
+function init() {
+  // Check if questionsAndAnswers is available
+  if (typeof questionsAndAnswers === "undefined") {
+    console.warn("questionsAndAnswers not loaded, trivia cannot start");
+    if (questionContainer) {
+      questionContainer.innerHTML = '<h2 class="question">Error: Preguntas no cargadas</h2>';
+    }
+    return;
+  }
+
+  // Cache DOM elements
+  btnPause = document.getElementById('btn-pause');
+  overlayPause = document.getElementById('overlay-pause');
+  btnResume = document.getElementById('btn-resume');
+  btnPauseNew = document.getElementById('btn-pause-new');
+  questionContainer = document.querySelector('#question-container');
+  optionContainer = document.querySelector('#option-container');
+  resultContainer = document.querySelector('#result-container');
+
+  // Wire up pause buttons
+  if (btnPause) btnPause.addEventListener("click", () => { if (paused) resume(); else pause(); });
+  if (btnResume) btnResume.addEventListener("click", resume);
+  if (btnPauseNew) btnPauseNew.addEventListener("click", () => { paused = false; score = 0; showTopics(); });
+
+  // Start the game
+  showTopics();
+}
 
 function showTopics(){
     resultContainer.innerHTML = ''; // Limpia el contenedor de resultados para que no muestre el resultado anterior al mostrar los temas nuevamente.
 
     // Mantiene los estilos de los contenedores y muestra en pantalla
     questionContainer.innerHTML = '<h2 class="question">Seleccione el tema:</h2>';
-
-    // console.log(Object.keys(questionsAndAnswers)); Esto imprimirá las categorías disponibles en el objeto questionsAndAnswers, lo que puede ser útil para verificar que las preguntas y respuestas se han importado correctamente.
 
     // El forEach recorre cada categoría de preguntas y respuestas, (option) es un objeto que representa cada categoría.
     Object.keys(questionsAndAnswers).forEach((option)=>{
@@ -55,7 +105,9 @@ function showQuestion(index){
         return;
     }
 
-    const {pregunta, respuestas, respuestaCorrecta} = selectedQuestions[index]; // Desestructuración del objeto para obtener la pregunta, las respuestas y la respuesta correcta de la pregunta actual.
+    currentQuestionIndex = index;
+    currentQuestionData = selectedQuestions[index];
+    const {pregunta, respuestas, respuestaCorrecta} = currentQuestionData;
     questionContainer.innerHTML = `<h2 class="question">${pregunta}</h2>`;
 
     showOptions(respuestas, respuestaCorrecta, index);
@@ -66,14 +118,14 @@ function showOptions(respuestas, respuestaCorrecta, index){
 
     optionContainer.innerHTML = ''; // Limpia las opciones anteriores antes de mostrar las nuevas opciones para la pregunta actual.
     respuestas.forEach((answer)=>{
-        optionContainer.innerHTML += `<p class="option">${answer}</p>`;
+        optionContainer.innerHTML += `<p class="option">${answer}</p>`
     })
 
     const options = optionContainer.querySelectorAll('.option'); // Selecciona todas las opciones de respuesta que se han creado dinámicamente y las almacena en la variable options.
     
-
     options.forEach((option)=>{
         option.addEventListener('click', ()=>{
+            if (paused) return;
             // Comparar lo que el usuario hizo click con la respuesta correcta.
             if(option.innerHTML === respuestaCorrecta){
                 option.classList.add('correct');
@@ -83,8 +135,15 @@ function showOptions(respuestas, respuestaCorrecta, index){
             }
             // correct e incorrect son clases CSS para definir estilos si es correcta o incorrecta la respuesta seleccionada.
 
-            setTimeout(()=>{
-                showQuestion(index + 1);
+            // Clear any existing timeout
+            if (currentTimeoutId) {
+                clearTimeout(currentTimeoutId);
+            }
+            
+            currentTimeoutId = setTimeout(()=>{
+                if (!paused) {
+                    showQuestion(index + 1);
+                }
             }, 
             1000) //1 segundo de espera.
 
@@ -108,4 +167,11 @@ restartButton.addEventListener('click', ()=>{
     score = 0; // Reinicia el puntaje a 0 para que al reiniciar el juego no se mantenga el puntaje anterior.
     showTopics();
 })
+}
+
+// Initialize when DOM is ready
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
 }

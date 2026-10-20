@@ -26,6 +26,7 @@
     <div class="fl-hud">
       <div class="fl-stat"><span class="fl-stat__label" id="fl-label-score">Puntuación</span><span class="fl-stat__value" id="fl-score">0</span></div>
       <div class="fl-stat"><span class="fl-stat__label" id="fl-label-best">Récord</span><span class="fl-stat__value" id="fl-best">0</span></div>
+      <button id="fl-btn-pause" class="fl-tool" type="button">⏸ Pausa</button>
       <button id="fl-mute" class="fl-tool" type="button">Sonido: ON</button>
     </div>
 
@@ -88,6 +89,19 @@
         <div class="fl-overlay__actions">
           <button id="fl-btn-retry" class="fl-btn fl-btn--primary" type="button">Reintentar</button>
           <button id="fl-btn-modes" class="fl-btn fl-btn--ghost" type="button">Cambiar modo</button>
+          <a class="fl-btn fl-btn--ghost" href="../../index.html">Menú</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fl-overlay fl-overlay--hidden" id="fl-overlay-pause">
+      <div class="fl-overlay__inner">
+        <p class="fl-overlay__kicker">Pausa</p>
+        <h2 class="fl-overlay__title">Juego en pausa</h2>
+        <p class="fl-overlay__text">Tu pájaro espera a que sigas volando.</p>
+        <div class="fl-overlay__actions">
+          <button id="fl-btn-resume" class="fl-btn fl-btn--primary" type="button">Reanudar</button>
+          <button id="fl-btn-pause-new" class="fl-btn fl-btn--ghost" type="button">Nueva partida</button>
           <a class="fl-btn fl-btn--ghost" href="../../index.html">Menú</a>
         </div>
       </div>

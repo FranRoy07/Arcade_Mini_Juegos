@@ -28,17 +28,33 @@
     winline: document.getElementById("winline"),
     btnNew: document.getElementById("btn-new"),
     btnReset: document.getElementById("btn-reset"),
-    diffWrap: document.getElementById("diff-wrap")
+    diffWrap: document.getElementById("diff-wrap"),
+    btnPause: document.getElementById("btn-pause"),
+    overlayPause: document.getElementById("overlay-pause"),
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new")
   };
 
   var board, turn, over;
+  var paused = false;
   var mode = "cpu";            // cpu | p2
   var difficulty = "hard";     // easy | medium | hard
   var humanMark = "X", cpuMark = "O";
   var cpuTimer = null;
-  var wins = storage.getNum("tateti_wins", 0);
-  var losses = storage.getNum("tateti_losses", 0);
-  var draws = storage.getNum("tateti_draws", 0);
+
+  function winsKey() { return "tateti_wins_" + difficulty; }
+  function lossesKey() { return "tateti_losses_" + difficulty; }
+  function drawsKey() { return "tateti_draws_" + difficulty; }
+
+  var oldWins = storage.getNum("tateti_wins", 0);
+  var oldLosses = storage.getNum("tateti_losses", 0);
+  var oldDraws = storage.getNum("tateti_draws", 0);
+  var wins = storage.getNum(winsKey(), oldWins);
+  var losses = storage.getNum(lossesKey(), oldLosses);
+  var draws = storage.getNum(drawsKey(), oldDraws);
+  if (oldWins && !storage.getNum(winsKey(), 0)) storage.set(winsKey(), oldWins);
+  if (oldLosses && !storage.getNum(lossesKey(), 0)) storage.set(lossesKey(), oldLosses);
+  if (oldDraws && !storage.getNum(drawsKey(), 0)) storage.set(drawsKey(), oldDraws);
 
   function setScores() {
     els.scoreX.textContent = String(wins);
@@ -70,6 +86,7 @@
     if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
     board = ["", "", "", "", "", "", "", "", ""];
     over = false;
+    paused = false;
     if (mode === "cpu") {
       if (Math.random() < 0.5) { humanMark = "X"; cpuMark = "O"; }
       else { humanMark = "O"; cpuMark = "X"; }
@@ -81,6 +98,24 @@
     drawBoard();
     els.winline.style.display = "none";
     setStatusTurn();
+    if (els.btnPause) els.btnPause.textContent = "⏸ Pausa";
+    if (els.overlayPause) els.overlayPause.classList.add("tt-overlay--hidden");
+    if (mode === "cpu" && turn === cpuMark) scheduleCpu();
+  }
+
+  // ---------------------------- Pause ----------------------------
+  function pause() {
+    if (over || paused) return;
+    paused = true;
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("tt-overlay--hidden");
+  }
+
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("tt-overlay--hidden");
     if (mode === "cpu" && turn === cpuMark) scheduleCpu();
   }
 
@@ -121,13 +156,13 @@
     over = true;
     var humanWon;
     if (res.player === "draw") {
-      draws++; storage.set("tateti_draws", draws);
+      draws++; storage.set(drawsKey(), draws);
       setStatus("¡Empate!");
       S.power();
     } else {
       humanWon = (mode === "cpu" && res.player === humanMark);
-      if (res.player === "X") { wins++; storage.set("tateti_wins", wins); }
-      else { losses++; storage.set("tateti_losses", losses); }
+      if (res.player === "X") { wins++; storage.set(winsKey(), wins); }
+      else { losses++; storage.set(lossesKey(), losses); }
       if (mode === "p2") { setStatus(res.player === "X" ? "¡Gana J1 (X)!" : "¡Gana J2 (O)!"); S.win(); }
       else if (humanWon) { setStatus("¡Ganaste!"); S.win(); }
       else { setStatus("Gana la CPU…"); S.over(); }
@@ -152,7 +187,7 @@
   }
 
   function canHumanPlay() {
-    if (over) return false;
+    if (over || paused) return false;
     if (mode === "p2") return true;
     return turn === humanMark;
   }
@@ -171,7 +206,7 @@
     if (cpuTimer) clearTimeout(cpuTimer);
     cpuTimer = setTimeout(function () {
       cpuTimer = null;
-      if (over || mode !== "cpu" || turn !== cpuMark) return;
+      if (over || paused || mode !== "cpu" || turn !== cpuMark) return;
       cpuMove();
     }, 320);
   }
@@ -256,7 +291,15 @@
   els.btnNew.addEventListener("click", function () { S.ensure(); S.unlock(); newGame(); });
   els.btnReset.addEventListener("click", function () {
     wins = losses = draws = 0;
-    ["tateti_wins", "tateti_losses", "tateti_draws"].forEach(function (k) { storage.set(k, 0); });
+    ["easy", "medium", "hard"].forEach(function (d) {
+      storage.set("tateti_wins_" + d, 0);
+      storage.set("tateti_losses_" + d, 0);
+      storage.set("tateti_draws_" + d, 0);
+    });
+    // Also clear old global keys for cleanliness
+    storage.set("tateti_wins", 0);
+    storage.set("tateti_losses", 0);
+    storage.set("tateti_draws", 0);
     setScores();
   });
 
@@ -266,6 +309,11 @@
       Array.prototype.forEach.call(document.querySelectorAll(".tt-diff__btn"), function (b) {
         b.classList.toggle("is-active", b === btn);
       });
+      if (storage) {
+        wins = storage.getNum(winsKey(), 0);
+        losses = storage.getNum(lossesKey(), 0);
+        draws = storage.getNum(drawsKey(), 0);
+      }
       newGame();
     });
   });
@@ -277,6 +325,11 @@
         b.classList.toggle("is-active", b === btn);
       });
       if (els.diffWrap) els.diffWrap.hidden = (mode === "p2");
+      if (storage) {
+        wins = storage.getNum(winsKey(), 0);
+        losses = storage.getNum(lossesKey(), 0);
+        draws = storage.getNum(drawsKey(), 0);
+      }
       newGame();
     });
   });
@@ -284,6 +337,11 @@
   document.addEventListener("keydown", function (e) {
     if (e.code === "KeyR") newGame();
   });
+
+  // Pause
+  els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
+  els.btnResume.addEventListener("click", resume);
+  els.btnPauseNew.addEventListener("click", newGame);
 
   setScores();
   newGame();

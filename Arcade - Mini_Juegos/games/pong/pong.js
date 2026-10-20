@@ -36,6 +36,7 @@ var els = {
   var PADDLE_W = 14, PADDLE_H = 90, BALL_R = 9, WIN_SCORE = 7;
   var speeds = { easy: 250, normal: 390, hard: 570 };
   var WINS_KEY = "pong_wins";
+  function winsKey() { return "pong_wins_" + diff; }
   var COUNT_UNIT = 0.75; // segundos por número del conteo 3-2-1
 
   var state = "menu"; // menu | playing | paused | over
@@ -47,12 +48,16 @@ var els = {
   var keys = {};
 
   function readWins() {
-    var n = parseFloat(A.storage ? A.storage.get(WINS_KEY, "0") : "0");
-    return isNaN(n) ? 0 : n;
+    var key = winsKey();
+    var oldKey = "pong_wins";
+    var oldVal = parseFloat(A.storage ? A.storage.get(oldKey, "0") : "0");
+    var val = parseFloat(A.storage ? A.storage.get(key, oldVal.toString()) : oldVal.toString());
+    if (oldVal && !parseFloat(A.storage ? A.storage.get(key, "0") : "0")) A.storage.set(key, oldVal);
+    return isNaN(val) ? 0 : val;
   }
   function addWin() {
     var n = readWins() + 1;
-    if (A.storage) A.storage.set(WINS_KEY, n);
+    if (A.storage) A.storage.set(winsKey(), n);
     syncWins();
   }
   function syncWins() {
@@ -332,12 +337,14 @@ var els = {
     b.addEventListener("click", function () {
       mode = b.getAttribute("data-mode");
       syncMode();
+      if (mode === "cpu") syncWins();
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll(".pg-diff__btn"), function (b) {
     b.addEventListener("click", function () {
       diff = b.getAttribute("data-diff");
       syncDiff();
+      if (mode === "cpu") syncWins();
     });
   });
 

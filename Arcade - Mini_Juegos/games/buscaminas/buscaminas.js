@@ -83,10 +83,14 @@
     return out;
   }
 
-  function bestKey(d) { return d === "easy" ? "buscaminas_best" : "buscaminas_best_" + d; }
+  function bestKey(m, d) { return "buscaminas_best_" + m + "_" + d; }
 
   function loadBest() {
-    best = Arcade.storage ? Arcade.storage.getNum(bestKey(diff), 0) : 0;
+    var newKey = bestKey(mode, diff);
+    var oldKey = diff === "easy" ? "buscaminas_best" : "buscaminas_best_" + diff;
+    var oldBest = Arcade.storage ? Arcade.storage.getNum(oldKey, 0) : 0;
+    best = Arcade.storage ? Arcade.storage.getNum(newKey, oldBest) : 0;
+    if (oldBest && !Arcade.storage.getNum(newKey, 0)) Arcade.storage.set(newKey, oldBest);
   }
 
   function fmtBest() {
@@ -318,7 +322,7 @@
     if (!MODES[mode].noTimer) els.time.textContent = fmtTime(secs);
     var rec = false;
     if (MODES[mode].record) {
-      var key = bestKey(diff);
+      var key = bestKey(mode, diff);
       var b = Arcade.storage ? Arcade.storage.getNum(key, 0) : 0;
       rec = b === 0 || secs < b;
       if (rec) { b = secs; if (Arcade.storage) Arcade.storage.set(key, b); }

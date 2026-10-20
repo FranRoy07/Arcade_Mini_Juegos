@@ -12,6 +12,7 @@
   var ROWS = 6, COLS = 7;
   var HUMAN = 1, CPU = 2;
   var WINS_KEY = "conecta4_wins";
+  function winsKey() { return "conecta4_wins_" + diff; }
   var DIFFS = { easy: { depth: 2, miss: 0.35 }, normal: { depth: 4, miss: 0.08 }, hard: { depth: 6, miss: 0 } };
 
   var els = {
@@ -19,9 +20,11 @@
     turn: document.getElementById("hud-turn"),
     wins: document.getElementById("hud-wins"),
     btnNew: document.getElementById("btn-new"),
+    btnPause: document.getElementById("btn-pause"),
     btnMute: document.getElementById("btn-mute"),
     overlayStart: document.getElementById("overlay-start"),
     overlayOver: document.getElementById("overlay-over"),
+    overlayPause: document.getElementById("overlay-pause"),
     startWins: document.getElementById("start-wins"),
     overKicker: document.getElementById("over-kicker"),
     overTitle: document.getElementById("over-title"),
@@ -30,6 +33,8 @@
     btnRetry: document.getElementById("btn-retry"),
     btnView: document.getElementById("btn-view"),
     btnResult: document.getElementById("btn-result"),
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new"),
     diffRow: document.getElementById("diff-row"),
     modeBtns: Array.prototype.slice.call(document.querySelectorAll(".c4-mode__btn")),
     diffBtns: Array.prototype.slice.call(document.querySelectorAll(".c4-diff__btn"))
@@ -42,10 +47,13 @@
   var turn = HUMAN;
   var over = false;
   var busy = false;
+  var paused = false;
   var diff = "normal";
   var mode = "cpu";
   var overlayToken = 0;
-  var wins = A.storage ? A.storage.getNum(WINS_KEY, 0) : 0;
+  var oldWins = A.storage ? A.storage.getNum(WINS_KEY, 0) : 0;
+  var wins = A.storage ? A.storage.getNum(winsKey(), oldWins) : 0;
+  if (oldWins && !A.storage.getNum(winsKey(), 0)) A.storage.set(winsKey(), oldWins);
 
   function inb(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
 
@@ -236,7 +244,7 @@
     if (winner === HUMAN) {
       if (mode === "cpu") {
         wins++;
-        if (A.storage) A.storage.set(WINS_KEY, wins);
+        if (A.storage) A.storage.set(winsKey(), wins);
         els.overKicker.textContent = "¡Ganaste!";
         els.overTitle.textContent = "¡Cuatro en línea!";
         els.overText.textContent = "Le ganaste a la CPU. ¡Seguí así!";
@@ -286,7 +294,7 @@
     if (mode === "cpu" && turn === CPU) {
       busy = true;
       setTimeout(function () {
-        if (over) { busy = false; return; }
+        if (over || paused) { busy = false; return; }
         var col = chooseMove();
         busy = false;
         if (col >= 0) playMove(col, CPU);
@@ -295,7 +303,7 @@
   }
 
   function humanPlay(c) {
-    if (over || busy) return;
+    if (over || busy || paused) return;
     if (mode === "cpu" && turn !== HUMAN) return;
     if (c < 0 || c >= COLS || heights[c] >= ROWS) return;
     S.blip();
@@ -304,13 +312,31 @@
 
   function newGame() {
     overlayToken++;
+    paused = false;
     resetState();
     buildDom();
     syncHud();
     els.startWins.textContent = (wins > 0 && mode === "cpu") ? ("Victorias vs CPU: " + wins) : "";
     els.overlayStart.classList.add("c4-hidden");
     els.overlayOver.classList.add("c4-hidden");
+    els.overlayPause.classList.add("c4-hidden");
     els.btnResult.classList.add("c4-hidden");
+    if (els.btnPause) els.btnPause.textContent = "⏸ Pausa";
+  }
+
+  // ---------------------------- Pause ----------------------------
+  function pause() {
+    if (over || paused) return;
+    paused = true;
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("c4-hidden");
+  }
+
+  function resume() {
+    if (over || !paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("c4-hidden");
   }
 
   // ------------------------------ Entrada ------------------------------
@@ -356,6 +382,10 @@
     b.addEventListener("click", function () {
       mode = b.getAttribute("data-mode");
       syncModeBtns();
+      if (mode === "cpu" && A.storage) {
+        wins = A.storage.getNum(winsKey(), 0);
+        syncHud();
+      }
     });
   });
 
@@ -363,12 +393,19 @@
     b.addEventListener("click", function () {
       diff = b.getAttribute("data-diff");
       syncDiffBtns();
+      if (mode === "cpu" && A.storage) {
+        wins = A.storage.getNum(winsKey(), 0);
+        syncHud();
+      }
     });
   });
 
   els.btnNew.addEventListener("click", newGame);
   els.btnPlay.addEventListener("click", newGame);
   els.btnRetry.addEventListener("click", newGame);
+  els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
+  els.btnResume.addEventListener("click", resume);
+  els.btnPauseNew.addEventListener("click", newGame);
 
   els.btnView.addEventListener("click", function () {
     els.overlayOver.classList.add("c4-hidden");

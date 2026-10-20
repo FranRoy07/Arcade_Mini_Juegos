@@ -116,3 +116,35 @@ body {
   .tt-diff__btn, .tt-mode__btn { padding: 8px 14px; font-size: 0.8rem; }
   .tt-btn { padding: 13px 28px; font-size: 0.95rem; }
 }
+
+/* Pause overlay */
+.tt-overlay {
+  position: absolute;
+  inset: -22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  background: radial-gradient(600px 400px at 50% 30%, rgba(26, 16, 48, 0.98), rgba(5, 7, 15, 0.99));
+  border-radius: 20px;
+  z-index: 10;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tt-overlay--hidden { display: none; }
+
+.tt-overlay__inner {
+  width: 100%;
+  max-width: 380px;
+  margin: auto 0;
+  padding: 40px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tt-overlay__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--x); }
+.tt-overlay__title--sm { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.tt-overlay__text { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.tt-overlay__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

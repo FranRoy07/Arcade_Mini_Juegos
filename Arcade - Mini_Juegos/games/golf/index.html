@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mini Golf · Mini Juegos</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arcade">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/volver.css">
+  <link rel="stylesheet" href="golf.css">
+</head>
+<body>
+  <nav class="mg-nav">
+    <button class="mg-back mg-back--ghost" type="button" data-back data-menu="../../index.html">&larr; Atrás</button>
+    <a class="mg-back" href="../../index.html">&larr; Menú</a>
+  </nav>
+
+  <div class="gf-stage">
+    <div class="gf-hud">
+      <div class="gf-stat"><span class="gf-stat__label" id="gf-label-hole">Hoyo</span><span class="gf-stat__value" id="gf-hole">1</span></div>
+      <div class="gf-stat"><span class="gf-stat__label" id="gf-label-par">Par</span><span class="gf-stat__value" id="gf-par">3</span></div>
+      <div class="gf-stat"><span class="gf-stat__label" id="gf-label-strokes">Golpes</span><span class="gf-stat__value" id="gf-strokes">0</span></div>
+      <div class="gf-stat"><span class="gf-stat__label" id="gf-label-total">Total</span><span class="gf-stat__value" id="gf-total">0</span></div>
+      <button id="gf-btn-pause" class="gf-tool" type="button">⏸ Pausa</button>
+      <button id="gf-mute" class="gf-tool" type="button">Sonido: ON</button>
+    </div>
+
+    <div class="gf-canvas-wrap" id="gf-canvas-wrap">
+      <canvas id="gf-canvas" aria-hidden="true"></canvas>
+      <div class="gf-aim" id="gf-aim" aria-hidden="true"></div>
+    </div>
+
+    <div class="gf-overlay" id="gf-overlay-start">
+      <div class="gf-overlay__inner">
+        <p class="gf-overlay__kicker">Mini Juegos</p>
+        <h1 class="gf-overlay__title">MINI GOLF</h1>
+        <p class="gf-overlay__text">Arrastrá desde la bola para apuntar y soltar para golpear. Menos golpes = mejor.</p>
+
+        <div class="gf-modes" id="gf-mode-picker">
+          <span class="gf-pick__label">Modo:</span>
+          <button class="gf-mode__btn is-active" data-mode="course" type="button">9 Hoyos</button>
+          <button class="gf-mode__btn" data-mode="practice" type="button">Práctica</button>
+        </div>
+
+        <div class="gf-hole-picker" id="gf-hole-picker">
+          <span class="gf-pick__label">Hoyo:</span>
+          <div class="gf-hole-grid" id="gf-hole-grid"></div>
+        </div>
+
+        <div class="gf-help" id="gf-help-course">
+          <p class="gf-help__title">Modo 9 Hoyos</p>
+          <ul class="gf-help__list">
+            <li><strong>Objetivo:</strong> completar los 9 hoyos con el menor total de golpes.</li>
+            <li><strong>Par:</strong> cada hoyo tiene su par (3-5). El total par es 33.</li>
+            <li><strong>Controles:</strong> arrastrá desde la bola → apuntá → soltá para golpear.</li>
+            <li><strong>Obstáculos:</strong> arena (ralentiza), agua (penalty +1), pendientes.</li>
+          </ul>
+        </div>
+        <div class="gf-help" id="gf-help-practice">
+          <p class="gf-help__title">Modo Práctica</p>
+          <ul class="gf-help__list">
+            <li><strong>Objetivo:</strong> practicá cualquier hoyo individualmente.</li>
+            <li><strong>Sin límite:</strong> reiniciá el hoyo cuantas veces quieras.</li>
+            <li><strong>Ideal para:</strong> aprender la física y trayectorias.</li>
+          </ul>
+        </div>
+
+        <p class="gf-record" id="gf-start-record"></p>
+        <button id="gf-btn-play" class="gf-btn gf-btn--primary" type="button">JUGAR</button>
+      </div>
+    </div>
+
+    <div class="gf-overlay gf-overlay--hidden" id="gf-overlay-hole">
+      <div class="gf-overlay__inner">
+        <p class="gf-overlay__kicker" id="gf-hole-kicker">Hoyo 1</p>
+        <h2 class="gf-overlay__title" id="gf-hole-title">Par 3</h2>
+        <p class="gf-overlay__text" id="gf-hole-desc"></p>
+        <button id="gf-btn-hole-start" class="gf-btn gf-btn--primary" type="button">Empezar hoyo</button>
+        <button id="gf-btn-hole-skip" class="gf-btn gf-btn--ghost" type="button">Saltar</button>
+      </div>
+    </div>
+
+    <div class="gf-overlay gf-overlay--hidden" id="gf-overlay-over">
+      <div class="gf-overlay__inner">
+        <p class="gf-overlay__kicker" id="gf-over-kicker">Ronda terminada</p>
+        <h2 class="gf-overlay__title" id="gf-over-title">¡Completaste el campo!</h2>
+        <p class="gf-overlay__score" id="gf-over-score">Total: 0 golpes (Par 33)</p>
+        <p class="gf-overlay__best" id="gf-over-best"></p>
+        <div class="gf-overlay__actions">
+          <button id="gf-btn-retry" class="gf-btn gf-btn--primary" type="button">Jugar de nuevo</button>
+          <button id="gf-btn-modes" class="gf-btn gf-btn--ghost" type="button">Cambiar modo</button>
+          <a class="gf-btn gf-btn--ghost" href="../../index.html">Menú</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gf-overlay gf-overlay--hidden" id="gf-overlay-pause">
+      <div class="gf-overlay__inner">
+        <p class="gf-overlay__kicker">Pausa</p>
+        <h2 class="gf-overlay__title">Juego en pausa</h2>
+        <p class="gf-overlay__text">Tu bola espera en el tee.</p>
+        <div class="gf-overlay__actions">
+          <button id="gf-btn-resume" class="gf-btn gf-btn--primary" type="button">Reanudar</button>
+          <button id="gf-btn-pause-new" class="gf-btn gf-btn--ghost" type="button">Nueva partida</button>
+          <a class="gf-btn gf-btn--ghost" href="../../index.html">Menú</a>
+        </div>
+      </div>
+    </div>
+
+    <button id="gf-btn-result" class="gf-result gf-result--hidden" type="button">Resultado</button>
+  </div>
+
+  <script src="../../js/arcade.js"></script>
+  <script src="golf.js"></script>
+  <script src="../../js/nav.js"></script>
+</body>
+</html>

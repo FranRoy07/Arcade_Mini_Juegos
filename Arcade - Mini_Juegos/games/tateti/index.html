@@ -42,6 +42,7 @@
           <button class="tt-diff__btn is-active" data-diff="hard" type="button">Difícil</button>
         </div>
       </div>
+      <button id="btn-pause" class="tt-btn tt-btn--ghost" type="button">⏸ Pausa</button>
     </header>
 
     <div class="tt-status" id="status">Tu turno — sos las X</div>
@@ -64,6 +65,19 @@
       <button id="btn-reset" class="tt-btn tt-btn--ghost" type="button">Reiniciar marcador</button>
     </div>
     <p class="tt-hint">Alineá 3 en raya para ganar. En vs CPU, el turno inicial es al azar.</p>
+
+    <div class="tt-overlay tt-overlay--hidden" id="overlay-pause">
+      <div class="tt-overlay__inner">
+        <p class="tt-overlay__kicker">Pausa</p>
+        <h2 class="tt-overlay__title tt-overlay__title--sm">Partida en pausa</h2>
+        <p class="tt-overlay__text">El tablero espera tu próximo movimiento.</p>
+        <div class="tt-overlay__actions">
+          <button id="btn-resume" class="tt-btn tt-btn--primary" type="button">Reanudar</button>
+          <button id="btn-pause-new" class="tt-btn tt-btn--ghost" type="button">Nueva partida</button>
+          <a class="tt-btn tt-btn--ghost" href="../../index.html">Menú</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="../../js/arcade.js"></script>

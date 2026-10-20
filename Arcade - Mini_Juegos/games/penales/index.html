@@ -27,6 +27,7 @@
       <div class="pn-stat"><span class="pn-stat__label" id="stat1-label">Jugador 1</span><span class="pn-stat__value" id="hud-p1">0</span></div>
       <div class="pn-stat"><span class="pn-stat__label" id="stat2-label">Jugador 2</span><span class="pn-stat__value" id="hud-p2">0</span></div>
       <div class="pn-stat"><span class="pn-stat__label" id="stat3-label">Ronda</span><span class="pn-stat__value" id="hud-round">1</span></div>
+      <button id="btn-pause" class="pn-tool" type="button">⏸ Pausa</button>
       <button id="btn-mute" class="pn-tool" type="button">Sonido: ON</button>
     </div>
 
@@ -190,6 +191,19 @@
         <div class="pn-overlay__actions">
           <button id="btn-view" class="pn-btn pn-btn--ghost" type="button">Ver detalle</button>
           <button id="btn-next" class="pn-btn pn-btn--primary" type="button">Revancha</button>
+          <a class="pn-btn pn-btn--ghost" href="../../index.html">Menú</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pn-overlay pn-overlay--hidden" id="overlay-pause">
+      <div class="pn-overlay__inner">
+        <p class="pn-overlay__kicker">Pausa</p>
+        <h2 class="pn-overlay__title">Partida en pausa</h2>
+        <p class="pn-overlay__text">La tanda espera a que sigas.</p>
+        <div class="pn-overlay__actions">
+          <button id="btn-resume" class="pn-btn pn-btn--primary" type="button">Reanudar</button>
+          <button id="btn-pause-new" class="pn-btn pn-btn--ghost" type="button">Nueva partida</button>
           <a class="pn-btn pn-btn--ghost" href="../../index.html">Menú</a>
         </div>
       </div>

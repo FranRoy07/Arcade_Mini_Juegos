@@ -29,6 +29,7 @@
       <p class="mm-kicker">Memoria · Imágenes y Sonidos</p>
       <h1 class="mm-title">Encontrá los pares</h1>
       <p class="mm-sub" id="sub-text">Volteá dos cartas por turno. Si coinciden, quedan descubiertas.</p>
+      <button id="btn-pause" class="mm-sound" type="button">⏸ Pausa</button>
     </header>
 
     <section class="mm-hud" aria-label="Estadísticas">
@@ -92,6 +93,19 @@
       <div class="mm-modal__actions">
         <button class="mm-btn mm-btn--primary" id="modal-retry" type="button">Jugar de nuevo</button>
         <button class="mm-btn mm-btn--ghost" id="modal-change" type="button">Cambiar modo</button>
+        <a class="mm-btn mm-btn--ghost" href="../../../index.html">Menú</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mm-modal mm-modal--hidden" id="overlay-pause">
+    <div class="mm-modal__box">
+      <p class="mm-modal__kicker">Pausa</p>
+      <h2 class="mm-modal__title">Juego en pausa</h2>
+      <p class="mm-modal__text">Tus cartas esperan a que sigas buscando pares.</p>
+      <div class="mm-modal__actions">
+        <button id="btn-resume" class="mm-btn mm-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="mm-btn mm-btn--ghost" type="button">Nueva partida</button>
         <a class="mm-btn mm-btn--ghost" href="../../../index.html">Menú</a>
       </div>
     </div>

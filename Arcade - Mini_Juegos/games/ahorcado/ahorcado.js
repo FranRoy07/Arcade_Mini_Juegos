@@ -111,7 +111,10 @@
   var over = true;
   var paused = false;
   var streak = 0;
-  var best = A.storage ? A.storage.getNum("ahorcado_best", 0) : 0;
+  function bestKey() { return "ahorcado_best_" + diff; }
+  var oldBest = A.storage ? A.storage.getNum("ahorcado_best", 0) : 0;
+  var best = A.storage ? A.storage.getNum(bestKey(), oldBest) : 0;
+  if (oldBest && !A.storage.getNum(bestKey(), 0)) A.storage.set(bestKey(), oldBest);
 
   // ------------------------------- Setup -----------------------------
   function cache() {
@@ -365,7 +368,7 @@
       streak++;
       if (streak > best) {
         best = streak;
-        if (A.storage) A.storage.set("ahorcado_best", best);
+        if (A.storage) A.storage.set(bestKey(), best);
       }
     }
     sfx("win");
@@ -419,6 +422,9 @@
       if (els.btnPause) els.btnPause.style.display = "none";
       hideOverlays();
       els.overlayStart.classList.remove("ah-overlay--hidden");
+    } else if (A.storage) {
+      best = A.storage.getNum(bestKey(), 0);
+      syncHud();
     }
   }
 
@@ -431,6 +437,10 @@
     if (!over) {
       syncHud();
       updateFigure(false);
+    }
+    if (mode === "solo" && A.storage) {
+      best = A.storage.getNum(bestKey(), 0);
+      syncHud();
     }
   }
 

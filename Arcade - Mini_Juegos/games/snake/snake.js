@@ -46,10 +46,14 @@
   var walls = true; // true = choca contra los bordes; false = los atraviesa
   function cfg() { return DIFF[difficulty] || DIFF.normal; }
 
+  function bestKey() { return "snake_best_" + difficulty; }
+
   var state = "menu"; // menu | playing | paused | over
   var snake, dir, nextDirs, food, score, stepMs, acc, last, raf = null;
   var enemy, enemyTick, enemyEvery, steps;
-  var best = storage.getNum("snake_best", 0);
+  var oldBest = storage.getNum("snake_best", 0);
+  var best = storage.getNum(bestKey(), oldBest);
+  if (oldBest && !storage.getNum(bestKey(), 0)) storage.set(bestKey(), oldBest);
   var atePop = 0;
 
   function reset() {
@@ -231,7 +235,7 @@
     S.hit(); S.over();
     vibrate(60);
     var rec = score > best;
-    if (rec) { best = score; storage.set("snake_best", best); }
+    if (rec) { best = score; storage.set(bestKey(), best); }
     if (els.overKicker) {
       els.overKicker.textContent = reason === "pared" ? "¡Chocaste con la pared!"
         : reason === "enemigo" ? "¡Te atrapó la serpiente enemiga!"
@@ -361,6 +365,7 @@
     btn.addEventListener("click", function () {
       difficulty = btn.getAttribute("data-diff");
       syncDiff();
+      best = storage.getNum(bestKey(), 0);
       if (state === "menu" || state === "over") { reset(); render(); }
       else { updateHud(); }
     });

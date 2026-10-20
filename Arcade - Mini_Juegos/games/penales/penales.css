@@ -5,11 +5,6 @@
   --line: #4ade80;
   --ball: #fff;
   --net: rgba(255,255,255,0.35);
-  --keeper-jersey: #ff8a3d;
-  --keeper-jersey-dark: #e8762e;
-  --keeper-glove: #fff;
-  --keeper-skin: #f5d8b8;
-  --keeper-outline: #e8c4a0;
   --target-bg: rgba(255,255,255,0.08);
   --target-hover: rgba(74,222,128,0.25);
   --target-active: rgba(74,222,128,0.5);
@@ -112,8 +107,8 @@ body {
 /* Arquero: dos guantes dentro del goalbox, boca del arco x 20-80%, y 10-80% */
 .pn-keeper {
   position: absolute;
-  width: 120px;
-  height: 80px;
+  width: 22%;
+  aspect-ratio: 3/2;
   left: 50%;
   top: 75%; /* guantes centrados verticalmente en la zona de atajada */
   transform: translate(-50%, -50%);
@@ -131,7 +126,7 @@ body {
   transform: translate(-50%, -50%) translateX(18px) rotate(15deg);
 }
 .pn-keeper--dive-center {
-  transform: translate(-50%, -50%) scale(1.1);
+  transform: translate(-50%, -50%) scale(1.03);
 }
 
 /* Zonas guía 3x3 dentro de la boca del arco (visuales) */

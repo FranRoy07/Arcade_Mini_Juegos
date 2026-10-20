@@ -29,14 +29,19 @@
     holes: Array.prototype.slice.call(document.querySelectorAll(".at-hole")),
     overlayStart: document.getElementById("overlay-start"),
     overlayOver: document.getElementById("overlay-over"),
+    overlayPause: document.getElementById("overlay-pause"),
     overKicker: document.getElementById("over-kicker"),
     finalScore: document.getElementById("final-score"),
     finalBest: document.getElementById("final-best"),
     btnPlay: document.getElementById("btn-play"),
-    btnRetry: document.getElementById("btn-retry")
+    btnRetry: document.getElementById("btn-retry"),
+    btnPause: document.getElementById("btn-pause"),
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new")
   };
 
   var state = "menu"; // menu | playing | over
+  var paused = false;
   var score = 0, lives = START_LIVES, timeLeft = TOTAL_TIME, combo = 0, spawnTimer, clockTimer, comboTimer = 0, lastMult = 1;
   var active = []; // {i, type, el, timer}
   var best = storage.getNum("atrapa_best", 0);
@@ -78,14 +83,18 @@
 
   function start() {
     S.ensure(); S.unlock();
-    stopTimers();
-    score = 0; lives = START_LIVES; timeLeft = TOTAL_TIME; combo = 0; progress = 0;
-    comboTimer = 0; lastMult = 1;
+    // If resuming from pause, don't reset state
+    if (!paused) {
+      stopTimers();
+      score = 0; lives = START_LIVES; timeLeft = TOTAL_TIME; combo = 0; progress = 0;
+      comboTimer = 0; lastMult = 1;
+      active = [];
+      clearHoles();
+    }
     state = "playing";
-    active = [];
-    clearHoles();
     els.overlayStart.classList.add("at-overlay--hidden");
     els.overlayOver.classList.add("at-overlay--hidden");
+    els.overlayPause.classList.add("at-overlay--hidden");
     updateHud();
 
     clockTimer = setInterval(function () {
@@ -108,13 +117,31 @@
     active.forEach(function (m) { if (m.timer) clearTimeout(m.timer); });
   }
 
+  function pause() {
+    if (state !== "playing" || paused) return;
+    paused = true;
+    stopTimers();
+    var pauseText = document.querySelector("#overlay-pause .at-overlay__text");
+    if (pauseText) pauseText.textContent = "Los topos esperan. Tenés " + Math.ceil(timeLeft) + "s y " + lives + " vidas.";
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("at-overlay--hidden");
+  }
+
+  function resume() {
+    if (state !== "playing" || !paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("at-overlay--hidden");
+    start();
+  }
+
   function scheduleSpawn(delay) {
     if (spawnTimer) clearTimeout(spawnTimer);
     spawnTimer = setTimeout(spawn, delay);
   }
 
   function spawn() {
-    if (state !== "playing") return;
+    if (state !== "playing" || paused) return;
 
     var emptyHoles = [];
     for (var i = 0; i < 9; i++) {
@@ -172,7 +199,7 @@
   }
 
   function hitHole(i) {
-    if (state !== "playing") return;
+    if (state !== "playing" || paused) return;
     var idx = -1;
     for (var k = 0; k < active.length; k++) if (active[k].i === i) { idx = k; break; }
     if (idx < 0) { S.blip(); return; }
@@ -245,7 +272,10 @@
   });
 
   els.btnPlay.addEventListener("click", start);
-  els.btnRetry.addEventListener("click", start);
+  els.btnRetry.addEventListener("click", function () { paused = false; start(); });
+  els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
+  els.btnResume.addEventListener("click", resume);
+  els.btnPauseNew.addEventListener("click", function () { paused = false; start(); });
 
   updateHud();
 })();

@@ -23,6 +23,8 @@
         <a class="mg-back" href="../../index.html">&larr; Menú</a>
     </nav>
 
+    <button id="btn-pause" class="mg-back mg-back--ghost" type="button" style="position:fixed;top:12px;right:12px;z-index:50;">⏸ Pausa</button>
+
     <section>
         <div id="question-container">
             <h2 class="question">Seleccione el tema:</h2>
@@ -33,9 +35,22 @@
         <div id="result-container"></div>
     </section>
 
-    <script src="../../js/arcade.js"></script>
+<script src="../../js/arcade.js"></script>
     <script src="./questions-and-answers.js"></script>
     <script src="./trivia.js"></script>
     <script src="../../js/nav.js"></script>
-</body>
+
+    <div class="tr-overlay tr-overlay--hidden" id="overlay-pause">
+      <div class="tr-overlay__inner">
+        <p class="tr-overlay__kicker">Pausa</p>
+        <h2 class="tr-overlay__title">Juego en pausa</h2>
+        <p class="tr-overlay__text">La trivia espera tu próxima respuesta.</p>
+        <div class="tr-overlay__actions">
+          <button id="btn-resume" class="tr-btn tr-btn--primary" type="button">Reanudar</button>
+          <button id="btn-pause-new" class="tr-btn tr-btn--ghost" type="button">Nueva partida</button>
+          <a class="tr-btn tr-btn--ghost" href="../../index.html">Menú</a>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>

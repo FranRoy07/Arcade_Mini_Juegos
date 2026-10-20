@@ -73,6 +73,10 @@
       diffChips: byId("diff-chips"),
       btnPreview: byId("btn-preview"),
       btnPlay: byId("btn-play"),
+      btnPause: byId("btn-pause"),
+      overlayPause: byId("overlay-pause"),
+      btnResume: byId("btn-resume"),
+      btnPauseNew: byId("btn-pause-new"),
       statALabel: byId("stat-a-label"), statA: byId("stat-a"),
       statBLabel: byId("stat-b-label"), statB: byId("stat-b"),
       statCLabel: byId("stat-c-label"), statC: byId("stat-c"),
@@ -93,6 +97,7 @@
       mode: "clasico",
       diff: "normal",
       preview: false,
+      paused: false,
       pairs: pairsByDiff.normal,
       level: 1,
       deck: [],
@@ -185,13 +190,29 @@
     // ------------------------------- Reloj ------------------------------
     function stopClock() { if (st.timerId) { clearInterval(st.timerId); st.timerId = null; } }
     function startClock() {
-      if (st.started || st.mode === "duelo") return;
+      if (st.started || st.mode === "duelo" || st.paused) return;
       st.started = true;
       st.timerId = setInterval(function () {
+        if (st.paused) return;
         if (st.mode === "zen") { st.elapsed++; updateHud(); return; }
         st.timeLeft--; updateHud();
         if (st.timeLeft <= 0) { stopClock(); onLose(); }
       }, 1000);
+    }
+
+    // ---------------------------- Pause ----------------------------
+    function pause() {
+      if (st.phase !== "playing" || st.paused) return;
+      st.paused = true;
+      els.btnPause.textContent = "▶ Seguir";
+      els.overlayPause.classList.remove("mm-modal--hidden");
+    }
+
+    function resume() {
+      if (st.phase !== "playing" || !st.paused) return;
+      st.paused = false;
+      els.btnPause.textContent = "⏸ Pausa";
+      els.overlayPause.classList.add("mm-modal--hidden");
     }
 
     // ------------------------------ Tablero -----------------------------
@@ -278,7 +299,7 @@
     // ------------------------------- Juego ------------------------------
     function onCardClick(e) {
       var card = e.currentTarget;
-      if (st.phase !== "playing" || st.lock) return;
+      if (st.phase !== "playing" || st.lock || st.paused) return;
       if (card.classList.contains("is-flipped") || card.classList.contains("is-matched")) return;
 
       startClock();
@@ -387,6 +408,7 @@
       hideStart();
       st.score = [0, 0];
       st.turn = 0;
+      st.paused = false;
       if (st.mode === "niveles") {
         var info = nivelInfo(1);
         setupBoard(info.pairs, info.time, 1);
@@ -398,9 +420,12 @@
     function showStart() {
       stopClock();
       st.phase = "menu";
+      st.paused = false;
       hideModal();
       if (els.start) els.start.classList.remove("mm-start--hidden");
       if (els.board) els.board.classList.add("mm-board--hidden");
+      if (els.overlayPause) els.overlayPause.classList.add("mm-modal--hidden");
+      if (els.btnPause) els.btnPause.textContent = "⏸ Pausa";
       updateRecord();
       syncChips();
     }
@@ -455,6 +480,14 @@
     if (els.mute && mute) els.mute.addEventListener("click", function () {
       mute.toggle();
       syncMute();
+    });
+    if (els.btnPause) els.btnPause.addEventListener("click", function () {
+      if (st.paused) resume(); else pause();
+    });
+    if (els.btnResume) els.btnResume.addEventListener("click", resume);
+    if (els.btnPauseNew) els.btnPauseNew.addEventListener("click", function () {
+      st.paused = false;
+      startGame();
     });
     if (els.modalRetry) els.modalRetry.addEventListener("click", function () { hideModal(); startGame(); });
     if (els.modalChange) els.modalChange.addEventListener("click", function () { showStart(); });

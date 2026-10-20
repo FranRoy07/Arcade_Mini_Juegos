@@ -13,7 +13,7 @@
    los cambios.
    ===================================================================== */
 
-var VERSION = "arcade-v24";
+var VERSION = "arcade-v26";
 var CACHE = VERSION;
 
 var ASSETS = [
@@ -50,6 +50,7 @@ var ASSETS = [
   "./assets/thumbs/conecta4.svg",
   "./assets/thumbs/cocina.svg",
   "./assets/thumbs/damas.svg",
+  "./assets/thumbs/golf.svg",
   "./assets/thumbs/memoria.png",
   "./assets/thumbs/penales.svg",
   "./assets/thumbs/plataforma.jpg",
@@ -104,6 +105,11 @@ var ASSETS = [
   "./games/aleteo/index.html",
   "./games/aleteo/aleteo.css",
   "./games/aleteo/aleteo.js",
+
+  // Golf
+  "./games/golf/index.html",
+  "./games/golf/golf.css",
+  "./games/golf/golf.js",
 
   // Conecta 4
   "./games/conecta4/index.html",

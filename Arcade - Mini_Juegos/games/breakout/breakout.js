@@ -40,6 +40,7 @@
   function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
 
   var BEST_KEY = "breakout_best";
+  function bestKey() { return "breakout_best_" + diff; }
   var PADDLE_W_BASE = 120, PADDLE_H = 16, PADDLE_Y = H - 40;
   var BALL_R = 8, BASE_SPEED = 430;
   var COLS = 10, SIDE_PAD = 40, TOP_PAD = 72, GAP = 6, BRICK_H = 22;
@@ -56,7 +57,9 @@
   var score = 0, lives = 3, level = 1;
   var newRecord = false, diff = "normal";
   var launched = false;
-  var best = A.storage ? A.storage.getNum(BEST_KEY, 0) : 0;
+  var oldBest = A.storage ? A.storage.getNum(BEST_KEY, 0) : 0;
+  var best = A.storage ? A.storage.getNum(bestKey(), oldBest) : 0;
+  if (oldBest && !A.storage.getNum(bestKey(), 0)) A.storage.set(bestKey(), oldBest);
 
   function spawnBall(x, y, vx, vy) {
     balls.push({ x: x, y: y, vx: vx, vy: vy, spdMult: 1.0 });
@@ -164,7 +167,7 @@
     if (diff === "hard") paddle.w = PADDLE_W_BASE - 20;
     paddle.x = W / 2 - paddle.w / 2;
     powerups = [];
-    if (A.storage) best = A.storage.getNum(BEST_KEY, 0);
+    if (A.storage) best = A.storage.getNum(bestKey(), 0);
     buildBricks();
     resetBalls();
     syncHud();
@@ -197,7 +200,7 @@
     setPlaying(false);
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     newRecord = score > best;
-    if (newRecord) { best = score; if (A.storage) A.storage.set(BEST_KEY, best); }
+    if (newRecord) { best = score; if (A.storage) A.storage.set(bestKey(), best); }
     syncHud();
     els.overKicker.textContent = "Fin del juego";
     els.overTitle.textContent = "Sin vidas";
@@ -475,6 +478,8 @@
     btn.addEventListener("click", function () {
       diff = btn.getAttribute("data-diff");
       syncDiffBtns();
+      if (A.storage) best = A.storage.getNum(bestKey(), 0);
+      els.startBest.textContent = best > 0 ? ("Récord: " + best) : "";
     });
   });
   syncDiffBtns();

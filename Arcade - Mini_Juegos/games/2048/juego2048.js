@@ -18,15 +18,20 @@
     best: document.getElementById("best"),
     btnNew: document.getElementById("btn-new"),
     btnUndo: document.getElementById("btn-undo"),
+    btnPause: document.getElementById("btn-pause"),
     overlay: document.getElementById("overlay"),
+    overlayPause: document.getElementById("overlay-pause"),
     overlayTitle: document.getElementById("overlay-title"),
     overlayText: document.getElementById("overlay-text"),
     btnOverNew: document.getElementById("btn-over-new"),
-    btnContinue: document.getElementById("btn-continue")
+    btnContinue: document.getElementById("btn-continue"),
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new")
   };
 
   var grid, idc, score, best, won, over, animating, history, tile, gap;
   var tiles = [];
+  var paused = false;
   best = storage.getNum("g2048_best", 0);
 
   // fondo 4x4
@@ -86,7 +91,7 @@
     grid = emptyGrid();
     idc = 1;
     score = 0;
-    won = false; over = false; animating = false;
+    won = false; over = false; animating = false; paused = false;
     history = [];
     els.btnUndo.disabled = true;
     layout();
@@ -94,6 +99,8 @@
     addTile();
     updateHud();
     els.overlay.classList.add("g-hidden");
+    els.overlayPause.classList.add("g-hidden");
+    if (els.btnPause) els.btnPause.textContent = "⏸ Pausa";
   }
 
   function addTile() {
@@ -143,6 +150,21 @@
     over = false;
   }
 
+  // ---------------------------- Pause ----------------------------
+  function pause() {
+    if (over || paused) return;
+    paused = true;
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("g-hidden");
+  }
+
+  function resume() {
+    if (over || !paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("g-hidden");
+  }
+
   function pulseBest() {
     if (!els.best) return;
     els.best.classList.remove("is-record");
@@ -167,7 +189,7 @@
   }
 
   function move(dir) {
-    if (animating || over) return;
+    if (animating || over || paused) return;
     var prev = snapshot();
     var lines = getLines(dir);
     var newGrid = emptyGrid();
@@ -265,13 +287,14 @@
   };
   document.addEventListener("keydown", function (e) {
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(e.code) >= 0) e.preventDefault();
+    if (over || paused) return;
     if (KEYMAP[e.code]) move(KEYMAP[e.code]);
   });
 
   var sx = 0, sy = 0, tracking = false;
-  board.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; tracking = true; });
+  board.addEventListener("pointerdown", function (e) { if (!over && !paused) { sx = e.clientX; sy = e.clientY; tracking = true; } });
   board.addEventListener("pointerup", function (e) {
-    if (!tracking) return;
+    if (!tracking || over || paused) return;
     tracking = false;
     var dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
@@ -279,10 +302,13 @@
     else move(dy > 0 ? "down" : "up");
   });
 
-  els.btnNew.addEventListener("click", function () { S.ensure(); S.unlock(); newGame(); });
-  els.btnOverNew.addEventListener("click", function () { S.ensure(); S.unlock(); newGame(); });
+  els.btnNew.addEventListener("click", function () { S.ensure(); S.unlock(); paused = false; newGame(); });
+  els.btnOverNew.addEventListener("click", function () { S.ensure(); S.unlock(); paused = false; newGame(); });
   els.btnContinue.addEventListener("click", function () { over = false; els.overlay.classList.add("g-hidden"); });
   els.btnUndo.addEventListener("click", undo);
+  els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
+  els.btnResume.addEventListener("click", resume);
+  els.btnPauseNew.addEventListener("click", function () { paused = false; newGame(); });
 
   window.addEventListener("resize", layout);
 

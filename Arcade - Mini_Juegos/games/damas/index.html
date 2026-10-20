@@ -27,6 +27,7 @@
       <span class="dm-turn" id="hud-turn">Tu turno</span>
       <span class="dm-wins" id="hud-wins"></span>
       <button id="btn-new" class="dm-tool" type="button">Nueva</button>
+      <button id="btn-pause" class="dm-tool" type="button">⏸ Pausa</button>
       <button id="btn-mute" class="dm-tool" type="button">Sonido: ON</button>
     </div>
 
@@ -77,6 +78,17 @@
       <div class="dm-overlay__actions">
         <button id="btn-view" class="dm-btn dm-btn--ghost" type="button">Ver tablero</button>
         <button id="btn-retry" class="dm-btn dm-btn--primary" type="button">Reintentar</button>
+        <a class="dm-btn dm-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="dm-overlay dm-hidden" id="overlay-pause">
+      <p class="dm-overlay__kicker">Pausa</p>
+      <h2 class="dm-overlay__title dm-overlay__title--sm">Partida en pausa</h2>
+      <p class="dm-overlay__text">Tus fichas esperan a que sigas jugando.</p>
+      <div class="dm-overlay__actions">
+        <button id="btn-resume" class="dm-btn dm-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="dm-btn dm-btn--ghost" type="button">Nueva partida</button>
         <a class="dm-btn dm-btn--ghost" href="../../index.html">Menú</a>
       </div>
     </div>

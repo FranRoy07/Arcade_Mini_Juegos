@@ -26,6 +26,7 @@
     <div class="sm-hud">
       <div class="sm-stat"><span class="sm-stat__label">Nivel</span><span class="sm-stat__value" id="hud-level">0</span></div>
       <div class="sm-stat"><span class="sm-stat__label">Récord</span><span class="sm-stat__value sm-stat__value--best" id="hud-best">0</span></div>
+      <button id="btn-pause" class="sm-sound" type="button">⏸ Pausa</button>
       <button id="btn-mute" class="sm-sound" type="button">Sonido: ON</button>
     </div>
 
@@ -78,6 +79,17 @@
       </div>
       <div class="sm-overlay__actions">
         <button id="btn-retry" class="sm-btn sm-btn--primary" type="button">Reintentar</button>
+        <a class="sm-btn sm-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="sm-overlay sm-overlay--hidden" id="overlay-pause">
+      <p class="sm-overlay__kicker">Pausa</p>
+      <h2 class="sm-overlay__title sm-overlay__title--sm">Juego en pausa</h2>
+      <p class="sm-overlay__text">La secuencia espera a que sigas.</p>
+      <div class="sm-overlay__actions">
+        <button id="btn-resume" class="sm-btn sm-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="sm-btn sm-btn--ghost" type="button">Nueva partida</button>
         <a class="sm-btn sm-btn--ghost" href="../../index.html">Menú</a>
       </div>
     </div>

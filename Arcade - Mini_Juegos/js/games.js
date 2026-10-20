@@ -77,7 +77,7 @@ window.GAMES = [
     tags: ["Clásico", "Reflejos", "Arcade"],
     category: "Arcade",
     accent: "#16c784",
-    best: { key: "snake_best", label: "Récord" }
+    best: { key: "snake_best_normal", label: "Récord" }
   },
   {
     id: "atrapa",
@@ -101,7 +101,7 @@ window.GAMES = [
     tags: ["Clásico", "Deportes", "2 Jugadores"],
     category: "Deportes",
     accent: "#f472b6",
-    best: { key: "pong_wins", label: "Victorias" }
+    best: { key: "pong_wins_normal", label: "Victorias" }
   },
   {
     id: "2048",
@@ -125,7 +125,7 @@ window.GAMES = [
     tags: ["Clásico", "Tablero", "CPU"],
     category: "Tablero",
     accent: "#3b82f6",
-    best: { key: "tateti_wins", label: "Victorias" }
+    best: { key: "tateti_wins_medium", label: "Victorias" }
   },
   {
     id: "simon",
@@ -137,7 +137,7 @@ window.GAMES = [
     tags: ["Memoria", "Reflejos", "Colores"],
     category: "Memoria",
     accent: "#22d3ee",
-    best: { key: "simon_best", label: "Mejor nivel" }
+    best: { key: "simon_best_classic_normal", label: "Mejor nivel" }
   },
   {
     id: "buscaminas",
@@ -149,7 +149,7 @@ window.GAMES = [
     tags: ["Puzzle", "Lógica", "Clásico"],
     category: "Puzzle",
     accent: "#60a5fa",
-    best: { key: "buscaminas_best", label: "Mejor tiempo", suffix: " s" }
+    best: { key: "buscaminas_best_clasico_normal", label: "Mejor tiempo", suffix: " s" }
   },
   {
     id: "breakout",
@@ -161,7 +161,7 @@ window.GAMES = [
     tags: ["Arcade", "Habilidad", "Clásico"],
     category: "Arcade",
     accent: "#fb923c",
-    best: { key: "breakout_best", label: "Récord" }
+    best: { key: "breakout_best_normal", label: "Récord" }
   },
   {
     id: "conecta4",
@@ -173,7 +173,7 @@ window.GAMES = [
     tags: ["Tablero", "Estrategia", "Clásico"],
     category: "Tablero",
     accent: "#facc15",
-    best: { key: "conecta4_wins", label: "Victorias" }
+    best: { key: "conecta4_wins_normal", label: "Victorias" }
   },
   {
     id: "ahorcado",
@@ -185,7 +185,7 @@ window.GAMES = [
     tags: ["Palabras", "Letras", "Clásico"],
     category: "Palabras",
     accent: "#b388ff",
-    best: { key: "ahorcado_best", label: "Mejor racha" }
+    best: { key: "ahorcado_best_normal", label: "Mejor racha" }
   },
   {
     id: "blackjack",
@@ -197,7 +197,7 @@ window.GAMES = [
     tags: ["Cartas", "Blackjack", "Estrategia"],
     category: "Cartas",
     accent: "#4ade80",
-    best: { key: "blackjack_best", label: "Mejor ganancia", suffix: "$" }
+    best: { key: "blackjack_best_normal", label: "Mejor ganancia", suffix: "$" }
   },
   {
     id: "damas",
@@ -209,7 +209,7 @@ window.GAMES = [
     tags: ["Tablero", "Estrategia", "Clásico"],
     category: "Tablero",
     accent: "#e8d5a8",
-    best: { key: "damas_wins", label: "Victorias vs CPU" }
+    best: { key: "damas_wins_normal", label: "Victorias vs CPU" }
   },
   {
     id: "cocina",
@@ -233,7 +233,7 @@ window.GAMES = [
     tags: ["Deportes", "Fútbol", "Reflejos", "2 Jugadores"],
     category: "Deportes",
     accent: "#4ade80",
-    best: { key: "penales_wins", label: "Victorias" }
+    best: { key: "penales_wins_normal", label: "Victorias" }
   },
   {
     id: "aleteo",
@@ -246,6 +246,18 @@ window.GAMES = [
     category: "Arcade",
     accent: "#ffd600",
     best: { key: "flappy_best_endless_normal", label: "Récord" }
+  },
+  {
+    id: "golf",
+    title: "Mini Golf",
+    description: "9 hoyos con obstáculos (arena, agua, rough) y modo Práctica. Arrastrá para apuntar y soltá para golpear. Menos golpes = mejor.",
+    thumb: "assets/thumbs/golf.svg",
+    icon: "⛳",
+    path: "games/golf/index.html",
+    tags: ["Deportes", "Golf", "Skill", "Física", "9 Hoyos"],
+    category: "Deportes",
+    accent: "#4ade80",
+    best: { key: "golf_best_course", label: "Mejor total" }
   },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */

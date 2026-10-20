@@ -28,6 +28,7 @@
       <div class="at-stat"><span class="at-stat__label">Récord</span><span class="at-stat__value at-stat__value--best" id="hud-best">0</span></div>
       <div class="at-stat at-stat--center"><span class="at-stat__label">Tiempo</span><span class="at-stat__value" id="hud-time">30</span></div>
       <div class="at-stat"><span class="at-stat__label">Vidas</span><span class="at-lives" id="hud-lives"></span></div>
+      <button id="btn-pause" class="at-tool" type="button">⏸ Pausa</button>
     </div>
 
     <div class="at-combo" id="hud-combo" hidden><span id="hud-combo-mult">x2</span> COMBO</div>
@@ -58,6 +59,17 @@
       <p class="at-overlay__best" id="final-best"></p>
       <div class="at-overlay__actions">
         <button id="btn-retry" class="at-btn at-btn--primary" type="button">Reintentar</button>
+        <a class="at-btn at-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="at-overlay at-overlay--hidden" id="overlay-pause">
+      <p class="at-overlay__kicker">Pausa</p>
+      <h2 class="at-overlay__title at-overlay__title--sm">Juego en pausa</h2>
+      <p class="at-overlay__text">Los topos esperan. Tenés {timeLeft}s y {lives} vidas.</p>
+      <div class="at-overlay__actions">
+        <button id="btn-resume" class="at-btn at-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="at-btn at-btn--ghost" type="button">Nueva partida</button>
         <a class="at-btn at-btn--ghost" href="../../index.html">Menú</a>
       </div>
     </div>

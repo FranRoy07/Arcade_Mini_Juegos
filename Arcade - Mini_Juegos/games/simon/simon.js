@@ -9,6 +9,7 @@
   var sound = Arcade.sound || {};
 
   var BEST_KEY = "simon_best";
+  function bestKey() { return "simon_best_" + mode + "_" + diff; }
   var FREQ = [261.63, 329.63, 392.0, 523.25]; // C4 · E4 · G4 · C5
   var DIFFS = {
     easy: { gapBase: 720, gapStep: 20, gapMin: 420, flashBase: 420, flashStep: 10, flashMin: 240, startLen: 1 },
@@ -22,10 +23,14 @@
     best: document.getElementById("hud-best"),
     status: document.getElementById("status"),
     mute: document.getElementById("btn-mute"),
+    btnPause: document.getElementById("btn-pause"),
     overlayStart: document.getElementById("overlay-start"),
     overlayOver: document.getElementById("overlay-over"),
+    overlayPause: document.getElementById("overlay-pause"),
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
+    btnResume: document.getElementById("btn-resume"),
+    btnPauseNew: document.getElementById("btn-pause-new"),
     finalLevel: document.getElementById("final-level"),
     finalBest: document.getElementById("final-best"),
     diffBtns: Array.prototype.slice.call(document.querySelectorAll(".sm-diff__btn")),
@@ -40,7 +45,10 @@
   var newRecord = false;
   var diff = "normal";
   var mode = "classic";
-  var best = Arcade.storage ? Arcade.storage.getNum(BEST_KEY, 0) : 0;
+  var best = Arcade.storage ? Arcade.storage.getNum(bestKey(), 0) : 0;
+  var oldBest = Arcade.storage ? Arcade.storage.getNum(BEST_KEY, 0) : 0;
+  if (oldBest && !Arcade.storage.getNum(bestKey(), 0)) Arcade.storage.set(bestKey(), oldBest);
+  var paused = false;
   var timers = [];
 
   function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
@@ -73,7 +81,30 @@
     for (var i = 0; i < pads.length; i++) pads[i].classList.remove("is-lit");
   }
 
+  // ---------------------------- Pause ----------------------------
+  function pause() {
+    if (paused) return;
+    paused = true;
+    clearTimers();
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("sm-overlay--hidden");
+  }
+
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("sm-overlay--hidden");
+    // If we were in the middle of a sequence, we need to handle resuming
+    // For simplicity, just restart the round if we were in playSequence
+    if (!accepting && sequence.length > 0) {
+      // Restart the sequence playback
+      playSequence();
+    }
+  }
+
   function playSequence() {
+    if (paused) return;
     accepting = false;
     lockGrid(true);
     setStatus(mode === "inverse" ? "Mirá… ¡después repetí al revés!" : "Mirá y memorizá...");
@@ -84,6 +115,7 @@
     var i = 0;
 
     later(function step() {
+      if (paused) return;
       if (i >= sequence.length) {
         accepting = true;
         playerIndex = 0;
@@ -117,8 +149,11 @@
     accepting = false;
     achieved = 0;
     newRecord = false;
+    paused = false;
     els.overlayStart.classList.add("sm-overlay--hidden");
     els.overlayOver.classList.add("sm-overlay--hidden");
+    els.overlayPause.classList.add("sm-overlay--hidden");
+    els.btnPause.textContent = "⏸ Pausa";
     updateHud();
     if (typeof sound.unlock === "function") sound.unlock();
     nextRound();
@@ -140,7 +175,7 @@
   }
 
   function handlePress(i) {
-    if (!accepting) return;
+    if (!accepting || paused) return;
     flash(i, 180);
 
     if (i === expectedPad()) {
@@ -151,7 +186,7 @@
         if (achieved > best) {
           best = achieved;
           newRecord = true;
-          if (Arcade.storage) Arcade.storage.set(BEST_KEY, best);
+          if (Arcade.storage) Arcade.storage.set(bestKey(), best);
         }
         updateHud();
         setStatus("¡Bien!");
@@ -194,12 +229,16 @@
     b.addEventListener("click", function () {
       diff = b.getAttribute("data-diff");
       syncDiffBtns();
+      if (Arcade.storage) best = Arcade.storage.getNum(bestKey(), 0);
+      updateHud();
     });
   });
   els.modeBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       mode = b.getAttribute("data-mode");
       syncModeBtns();
+      if (Arcade.storage) best = Arcade.storage.getNum(bestKey(), 0);
+      updateHud();
     });
   });
 
@@ -210,6 +249,11 @@
     if (typeof sound.toggle === "function") sound.toggle();
     syncMute();
   });
+
+  // Pause
+  els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
+  els.btnResume.addEventListener("click", resume);
+  els.btnPauseNew.addEventListener("click", function () { paused = false; start(); });
 
   // ------------------------------- Init ------------------------------
   updateHud();

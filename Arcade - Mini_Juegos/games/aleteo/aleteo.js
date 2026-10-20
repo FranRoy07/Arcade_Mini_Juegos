@@ -34,6 +34,7 @@
   var pipesNeededForLevel = 5;
   var running = false;
   var over = false;
+  var paused = false;
   var animId = null;
   var lastTime = 0;
   var pipes = [];
@@ -64,12 +65,16 @@
     els.scoreEl = document.getElementById("fl-score");
     els.bestEl = document.getElementById("fl-best");
     els.muteBtn = document.getElementById("fl-mute");
+    els.btnPause = document.getElementById("fl-btn-pause");
     els.overlayStart = document.getElementById("fl-overlay-start");
     els.overlayOver = document.getElementById("fl-overlay-over");
+    els.overlayPause = document.getElementById("fl-overlay-pause");
     els.btnPlay = document.getElementById("fl-btn-play");
     els.btnRetry = document.getElementById("fl-btn-retry");
     els.btnModes = document.getElementById("fl-btn-modes");
     els.btnResult = document.getElementById("fl-btn-result");
+    els.btnResume = document.getElementById("fl-btn-resume");
+    els.btnPauseNew = document.getElementById("fl-btn-pause-new");
     els.overKicker = document.getElementById("fl-over-kicker");
     els.overTitle = document.getElementById("fl-over-title");
     els.overScore = document.getElementById("fl-over-score");
@@ -140,6 +145,7 @@
     pipesNeededForLevel = 5;
     running = false;
     over = false;
+    paused = false;
     pipes = [];
     nextPipeTime = 0;
     bgOffset = 0;
@@ -148,6 +154,22 @@
     loadBestForCurrentModeDiff();
     updateStartRecord();
     draw();
+  }
+
+  // ---------------------------- Pause ----------------------------
+  function pause() {
+    if (!running || over || paused) return;
+    paused = true;
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("fl-overlay--hidden");
+  }
+
+  function resume() {
+    if (!running || over || !paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("fl-overlay--hidden");
+    lastTime = performance.now();
   }
 
   function resetBird() {
@@ -168,6 +190,7 @@
   function startGame() {
     running = true;
     over = false;
+    paused = false;
     score = 0;
     level = 1;
     pipesPassedInLevel = 0;
@@ -179,7 +202,9 @@
     els.scoreEl.textContent = "0";
     els.overlayStart.classList.add("fl-overlay--hidden");
     els.overlayOver.classList.add("fl-overlay--hidden");
+    els.overlayPause.classList.add("fl-overlay--hidden");
     els.btnResult.classList.add("fl-result--hidden");
+    if (els.btnPause) els.btnPause.textContent = "⏸ Pausa";
     if (animId) cancelAnimationFrame(animId);
     lastTime = performance.now();
     animId = requestAnimationFrame(gameLoop);
@@ -187,7 +212,7 @@
   }
 
   function gameLoop(now) {
-    if (!running) return;
+    if (!running || paused) return;
     var dt = Math.min(50, now - lastTime);
     lastTime = now;
 
@@ -539,6 +564,7 @@
 
   function onPointerDown(e) {
     if (e.target === els.muteBtn) return;
+    if (!running || over || paused) return;
     inputState.holding = true;
     inputState.holdStart = performance.now();
     e.preventDefault();
@@ -553,7 +579,7 @@
   }
 
   function onKeyDown(e) {
-    if ((e.code === "Space" || e.code === "ArrowUp" || e.key === " ") && !inputState.holding) {
+    if ((e.code === "Space" || e.code === "ArrowUp" || e.key === " ") && !inputState.holding && running && !over && !paused) {
       inputState.holding = true;
       inputState.holdStart = performance.now();
       e.preventDefault();
@@ -596,6 +622,16 @@
 
     // Reintentar
     els.btnRetry.addEventListener("click", startGame);
+
+    // Pausa
+    els.btnPause.addEventListener("click", function () {
+      if (paused) resume(); else pause();
+    });
+    els.btnResume.addEventListener("click", resume);
+    els.btnPauseNew.addEventListener("click", function () {
+      paused = false;
+      startGame();
+    });
 
     // Cambiar modo (desde game over)
     els.btnModes.addEventListener("click", function () {

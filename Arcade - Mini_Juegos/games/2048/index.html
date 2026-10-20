@@ -37,6 +37,7 @@
     <div class="g-bar">
       <button id="btn-new" class="g-btn g-btn--primary" type="button">Nuevo juego</button>
       <button id="btn-undo" class="g-btn g-btn--ghost" type="button">Deshacer</button>
+      <button id="btn-pause" class="g-btn g-btn--ghost" type="button">⏸ Pausa</button>
     </div>
 
     <div class="g-board" id="board">
@@ -44,11 +45,25 @@
       <div class="g-tiles" id="tiles"></div>
 
       <div class="g-overlay g-hidden" id="overlay">
-        <h2 class="g-overlay__title" id="overlay-title">¡Llegaste a 2048!</h2>
-        <p class="g-overlay__text" id="overlay-text"></p>
-        <div class="g-overlay__actions">
-          <button id="btn-over-new" class="g-btn g-btn--primary" type="button">Jugar de nuevo</button>
-          <button id="btn-continue" class="g-btn g-btn--ghost" type="button">Seguir jugando</button>
+        <div class="g-overlay__inner">
+          <h2 class="g-overlay__title" id="overlay-title">¡Llegaste a 2048!</h2>
+          <p class="g-overlay__text" id="overlay-text"></p>
+          <div class="g-overlay__actions">
+            <button id="btn-over-new" class="g-btn g-btn--primary" type="button">Jugar de nuevo</button>
+            <button id="btn-continue" class="g-btn g-btn--ghost" type="button">Seguir jugando</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="g-overlay g-hidden" id="overlay-pause">
+        <div class="g-overlay__inner">
+          <h2 class="g-overlay__title">Pausa</h2>
+          <p class="g-overlay__text">Partida en pausa. Tus fichas te esperan.</p>
+          <div class="g-overlay__actions">
+            <button id="btn-resume" class="g-btn g-btn--primary" type="button">Reanudar</button>
+            <button id="btn-pause-new" class="g-btn g-btn--ghost" type="button">Nueva partida</button>
+            <a class="g-btn g-btn--ghost" href="../../index.html">Menú</a>
+          </div>
         </div>
       </div>
     </div>

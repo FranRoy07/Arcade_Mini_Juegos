@@ -43,7 +43,10 @@
   var els = {};
   var diff = "easy";
   var chips = A.storage ? A.storage.getNum("blackjack_chips", 100) : 100;
-  var best = A.storage ? A.storage.getNum("blackjack_best", 0) : 0;
+  function bestKey() { return "blackjack_best_" + diff; }
+  var oldBest = A.storage ? A.storage.getNum("blackjack_best", 0) : 0;
+  var best = A.storage ? A.storage.getNum(bestKey(), oldBest) : 0;
+  if (oldBest && !A.storage.getNum(bestKey(), 0)) A.storage.set(bestKey(), oldBest);
   var bet = 0;
   var deck = [];
   var player = [];
@@ -51,6 +54,7 @@
   var roundOver = true;
   var dealerHoleHidden = true;
   var resultDelay = null;
+  var paused = false;
 
   var mode = "solo";
   var P2_TARGET = 5;
@@ -84,6 +88,7 @@
     els.p2Sum   = document.getElementById("p2-sum");
     els.btnMute = document.getElementById("btn-mute");
     els.btnReset = document.getElementById("btn-reset");
+    els.btnPause = document.getElementById("btn-pause");
     els.dealerCards = document.getElementById("dealer-cards");
     els.dealerSum = document.getElementById("dealer-sum");
     els.actionsBet = document.getElementById("actions-bet");
@@ -95,10 +100,13 @@
     els.status = document.getElementById("status");
     els.overlayStart = document.getElementById("overlay-start");
     els.overlayOver = document.getElementById("overlay-over");
+    els.overlayPause = document.getElementById("overlay-pause");
     els.btnStart = document.getElementById("btn-start");
     els.btnNext = document.getElementById("btn-next");
     els.btnView = document.getElementById("btn-view");
     els.btnResult = document.getElementById("btn-result");
+    els.btnResume = document.getElementById("btn-resume");
+    els.btnPauseNew = document.getElementById("btn-pause-new");
     els.overKicker = document.getElementById("over-kicker");
     els.overTitle = document.getElementById("over-title");
     els.overText = document.getElementById("over-text");
@@ -242,12 +250,31 @@
     updateDouble();
   }
 
+  // ---------------------------- Pause ----------------------------
+  function pause() {
+    if (mode === "p2" || roundOver || paused) return;
+    paused = true;
+    var pauseText = els.overlayPause.querySelector(".bj-overlay__text");
+    if (pauseText) pauseText.textContent = "Fichas: " + chips + " · Apuesta: " + bet + " · Dificultad: " + DIFFS[diff].name;
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("bj-overlay--hidden");
+    if (resultDelay) { clearTimeout(resultDelay); resultDelay = null; }
+  }
+
+  function resume() {
+    if (mode === "p2" || roundOver || !paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("bj-overlay--hidden");
+  }
+
   function updateDouble() {
     els.btnDouble.disabled = !(chips >= bet && player.length === 2 && !roundOver);
   }
 
   function deal() {
     if (mode === "p2") { p2StartMatch(); return; }
+    if (paused || roundOver) return;
     if (bet <= 0) { els.status.textContent = "Elegí una apuesta para repartir."; return; }
     if (bet > chips) bet = chips;
     startRound();
@@ -255,7 +282,7 @@
 
   function hit() {
     if (mode === "p2") { p2Hit(); return; }
-    if (roundOver) return;
+    if (roundOver || paused) return;
     var c = draw(); player.push(c);
     renderHands();
     sfx("blip");
@@ -266,14 +293,14 @@
 
   function stand() {
     if (mode === "p2") { p2Stand(); return; }
-    if (roundOver) return;
+    if (roundOver || paused) return;
     var cards = player.map(cardText).join(", ");
     els.status.textContent = "Te plantaste con " + cards + " · Suma: " + handSum(player);
     endRound("stand");
   }
 
   function dbl() {
-    if (roundOver || player.length !== 2 || chips < bet) return;
+    if (roundOver || paused || player.length !== 2 || chips < bet) return;
     chips -= bet;
     bet = bet * 2;
     syncHud();
@@ -462,7 +489,7 @@
   }
 
   function finish(result, text) {
-    if (result === "win") { if (chips > best) { best = chips; if (A.storage) A.storage.set("blackjack_best", best); } sfx("win"); vibrate(40); }
+    if (result === "win") { if (chips > best) { best = chips; if (A.storage) A.storage.set(bestKey(), best); } sfx("win"); vibrate(40); }
     if (result === "lose") { sfx("hit"); vibrate([0, 40, 60, 40]); }
     if (result === "push") { sfx("blip"); }
     syncHud();
@@ -509,6 +536,10 @@
     els.btnStand.addEventListener("click", stand);
     els.btnDouble.addEventListener("click", dbl);
 
+    els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
+    els.btnResume.addEventListener("click", resume);
+    els.btnPauseNew.addEventListener("click", function () { paused = false; bet = 0; syncHud(); updateDouble(); deal(); });
+
     els.btnView.addEventListener("click", function () {
       els.overlayOver.classList.add("bj-overlay--hidden");
       els.btnResult.classList.remove("bj-result--hidden");
@@ -548,11 +579,15 @@
         if (m === mode) return;
         setMode(m);
         sfx("blip");
+        if (mode === "solo" && A.storage) {
+          best = A.storage.getNum(bestKey(), 0);
+          syncHud();
+        }
       });
     });
 
     els.btnReset.addEventListener("click", function () {
-      chips = 100; best = Math.max(best, 0); if (A.storage) { A.storage.set("blackjack_chips", 100); A.storage.set("blackjack_best", best); } syncHud();
+      chips = 100; best = Math.max(best, 0); if (A.storage) { A.storage.set("blackjack_chips", 100); A.storage.set(bestKey(), best); } syncHud();
       els.status.textContent = "Fichas reiniciadas.";
     });
 
@@ -569,6 +604,10 @@
         diff = d;
         syncDiffBtns();
         sfx("blip");
+        if (mode === "solo" && A.storage) {
+          best = A.storage.getNum(bestKey(), 0);
+          syncHud();
+        }
       });
     });
 

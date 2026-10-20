@@ -27,6 +27,7 @@
       <span class="c4-turn" id="hud-turn">Tu turno</span>
       <span class="c4-wins" id="hud-wins"></span>
       <button id="btn-new" class="c4-tool" type="button">Nueva</button>
+      <button id="btn-pause" class="c4-tool" type="button">⏸ Pausa</button>
       <button id="btn-mute" class="c4-tool" type="button">Sonido: ON</button>
     </div>
 
@@ -70,6 +71,17 @@
       <div class="c4-overlay__actions">
         <button id="btn-view" class="c4-btn c4-btn--ghost" type="button">Ver tablero</button>
         <button id="btn-retry" class="c4-btn c4-btn--primary" type="button">Reintentar</button>
+        <a class="c4-btn c4-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="c4-overlay c4-hidden" id="overlay-pause">
+      <p class="c4-overlay__kicker">Pausa</p>
+      <h2 class="c4-overlay__title c4-overlay__title--sm">Partida en pausa</h2>
+      <p class="c4-overlay__text">Tu ficha espera a que sigas jugando.</p>
+      <div class="c4-overlay__actions">
+        <button id="btn-resume" class="c4-btn c4-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="c4-btn c4-btn--ghost" type="button">Nueva partida</button>
         <a class="c4-btn c4-btn--ghost" href="../../index.html">Menú</a>
       </div>
     </div>

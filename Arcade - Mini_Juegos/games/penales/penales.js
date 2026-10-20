@@ -18,6 +18,8 @@
     hard:   { name: "Difícil", saveRate: 0.65 }
   };
 
+  function winsKey() { return "penales_wins_" + diff; }
+
   var MODES = {
     tirador:  { name: "Tirador",  sides: ["shoot"] },
     arquero:  { name: "Arquero",  sides: ["save"] },
@@ -36,7 +38,11 @@
   var p2Turn = 0;
   var roundOver = false;
   var animating = false;
+  var paused = false;
   var resultDelay = null;
+  var oldWins = A.storage ? A.storage.getNum("penales_wins", 0) : 0;
+  var wins = A.storage ? A.storage.getNum(winsKey(), oldWins) : 0;
+  if (oldWins && !A.storage.getNum(winsKey(), 0)) A.storage.set(winsKey(), oldWins);
 
   // 9 zonas (3x3): índices 0-8
   // 0 1 2
@@ -62,7 +68,7 @@
   }
 
   // Arquero: columnas 30/50/70%, filas según zona (top 42%, mid 62%, bot 80%)
-  // top de keeper = y% del goalbox; pies en y% con translate(-50%, -100%)
+  // top de keeper = y% del goalbox; centrado vertical con translate(-50%, -50%)
   function zoneToKeeperPos(z) {
     var col = z % 3; // 0,1,2
     var row = Math.floor(z / 3); // 0,1,2
@@ -79,12 +85,14 @@
     els.stat2Label = document.getElementById("stat2-label");
     els.stat3Label = document.getElementById("stat3-label");
     els.btnMute = document.getElementById("btn-mute");
+    els.btnPause = document.getElementById("btn-pause");
     els.ball = document.getElementById("ball");
     els.keeper = document.getElementById("keeper");
     els.zones = document.getElementById("zones");
     els.status = document.getElementById("status");
     els.overlayStart = document.getElementById("overlay-start");
     els.overlayOver = document.getElementById("overlay-over");
+    els.overlayPause = document.getElementById("overlay-pause");
     els.btnStart = document.getElementById("btn-start");
     els.btnNext = document.getElementById("btn-next");
     els.btnView = document.getElementById("btn-view");
@@ -94,6 +102,8 @@
     els.overText = document.getElementById("over-text");
     els.overBest = document.getElementById("over-best");
     els.goalhit = document.getElementById("goalhit");
+    els.btnResume = document.getElementById("btn-resume");
+    els.btnPauseNew = document.getElementById("btn-pause-new");
 
     // Red: generar líneas
     var netV = document.getElementById("net-vertical");
@@ -205,6 +215,21 @@
     els.goalhit.style.pointerEvents = enable ? "auto" : "none";
   }
 
+  // ---------------------------- Pause ----------------------------
+  function pause() {
+    if (animating || paused) return;
+    paused = true;
+    els.btnPause.textContent = "▶ Seguir";
+    els.overlayPause.classList.remove("pn-overlay--hidden");
+  }
+
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    els.btnPause.textContent = "⏸ Pausa";
+    els.overlayPause.classList.add("pn-overlay--hidden");
+  }
+
   // ---- Pointer interaction on goalhit ----
   var pointerActive = false;
   var pointerStartX = 0;
@@ -238,7 +263,7 @@
   }
 
   function onPointerDown(e) {
-    if (animating) return;
+    if (animating || paused) return;
     if (e.button !== 0 && e.buttons !== 1 && e.type !== "touchstart") return;
     pointerActive = true;
     hasMoved = false;
@@ -256,7 +281,7 @@
   }
 
   function onPointerMove(e) {
-    if (!pointerActive || animating) return;
+    if (!pointerActive || animating || paused) return;
     var pt = e.touches ? e.touches[0] : e;
     var dx = pt.clientX - pointerStartX;
     var dy = pt.clientY - pointerStartY;
@@ -283,7 +308,7 @@
   }
 
   function onZoneClick(zone) {
-    if (animating) return;
+    if (animating || paused) return;
     if (currentSide === "shoot") {
       shoot(zone);
     } else {
@@ -319,6 +344,7 @@
     els.ball.style.top = bp.y + "%";
 
     setTimeout(function () {
+      if (paused) return;
       var goal = !cpuSave;
       resolveShot(zone, keeperZone, goal);
     }, 700);
@@ -346,6 +372,7 @@
     els.ball.style.top = bp.y + "%";
 
     setTimeout(function () {
+      if (paused) return;
       resolveSave(zone, shooterZone, saved);
     }, 700);
   }
@@ -498,12 +525,13 @@
 
     if (resultDelay) clearTimeout(resultDelay);
     resultDelay = setTimeout(function () {
+      if (paused) return;
       els.overlayOver.classList.remove("pn-overlay--hidden");
     }, 1000);
 
     if (score.p1 > score.p2) {
-      var best = A.storage ? A.storage.getNum("penales_wins", 0) : 0;
-      if (A.storage) A.storage.set("penales_wins", best + 1);
+      var best = A.storage ? A.storage.getNum(winsKey(), 0) : 0;
+      if (A.storage) A.storage.set(winsKey(), best + 1);
     }
   }
 
@@ -530,6 +558,7 @@
     p2Turn = 0;
     currentSide = MODES[mode].sides[0];
     roundOver = false;
+    paused = false;
     updateHudLabels();
     syncHud();
     resetZones();
@@ -537,6 +566,8 @@
     resetBallKeeper();
     els.overlayOver.classList.add("pn-overlay--hidden");
     els.overlayStart.classList.add("pn-overlay--hidden");
+    els.overlayPause.classList.add("pn-overlay--hidden");
+    els.btnPause.textContent = "⏸ Pausa";
     els.status.textContent = getStartMessage();
     sfx("blip");
   }
@@ -611,6 +642,11 @@
       var muted = typeof sound.isMuted === "function" ? sound.isMuted() : false;
       els.btnMute.textContent = "Sonido: " + (muted ? "OFF" : "ON");
     });
+
+    // Pause
+    els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
+    els.btnResume.addEventListener("click", resume);
+    els.btnPauseNew.addEventListener("click", function () { paused = false; startMatch(); });
 
     // Initial state
     els.overlayStart.classList.remove("pn-overlay--hidden");

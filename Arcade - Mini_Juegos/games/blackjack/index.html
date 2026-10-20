@@ -27,6 +27,7 @@
       <div class="bj-stat"><span class="bj-stat__label" id="stat1-label">Fichas</span><span class="bj-stat__value" id="hud-chips">100</span></div>
       <div class="bj-stat"><span class="bj-stat__label" id="stat2-label">Apuesta</span><span class="bj-stat__value" id="hud-bet">0</span></div>
       <div class="bj-stat"><span class="bj-stat__label" id="stat3-label">Mejor ganancia</span><span class="bj-stat__value bj-stat__value--best" id="hud-best">0</span></div>
+      <button id="btn-pause" class="bj-tool" type="button">⏸ Pausa</button>
       <button id="btn-mute" class="bj-tool" type="button">Sonido: ON</button>
     </div>
 
@@ -121,6 +122,17 @@
       <div class="bj-overlay__actions">
         <button id="btn-view" class="bj-btn bj-btn--ghost" type="button">Ver cartas</button>
         <button id="btn-next" class="bj-btn bj-btn--primary" type="button">Siguiente ronda</button>
+        <a class="bj-btn bj-btn--ghost" href="../../index.html">Menú</a>
+      </div>
+    </div>
+
+    <div class="bj-overlay bj-overlay--hidden" id="overlay-pause">
+      <p class="bj-overlay__kicker">Pausa</p>
+      <h2 class="bj-overlay__title bj-overlay__title--sm">Partida en pausa</h2>
+      <p class="bj-overlay__text">Fichas: {chips} · Apuesta: {bet} · Dificultad: {diff}</p>
+      <div class="bj-overlay__actions">
+        <button id="btn-resume" class="bj-btn bj-btn--primary" type="button">Reanudar</button>
+        <button id="btn-pause-new" class="bj-btn bj-btn--ghost" type="button">Nueva partida</button>
         <a class="bj-btn bj-btn--ghost" href="../../index.html">Menú</a>
       </div>
     </div>
