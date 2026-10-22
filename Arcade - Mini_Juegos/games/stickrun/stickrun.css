@@ -328,6 +328,11 @@ kbd {
   .sr-speed { display: none; }
 }
 
+@media (max-width: 430px) {
+  .sr-hud { flex-wrap: wrap; row-gap: 6px; gap: 8px; font-size: 0.72rem; padding-left: 52px; padding-right: 10px; }
+  .sr-sound { padding: 6px 8px; font-size: 0.66rem; }
+}
+
 /* Rotate hint for portrait mobile */
 .sr-rotate {
   position: fixed;

@@ -6,6 +6,11 @@
    - Expone --navH / --navH-safe (valor chico, ya no hay barra full-width)
    ===================================================================== */
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 :root {
   color-scheme: dark;
   --navH: 0px;

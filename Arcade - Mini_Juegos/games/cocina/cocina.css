@@ -19,6 +19,7 @@ body {
   display: grid;
   place-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 70px 16px 40px;
 }
 
@@ -346,4 +347,9 @@ body {
   .ck-help ul { gap: 4px; padding-left: 16px; }
   .ck-key { padding: 14px 4px 11px; }
   .ck-key__emoji { font-size: 1.75rem; }
+}
+
+@media (max-width: 360px) {
+  .ck-kb { gap: 6px; }
+  .ck-key { min-width: 0; padding-left: 2px; padding-right: 2px; }
 }

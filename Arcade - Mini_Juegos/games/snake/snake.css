@@ -170,3 +170,9 @@ kbd {
   .sk-btn { padding: 10px 20px; font-size: 0.85rem; }
   .sk-hud { font-size: 0.72rem; gap: 10px; padding-top: calc(8px + var(--navH-safe, 8px)); }
 }
+
+@media (max-width: 430px) {
+  .sk-hud { gap: 8px; font-size: 0.68rem; padding-left: 52px; padding-right: 10px; }
+  .sk-sound { padding: 6px 8px; font-size: 0.66rem; }
+  .sk-stat:nth-child(3) { display: none; }
+}

@@ -16,6 +16,7 @@ body {
   display: grid;
   place-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   padding: 16px;
 }
@@ -45,7 +46,7 @@ body {
   100% { transform: scale(1); }
 }
 
-.g-bar { display: flex; gap: 10px; margin: 14px 0 12px; }
+.g-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 12px; }
 .g-btn {
   padding: 10px 18px; border-radius: 999px; border: 1px solid transparent;
   font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer;
