@@ -16,6 +16,7 @@
      category    -> categoría principal (para los chips de filtro del Hub)
      accent      -> color de acento de la tarjeta
      best        -> récord opcional { key, label, suffix } para mostrar en la tarjeta
+     records     -> récords opcionales [{ key, label, suffix }] para el panel de Récords
      coming      -> true = tarjeta "Próximamente" (deshabilitada)
    ===================================================================== */
 
@@ -42,7 +43,11 @@ window.GAMES = [
     tags: ["Runner", "Reflejos", "Toro"],
     category: "Runner",
     accent: "#06d6a0",
-    best: { key: "stickrun_best", label: "Récord", suffix: " m" }
+    best: { key: "stickrun_best", label: "Récord", suffix: " m" },
+    records: [
+      { key: "stickrun_best", label: "Récord de distancia", suffix: " m" },
+      { key: "stickrun_best_coins", label: "Más monedas" }
+    ]
   },
   {
     id: "memoria",
@@ -65,7 +70,8 @@ window.GAMES = [
     path: "games/trivia/index.html",
     tags: ["Trivia", "Quiz", "Cultura"],
     category: "Trivia",
-    accent: "#7c4dff"
+    accent: "#7c4dff",
+    best: { key: "trivia_best", label: "Mejor puntaje" }
   },
   {
     id: "snake",
@@ -77,7 +83,12 @@ window.GAMES = [
     tags: ["Clásico", "Reflejos", "Arcade"],
     category: "Arcade",
     accent: "#16c784",
-    best: { key: "snake_best_normal", label: "Récord" }
+    best: { key: "snake_best_normal", label: "Récord" },
+    records: [
+      { key: "snake_best_easy", label: "Récord (Fácil)" },
+      { key: "snake_best_normal", label: "Récord (Normal)" },
+      { key: "snake_best_hard", label: "Récord (Difícil)" }
+    ]
   },
   {
     id: "atrapa",
@@ -101,7 +112,12 @@ window.GAMES = [
     tags: ["Clásico", "Deportes", "2 Jugadores"],
     category: "Deportes",
     accent: "#f472b6",
-    best: { key: "pong_wins_normal", label: "Victorias" }
+    best: { key: "pong_wins_normal", label: "Victorias" },
+    records: [
+      { key: "pong_wins_easy", label: "Victorias (Fácil)" },
+      { key: "pong_wins_normal", label: "Victorias (Normal)" },
+      { key: "pong_wins_hard", label: "Victorias (Difícil)" }
+    ]
   },
   {
     id: "2048",
@@ -125,7 +141,12 @@ window.GAMES = [
     tags: ["Clásico", "Tablero", "CPU"],
     category: "Tablero",
     accent: "#3b82f6",
-    best: { key: "tateti_wins_medium", label: "Victorias" }
+    best: { key: "tateti_wins_medium", label: "Victorias" },
+    records: [
+      { key: "tateti_wins_easy", label: "Victorias vs CPU (Fácil)" },
+      { key: "tateti_wins_medium", label: "Victorias vs CPU (Medio)" },
+      { key: "tateti_wins_hard", label: "Victorias vs CPU (Difícil)" }
+    ]
   },
   {
     id: "simon",
@@ -137,7 +158,12 @@ window.GAMES = [
     tags: ["Memoria", "Reflejos", "Colores"],
     category: "Memoria",
     accent: "#22d3ee",
-    best: { key: "simon_best_classic_normal", label: "Mejor nivel" }
+    best: { key: "simon_best_classic_normal", label: "Mejor nivel" },
+    records: [
+      { key: "simon_best_classic_easy", label: "Mejor nivel — Clásico (Fácil)" },
+      { key: "simon_best_classic_normal", label: "Mejor nivel — Clásico (Normal)" },
+      { key: "simon_best_classic_hard", label: "Mejor nivel — Clásico (Difícil)" }
+    ]
   },
   {
     id: "buscaminas",
@@ -149,7 +175,12 @@ window.GAMES = [
     tags: ["Puzzle", "Lógica", "Clásico"],
     category: "Puzzle",
     accent: "#60a5fa",
-    best: { key: "buscaminas_best_clasico_normal", label: "Mejor tiempo", suffix: " s" }
+    best: { key: "buscaminas_best_clasico_normal", label: "Mejor tiempo", suffix: " s" },
+    records: [
+      { key: "buscaminas_best_clasico_easy", label: "Mejor tiempo — Clásico (Fácil)", suffix: " s" },
+      { key: "buscaminas_best_clasico_normal", label: "Mejor tiempo — Clásico (Normal)", suffix: " s" },
+      { key: "buscaminas_best_clasico_hard", label: "Mejor tiempo — Clásico (Difícil)", suffix: " s" }
+    ]
   },
   {
     id: "breakout",
@@ -161,7 +192,12 @@ window.GAMES = [
     tags: ["Arcade", "Habilidad", "Clásico"],
     category: "Arcade",
     accent: "#fb923c",
-    best: { key: "breakout_best_normal", label: "Récord" }
+    best: { key: "breakout_best_normal", label: "Récord" },
+    records: [
+      { key: "breakout_best_easy", label: "Récord (Fácil)" },
+      { key: "breakout_best_normal", label: "Récord (Normal)" },
+      { key: "breakout_best_hard", label: "Récord (Difícil)" }
+    ]
   },
   {
     id: "conecta4",
@@ -173,7 +209,12 @@ window.GAMES = [
     tags: ["Tablero", "Estrategia", "Clásico"],
     category: "Tablero",
     accent: "#facc15",
-    best: { key: "conecta4_wins_normal", label: "Victorias" }
+    best: { key: "conecta4_wins_normal", label: "Victorias" },
+    records: [
+      { key: "conecta4_wins_easy", label: "Victorias vs CPU (Fácil)" },
+      { key: "conecta4_wins_normal", label: "Victorias vs CPU (Normal)" },
+      { key: "conecta4_wins_hard", label: "Victorias vs CPU (Difícil)" }
+    ]
   },
   {
     id: "ahorcado",
@@ -185,7 +226,12 @@ window.GAMES = [
     tags: ["Palabras", "Letras", "Clásico"],
     category: "Palabras",
     accent: "#b388ff",
-    best: { key: "ahorcado_best_normal", label: "Mejor racha" }
+    best: { key: "ahorcado_best_normal", label: "Mejor racha" },
+    records: [
+      { key: "ahorcado_best_easy", label: "Mejor racha (Fácil)" },
+      { key: "ahorcado_best_normal", label: "Mejor racha (Normal)" },
+      { key: "ahorcado_best_hard", label: "Mejor racha (Difícil)" }
+    ]
   },
   {
     id: "blackjack",
@@ -197,7 +243,12 @@ window.GAMES = [
     tags: ["Cartas", "Blackjack", "Estrategia"],
     category: "Cartas",
     accent: "#4ade80",
-    best: { key: "blackjack_best_normal", label: "Mejor ganancia", suffix: "$" }
+    best: { key: "blackjack_best_normal", label: "Mejor ganancia", suffix: "$" },
+    records: [
+      { key: "blackjack_best_easy", label: "Mejor ganancia (Fácil)", suffix: "$" },
+      { key: "blackjack_best_normal", label: "Mejor ganancia (Normal)", suffix: "$" },
+      { key: "blackjack_best_hard", label: "Mejor ganancia (Difícil)", suffix: "$" }
+    ]
   },
   {
     id: "damas",
@@ -209,7 +260,12 @@ window.GAMES = [
     tags: ["Tablero", "Estrategia", "Clásico"],
     category: "Tablero",
     accent: "#e8d5a8",
-    best: { key: "damas_wins_normal", label: "Victorias vs CPU" }
+    best: { key: "damas_wins_normal", label: "Victorias vs CPU" },
+    records: [
+      { key: "damas_wins_easy", label: "Victorias vs CPU (Fácil)" },
+      { key: "damas_wins_normal", label: "Victorias vs CPU (Normal)" },
+      { key: "damas_wins_hard", label: "Victorias vs CPU (Difícil)" }
+    ]
   },
   {
     id: "cocina",
@@ -221,7 +277,13 @@ window.GAMES = [
     tags: ["Reflejos", "Tiempo", "Cocina"],
     category: "Reflejos",
     accent: "#ff9f43",
-    best: { key: "cocina_best", label: "Récord" }
+    best: { key: "cocina_best", label: "Récord" },
+    records: [
+      { key: "cocina_best", label: "Récord — Clásico (Normal)" },
+      { key: "cocina_best_timed_normal", label: "Récord — Contrarreloj (Normal)" },
+      { key: "cocina_best_levels_normal", label: "Mejor nivel — Niveles (Normal)" },
+      { key: "cocina_best_zen_normal", label: "Récord — Zen (Normal)" }
+    ]
   },
   {
     id: "penales",
@@ -233,7 +295,12 @@ window.GAMES = [
     tags: ["Deportes", "Fútbol", "Reflejos", "2 Jugadores"],
     category: "Deportes",
     accent: "#4ade80",
-    best: { key: "penales_wins_normal", label: "Victorias" }
+    best: { key: "penales_wins_normal", label: "Victorias" },
+    records: [
+      { key: "penales_wins_easy", label: "Victorias (Fácil)" },
+      { key: "penales_wins_normal", label: "Victorias (Normal)" },
+      { key: "penales_wins_hard", label: "Victorias (Difícil)" }
+    ]
   },
   {
     id: "aleteo",
@@ -245,7 +312,12 @@ window.GAMES = [
     tags: ["Arcade", "Reflejos", "Skill", "Infinito", "Niveles"],
     category: "Arcade",
     accent: "#ffd600",
-    best: { key: "flappy_best_endless_normal", label: "Récord" }
+    best: { key: "flappy_best_endless_normal", label: "Récord" },
+    records: [
+      { key: "flappy_best_endless_easy", label: "Récord — Infinito (Fácil)" },
+      { key: "flappy_best_endless_normal", label: "Récord — Infinito (Normal)" },
+      { key: "flappy_best_endless_hard", label: "Récord — Infinito (Difícil)" }
+    ]
   },
   {
     id: "golf",
@@ -257,7 +329,11 @@ window.GAMES = [
     tags: ["Deportes", "Golf", "Skill", "Física", "9 Hoyos"],
     category: "Deportes",
     accent: "#4ade80",
-    best: { key: "golf_best_course", label: "Mejor total" }
+    best: { key: "golf_best_course", label: "Mejor total" },
+    records: [
+      { key: "golf_best_course", label: "Mejor total — Campo (9 hoyos)" },
+      { key: "golf_best_practice", label: "Mejor total — Práctica" }
+    ]
   },
 
   /* ---------------------- PRÓXIMAMENTE ---------------------- */

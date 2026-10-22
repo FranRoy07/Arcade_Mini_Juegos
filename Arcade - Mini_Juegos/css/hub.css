@@ -557,6 +557,8 @@ body::before {
 
 .hub-install[hidden] { display: none; }
 
+.hub-records { right: 132px; }
+
 @media (max-width: 768px) {
   .filters { gap: 6px; }
   .chip { padding: 7px 12px; font-size: 0.78rem; }
@@ -564,6 +566,115 @@ body::before {
   .sort { flex-wrap: wrap; }
   .hub-sound { top: 12px; right: 12px; }
   .hub-install { top: 56px; right: 12px; }
+  .hub-records { top: 12px; right: 118px; }
+}
+
+/* ------------------------------ RÉCORDS ---------------------------- */
+.hub-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4, 8, 18, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.hub-modal[hidden] { display: none; }
+
+.hub-modal__box {
+  width: min(560px, 100%);
+  max-height: min(78vh, 720px);
+  overflow: auto;
+  padding: 22px 20px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #0e1326, #0a0f1f);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 229, 255, 0.08);
+}
+
+.hub-modal__kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.hub-modal__title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.hub-modal__text {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.hub-modal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hub-record-cat {
+  margin: 6px 0 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.hub-record-game {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hub-record-game__title {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.hub-record-row {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.hub-record-empty {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.hub-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.hub-modal__btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(124, 77, 255, 0.18));
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hub-modal__btn:hover,
+.hub-modal__btn:focus-visible {
+  border-color: var(--brand);
+  outline: none;
 }
 
 @media (max-width: 560px) {

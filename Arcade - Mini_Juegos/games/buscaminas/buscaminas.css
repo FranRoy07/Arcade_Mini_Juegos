@@ -180,8 +180,8 @@ body {
 
 .bm-overlay__kicker {
   margin: 0;
-  font-size: 0.74rem;
-  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--brand);
 }

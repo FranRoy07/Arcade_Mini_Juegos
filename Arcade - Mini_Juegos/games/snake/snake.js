@@ -21,6 +21,7 @@
     best: document.getElementById("hud-best"),
     diff: document.getElementById("hud-diff"),
     mute: document.getElementById("btn-mute"),
+    pause: document.getElementById("btn-pause"),
     overlayStart: document.getElementById("overlay-start"),
     overlayPause: document.getElementById("overlay-pause"),
     overlayOver: document.getElementById("overlay-over"),
@@ -402,6 +403,7 @@
   els.btnRetry.addEventListener("click", start);
   els.btnResume.addEventListener("click", togglePause);
   els.btnPauseNew.addEventListener("click", start);
+  els.pause.addEventListener("click", togglePause);
   els.mute.textContent = "Sonido: " + (S.isMuted() ? "OFF" : "ON");
   els.mute.addEventListener("click", function () {
     var m = S.toggle();

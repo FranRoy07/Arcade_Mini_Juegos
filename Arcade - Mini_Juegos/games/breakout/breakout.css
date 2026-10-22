@@ -68,6 +68,8 @@ body {
   cursor: pointer;
 }
 .bo-pause:hover { border-color: var(--brand); background: rgba(251, 146, 60, 0.14); }
+.bo-pause + .bo-pause { margin-left: 8px; }
+.bo-pause.is-muted { text-decoration: line-through; color: var(--muted); }
 
 /* Overlays: scrollables, por encima de todo */
 .bo-overlay {

@@ -254,6 +254,11 @@
   els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
   els.btnResume.addEventListener("click", resume);
   els.btnPauseNew.addEventListener("click", function () { paused = false; start(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && !paused &&
+        els.overlayStart.classList.contains("sm-overlay--hidden") &&
+        els.overlayOver.classList.contains("sm-overlay--hidden")) pause();
+  });
 
   // ------------------------------- Init ------------------------------
   updateHud();

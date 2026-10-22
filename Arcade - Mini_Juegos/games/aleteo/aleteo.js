@@ -632,6 +632,7 @@
       paused = false;
       startGame();
     });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
 
     // Cambiar modo (desde game over)
     els.btnModes.addEventListener("click", function () {

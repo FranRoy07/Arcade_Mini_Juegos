@@ -217,7 +217,7 @@ body {
   gap: 14px;
 }
 
-.pn-overlay__kicker { margin: 0; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brand); }
+.pn-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--brand); }
 .pn-overlay__kicker.is-win { color: var(--good); }
 .pn-overlay__kicker.is-lose { color: var(--danger); }
 .pn-overlay__kicker.is-push { color: var(--brand-2); }

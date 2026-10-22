@@ -8,7 +8,7 @@
 
   var A = window.Arcade || {};
   var clamp = A.clamp || function (v, a, b) { return v < a ? a : (v > b ? b : v); };
-  var S = A.sound || { coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, blip: function () {}, ensure: function () {}, unlock: function () {} };
+  var S = A.sound || { coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, blip: function () {}, ensure: function () {}, unlock: function () {}, isMuted: function () { return false; }, toggle: function () { return false; } };
   var vibrate = A.vibrate || function () {};
   var storage = A.storage || { getNum: function (k, d) { return Number(localStorage.getItem(k) || d); }, set: function (k, v) { localStorage.setItem(k, v); } };
 
@@ -37,7 +37,8 @@
     btnRetry: document.getElementById("btn-retry"),
     btnPause: document.getElementById("btn-pause"),
     btnResume: document.getElementById("btn-resume"),
-    btnPauseNew: document.getElementById("btn-pause-new")
+    btnPauseNew: document.getElementById("btn-pause-new"),
+    mute: document.getElementById("btn-mute")
   };
 
   var state = "menu"; // menu | playing | over
@@ -276,6 +277,14 @@
   els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
   els.btnResume.addEventListener("click", resume);
   els.btnPauseNew.addEventListener("click", function () { paused = false; start(); });
+
+  els.mute.textContent = "Sonido: " + (S.isMuted() ? "OFF" : "ON");
+  els.mute.addEventListener("click", function () {
+    var m = S.toggle();
+    els.mute.textContent = "Sonido: " + (m ? "OFF" : "ON");
+    if (!m) { S.ensure(); S.unlock(); }
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
 
   updateHud();
 })();

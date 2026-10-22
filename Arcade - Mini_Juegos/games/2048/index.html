@@ -38,6 +38,7 @@
       <button id="btn-new" class="g-btn g-btn--primary" type="button">Nuevo juego</button>
       <button id="btn-undo" class="g-btn g-btn--ghost" type="button">Deshacer</button>
       <button id="btn-pause" class="g-btn g-btn--ghost" type="button">⏸ Pausa</button>
+      <button id="btn-mute" class="g-btn g-btn--ghost" type="button">Sonido: ON</button>
     </div>
 
     <div class="g-board" id="board">
@@ -46,6 +47,7 @@
 
       <div class="g-overlay g-hidden" id="overlay">
         <div class="g-overlay__inner">
+          <p class="g-overlay__kicker">Resultado</p>
           <h2 class="g-overlay__title" id="overlay-title">¡Llegaste a 2048!</h2>
           <p class="g-overlay__text" id="overlay-text"></p>
           <div class="g-overlay__actions">

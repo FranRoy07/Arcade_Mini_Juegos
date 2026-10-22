@@ -30,6 +30,7 @@
 <body>
 
   <button id="sound-toggle" class="hub-sound" type="button" aria-label="Activar o silenciar el sonido">Sonido: ON</button>
+  <button id="records-btn" class="hub-sound hub-records" type="button">🏆 Récords</button>
   <button id="install-btn" class="hub-install" type="button" hidden>Instalar app</button>
 
   <header class="hero">
@@ -80,6 +81,18 @@
   <footer class="footer">
     Hecho con HTML, CSS y JavaScript · Mini Juegos Arcade
   </footer>
+
+  <div class="hub-modal" id="records-modal" role="dialog" aria-modal="true" aria-labelledby="records-title" hidden>
+    <div class="hub-modal__box">
+      <p class="hub-modal__kicker">Estadísticas</p>
+      <h2 class="hub-modal__title" id="records-title">Récords</h2>
+      <p class="hub-modal__text">Tus mejores marcas guardadas en este dispositivo.</p>
+      <div class="hub-modal__list" id="records-list"></div>
+      <div class="hub-modal__actions">
+        <button id="records-close" class="hub-modal__btn" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
 
   <script src="js/arcade.js"></script>
   <script src="js/games.js"></script>

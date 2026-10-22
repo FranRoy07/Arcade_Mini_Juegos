@@ -6,7 +6,7 @@
   "use strict";
 
   var A = window.Arcade || {};
-  var S = A.sound || { jump: function () {}, coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, win: function () {}, blip: function () {}, ensure: function () {}, unlock: function () {} };
+  var S = A.sound || { jump: function () {}, coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, win: function () {}, blip: function () {}, ensure: function () {}, unlock: function () {}, isMuted: function () { return false; }, toggle: function () { return false; } };
   var storage = A.storage || { getNum: function (k, d) { return Number(localStorage.getItem(k) || d); }, set: function (k, v) { localStorage.setItem(k, v); } };
 
   var LINES = [
@@ -32,7 +32,8 @@
     btnPause: document.getElementById("btn-pause"),
     overlayPause: document.getElementById("overlay-pause"),
     btnResume: document.getElementById("btn-resume"),
-    btnPauseNew: document.getElementById("btn-pause-new")
+    btnPauseNew: document.getElementById("btn-pause-new"),
+    mute: document.getElementById("btn-mute")
   };
 
   var board, turn, over;
@@ -342,6 +343,13 @@
   els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
   els.btnResume.addEventListener("click", resume);
   els.btnPauseNew.addEventListener("click", newGame);
+
+  els.mute.textContent = "Sonido: " + (S.isMuted() ? "OFF" : "ON");
+  els.mute.addEventListener("click", function () {
+    var m = S.toggle();
+    els.mute.textContent = "Sonido: " + (m ? "OFF" : "ON");
+    if (!m) { S.ensure(); S.unlock(); }
+  });
 
   setScores();
   newGame();

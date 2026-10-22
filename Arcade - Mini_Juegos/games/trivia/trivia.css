@@ -141,7 +141,7 @@ body{
   gap: 14px;
 }
 
-.tr-overlay__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--question-color); }
+.tr-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--question-color); }
 .tr-overlay__title {
   margin: 0; font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 900;
   background: linear-gradient(120deg, #ffffff, var(--question-color) 60%);
@@ -149,6 +149,27 @@ body{
 }
 .tr-overlay__text { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .tr-overlay__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.tr-pause {
+  position: fixed; top: 12px; right: 12px; z-index: 50;
+  padding: 10px 16px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 15, 26, 0.85); color: var(--option-color);
+  font-family: inherit; font-weight: 700; cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.tr-pause:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--question-color); }
+
+.tr-kicker {
+  margin: 0 0 6px; text-align: center;
+  font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--question-color);
+}
+
+.tr-record {
+  text-align: center; margin: 0 8px 20px;
+  color: var(--question-color); font-weight: 700;
+}
 
 .tr-btn {
   display: inline-flex;

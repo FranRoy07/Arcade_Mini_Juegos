@@ -235,6 +235,90 @@ document.addEventListener("DOMContentLoaded", function () {
   coming.forEach(function (g) { soonGrid.appendChild(buildCard(g)); });
   applyAndRender();
 
+  // ------------------------------- Récords ---------------------------
+  var recordsBtn = document.getElementById("records-btn");
+  var recordsModal = document.getElementById("records-modal");
+  var recordsList = document.getElementById("records-list");
+  var recordsClose = document.getElementById("records-close");
+
+  function recordRows(game) {
+    var defs = (Array.isArray(game.records) && game.records.length)
+      ? game.records
+      : (game.best && game.best.key ? [game.best] : []);
+    var rows = [];
+    defs.forEach(function (d) {
+      if (!d || !d.key) return;
+      var n = parseFloat(lsGet(d.key, null));
+      if (isNaN(n) || n <= 0) return;
+      rows.push({ label: d.label || "Récord", value: n + (d.suffix || "") });
+    });
+    return rows;
+  }
+
+  function buildRecords() {
+    if (!recordsList) return;
+    recordsList.innerHTML = "";
+    var groups = [];
+    var any = false;
+    playable.forEach(function (g) {
+      var rows = recordRows(g);
+      if (!rows.length) return;
+      any = true;
+      var cat = g.category || "Otros";
+      var group = null;
+      groups.forEach(function (c) { if (c.name === cat) group = c; });
+      if (!group) { group = { name: cat, games: [] }; groups.push(group); }
+      group.games.push({ title: g.title, rows: rows });
+    });
+    if (!any) {
+      var empty = document.createElement("p");
+      empty.className = "hub-record-empty";
+      empty.textContent = "Todavía no hay récords guardados. ¡Jugá una partida y volvé!";
+      recordsList.appendChild(empty);
+      return;
+    }
+    groups.forEach(function (c) {
+      var h = document.createElement("h3");
+      h.className = "hub-record-cat";
+      h.textContent = c.name;
+      recordsList.appendChild(h);
+      c.games.forEach(function (g) {
+        var item = document.createElement("div");
+        item.className = "hub-record-game";
+        var title = document.createElement("p");
+        title.className = "hub-record-game__title";
+        title.textContent = g.title;
+        item.appendChild(title);
+        g.rows.forEach(function (r) {
+          var row = document.createElement("p");
+          row.className = "hub-record-row";
+          row.textContent = r.label + ": " + r.value;
+          item.appendChild(row);
+        });
+        recordsList.appendChild(item);
+      });
+    });
+  }
+
+  function closeRecords() {
+    if (recordsModal) recordsModal.hidden = true;
+  }
+
+  if (recordsBtn && recordsModal) {
+    recordsBtn.addEventListener("click", function () {
+      buildRecords();
+      recordsBtn.focus();
+      recordsModal.hidden = false;
+    });
+    if (recordsClose) recordsClose.addEventListener("click", closeRecords);
+    recordsModal.addEventListener("click", function (e) {
+      if (e.target === recordsModal) closeRecords();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !recordsModal.hidden) closeRecords();
+    });
+  }
+
   // --------------------------- Toggle de sonido -----------------------
   var soundBtn = document.getElementById("sound-toggle");
   if (soundBtn && window.Arcade && Arcade.sound) {

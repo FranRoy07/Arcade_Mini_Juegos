@@ -9,7 +9,7 @@
 
   var A = window.Arcade || {};
   var clamp = A.clamp || function (v, a, b) { return v < a ? a : (v > b ? b : v); };
-  var S = A.sound || { ensure: function () {}, unlock: function () {}, jump: function () {}, coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, win: function () {}, pop: function () {} };
+  var S = A.sound || { ensure: function () {}, unlock: function () {}, jump: function () {}, coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, win: function () {}, pop: function () {}, isMuted: function () { return false; }, toggle: function () { return false; } };
   var vibrate = A.vibrate || function () {};
 
   var TOTAL_TIME = 30;
@@ -38,7 +38,8 @@
     btnPlay: document.getElementById("btn-play"),
     btnRetry: document.getElementById("btn-retry"),
     btnResume: document.getElementById("btn-resume"),
-    btnPauseNew: document.getElementById("btn-pause-new")
+    btnPauseNew: document.getElementById("btn-pause-new"),
+    mute: document.getElementById("btn-mute")
   };
   var stage = document.querySelector(".pr-stage");
   function setPlaying(on) { if (stage) stage.classList.toggle("is-playing", on); }
@@ -481,4 +482,13 @@
   els.btnResume.addEventListener("click", togglePause);
   els.btnPauseNew.addEventListener("click", startGame);
   els.pause.addEventListener("click", togglePause);
+
+  els.mute.setAttribute("aria-pressed", String(S.isMuted()));
+  els.mute.classList.toggle("is-muted", S.isMuted());
+  els.mute.addEventListener("click", function () {
+    var m = S.toggle();
+    els.mute.setAttribute("aria-pressed", String(m));
+    els.mute.classList.toggle("is-muted", m);
+    if (!m) { S.ensure(); S.unlock(); }
+  });
 })();

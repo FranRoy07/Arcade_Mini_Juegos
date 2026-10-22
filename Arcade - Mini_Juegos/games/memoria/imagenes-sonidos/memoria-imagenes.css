@@ -227,8 +227,8 @@ body {
 
 .mm-start__kicker {
   margin: 0 0 6px;
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -293,7 +293,7 @@ body {
 .mm-modal__kicker {
   margin: 0 0 6px;
   font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--muted);
 }

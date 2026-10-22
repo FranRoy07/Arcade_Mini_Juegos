@@ -8,7 +8,7 @@
 
   var A = window.Arcade || {};
   var clamp = A.clamp || function (v, a, b) { return v < a ? a : (v > b ? b : v); };
-  var S = A.sound || { blip: function () {}, coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, win: function () {}, ensure: function () {}, unlock: function () {} };
+  var S = A.sound || { blip: function () {}, coin: function () {}, hit: function () {}, power: function () {}, over: function () {}, win: function () {}, ensure: function () {}, unlock: function () {}, isMuted: function () { return false; }, toggle: function () { return false; } };
   var vibrate = A.vibrate || function () {};
 
   var canvas = document.getElementById("game");
@@ -35,6 +35,7 @@
     btnRetry: document.getElementById("btn-retry"),
     btnResume: document.getElementById("btn-resume"),
     btnPauseNew: document.getElementById("btn-pause-new"),
+    mute: document.getElementById("btn-mute"),
     diffBtns: Array.prototype.slice.call(document.querySelectorAll(".bo-diff__btn"))
   };
   var stage = document.querySelector(".bo-stage");
@@ -472,6 +473,15 @@
   els.btnResume.addEventListener("click", togglePause);
   els.btnPauseNew.addEventListener("click", start);
   els.pause.addEventListener("click", togglePause);
+
+  els.mute.setAttribute("aria-pressed", String(S.isMuted()));
+  els.mute.classList.toggle("is-muted", S.isMuted());
+  els.mute.addEventListener("click", function () {
+    var m = S.toggle();
+    els.mute.setAttribute("aria-pressed", String(m));
+    els.mute.classList.toggle("is-muted", m);
+    if (!m) { S.ensure(); S.unlock(); }
+  });
 
   function syncDiffBtns() {
     els.diffBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-diff") === diff); });

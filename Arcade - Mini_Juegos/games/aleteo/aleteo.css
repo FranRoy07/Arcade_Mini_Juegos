@@ -99,7 +99,7 @@ body {
   gap: 14px;
 }
 
-.fl-overlay__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brand); }
+.fl-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--brand); }
 .fl-overlay__title {
   margin: 0;
   font-size: clamp(1.8rem, 7vw, 2.6rem);

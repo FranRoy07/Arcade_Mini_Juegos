@@ -167,7 +167,7 @@ body {
 }
 .c4-hidden { display: none; }
 
-.c4-overlay__kicker { margin: 0; font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brand); }
+.c4-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--brand); }
 .c4-overlay__kicker--sm { color: var(--muted); }
 .c4-overlay__title {
   margin: 0;

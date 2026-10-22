@@ -194,6 +194,132 @@
     } catch (e) { return function () {}; }
   };
 
+  // ----------------------------- Modal --------------------------------
+  // Accesibilidad para los overlays/modales de los juegos. Al abrir:
+  //   - role="dialog", aria-modal y aria-label (texto del título del diálogo)
+  //   - el fondo queda "inert": no enfocable, no clickeable, oculto para SR
+  //     (excepto la nav flotante .mg-nav, que sigue siendo utilizable)
+  //   - el foco salta al primer control del diálogo
+  // Al cerrar se restaura el inert y el foco vuelve a quien lo abrió.
+  //
+  // Uso directo: A.modal.open(overlayEl) / A.modal.close(overlayEl)
+  // Automático (autoInit): busca elementos cuyo id o clase contenga
+  // "overlay"/"modal" (sin candidatos anidados) y los modaliza solos
+  // cuando se muestran u ocultan, vía MutationObserver sobre cada nodo.
+  // Los diálogos de resultado (id ...-over / overlay / modal) reciben
+  // además aria-live="polite" para anunciar sus cambios de texto.
+  // El overlay debe mostrarse (quitarle la clase hidden) ANTES de open().
+  (function () {
+    var BG_SKIP = { SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, TITLE: 1, NOSCRIPT: 1, IFRAME: 1 };
+    var BG_KEEP = ".mg-nav, .arcade-toast";
+    var SEL = '[id*="overlay"], [class*="overlay"], [id*="modal"], [class*="modal"]';
+    var current = null;
+
+    function collectBackground(overlay) {
+      var out = [];
+      (function walk(node) {
+        var kids = node.children;
+        for (var i = 0; i < kids.length; i++) {
+          var el = kids[i];
+          if (BG_SKIP[el.tagName] || el === overlay) continue;
+          if (el.matches && el.matches(BG_KEEP)) continue;
+          if (el.contains && el.contains(overlay)) { walk(el); continue; }
+          out.push(el);
+        }
+      })(document.body);
+      return out;
+    }
+
+    function open(overlay, focusEl) {
+      if (!overlay) return;
+      if (current && current !== overlay) close(current);
+      if (current === overlay) return;
+      try {
+        lastFocus = document.activeElement;
+        if (!overlay.hasAttribute("role")) overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        if (!overlay.hasAttribute("aria-labelledby")) {
+          var title = overlay.querySelector("h1, h2, h3");
+          if (title && title.textContent.trim()) overlay.setAttribute("aria-label", title.textContent.trim());
+        }
+        var bg = collectBackground(overlay);
+        overlay.__arcadeBg = bg;
+        for (var i = 0; i < bg.length; i++) bg[i].inert = true;
+        current = overlay;
+        var f = focusEl || overlay.querySelector("button, [href], input, select, textarea, [tabindex]");
+        if (f && f.focus) f.focus();
+      } catch (e) { /* noop */ }
+    }
+
+    function close(overlay) {
+      if (!overlay || !overlay.__arcadeBg) return; // nunca abierto por A.modal
+      try {
+        var bg = overlay.__arcadeBg;
+        overlay.__arcadeBg = null;
+        for (var i = 0; i < bg.length; i++) bg[i].inert = false;
+        if (current === overlay) current = null;
+        if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+        lastFocus = null;
+      } catch (e) { /* noop */ }
+    }
+
+    var lastFocus = null;
+
+    Arcade.modal = {
+      open: open,
+      close: close,
+      isOpen: function () { return current !== null; }
+    };
+
+    // Auto-conexión: detecta diálogos y sincroniza con su visibilidad.
+    function autoInit() {
+      try {
+        if (!document.body || document.body.__arcadeModalAuto) return;
+        document.body.__arcadeModalAuto = true;
+
+        var all = document.querySelectorAll(SEL);
+        var cands = [];
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i], p = el.parentElement, nested = false;
+          while (p && p !== document.body) {
+            if (p.matches && p.matches(SEL)) { nested = true; break; }
+            p = p.parentElement;
+          }
+          if (!nested) cands.push(el);
+        }
+        if (!cands.length) return;
+
+        // Diálogos de resultado → anunciar cambios de texto.
+        for (var j = 0; j < cands.length; j++) {
+          var id = cands[j].id || "";
+          if (id === "overlay" || id === "modal" || /-over$/.test(id)) {
+            cands[j].setAttribute("aria-live", "polite");
+          }
+        }
+
+        function visible(el) { return el.getClientRects().length > 0; }
+
+        function sync() {
+          var top = null;
+          for (var a = 0; a < cands.length; a++) if (visible(cands[a])) top = cands[a];
+          for (var b = 0; b < cands.length; b++) {
+            if (cands[b] === top) open(cands[b]);
+            else close(cands[b]);
+          }
+        }
+
+        var mo = new MutationObserver(sync);
+        for (var k = 0; k < cands.length; k++) {
+          mo.observe(cands[k], { attributes: true, attributeFilter: ["class", "hidden", "style"] });
+        }
+        sync();
+      } catch (e) { /* noop */ }
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", autoInit);
+    else autoInit();
+  })();
+
   window.Arcade = Arcade;
 
   // ------------------------------ PWA --------------------------------

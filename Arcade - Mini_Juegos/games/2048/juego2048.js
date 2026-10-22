@@ -6,7 +6,7 @@
   "use strict";
 
   var A = window.Arcade || {};
-  var S = A.sound || { blip: function () {}, coin: function () {}, power: function () {}, win: function () {}, over: function () {}, ensure: function () {}, unlock: function () {} };
+  var S = A.sound || { blip: function () {}, coin: function () {}, power: function () {}, win: function () {}, over: function () {}, ensure: function () {}, unlock: function () {}, isMuted: function () { return false; }, toggle: function () { return false; } };
   var storage = A.storage || { getNum: function (k, d) { return Number(localStorage.getItem(k) || d); }, set: function (k, v) { localStorage.setItem(k, v); } };
 
   var N = 4;
@@ -26,7 +26,8 @@
     btnOverNew: document.getElementById("btn-over-new"),
     btnContinue: document.getElementById("btn-continue"),
     btnResume: document.getElementById("btn-resume"),
-    btnPauseNew: document.getElementById("btn-pause-new")
+    btnPauseNew: document.getElementById("btn-pause-new"),
+    mute: document.getElementById("btn-mute")
   };
 
   var grid, idc, score, best, won, over, animating, history, tile, gap;
@@ -309,6 +310,13 @@
   els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
   els.btnResume.addEventListener("click", resume);
   els.btnPauseNew.addEventListener("click", function () { paused = false; newGame(); });
+
+  els.mute.textContent = "Sonido: " + (S.isMuted() ? "OFF" : "ON");
+  els.mute.addEventListener("click", function () {
+    var m = S.toggle();
+    els.mute.textContent = "Sonido: " + (m ? "OFF" : "ON");
+    if (!m) { S.ensure(); S.unlock(); }
+  });
 
   window.addEventListener("resize", layout);
 

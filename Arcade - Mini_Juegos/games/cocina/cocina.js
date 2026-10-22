@@ -686,6 +686,7 @@
   els.btnPause.addEventListener("click", function () {
     if (paused) resume(); else pause();
   });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
 
   // Cambiar modo: desde overlay-over
   els.btnModes.addEventListener("click", function () {

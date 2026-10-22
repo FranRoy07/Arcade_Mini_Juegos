@@ -144,7 +144,7 @@ body {
   gap: 14px;
 }
 
-.tt-overlay__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--x); }
+.tt-overlay__kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--x); }
 .tt-overlay__title {
   margin: 0; font-size: clamp(1.9rem, 8vw, 2.8rem); font-weight: 900; letter-spacing: 0.05em;
   background: linear-gradient(120deg, #ffffff, var(--x) 55%, var(--o));
