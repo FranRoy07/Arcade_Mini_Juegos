@@ -252,17 +252,26 @@
 
   // ---------------------------- Pause ----------------------------
   function pause() {
-    if (mode === "p2" || roundOver || paused) return;
+    if (paused) return;
+    if (mode === "p2") {
+      if (p2.phase !== "play" || p2.matchOver) return;
+    } else if (roundOver) {
+      return;
+    }
     paused = true;
     var pauseText = els.overlayPause.querySelector(".bj-overlay__text");
-    if (pauseText) pauseText.textContent = "Fichas: " + chips + " · Apuesta: " + bet + " · Dificultad: " + DIFFS[diff].name;
+    if (pauseText) {
+      pauseText.textContent = mode === "p2"
+        ? "Mano " + p2.handNo + " · Jugador 1: " + p2.wins[0] + " · Jugador 2: " + p2.wins[1]
+        : "Fichas: " + chips + " · Apuesta: " + bet + " · Dificultad: " + DIFFS[diff].name;
+    }
     els.btnPause.textContent = "▶ Seguir";
     els.overlayPause.classList.remove("bj-overlay--hidden");
     if (resultDelay) { clearTimeout(resultDelay); resultDelay = null; }
   }
 
   function resume() {
-    if (mode === "p2" || roundOver || !paused) return;
+    if (!paused) return;
     paused = false;
     els.btnPause.textContent = "⏸ Pausa";
     els.overlayPause.classList.add("bj-overlay--hidden");
@@ -273,8 +282,9 @@
   }
 
   function deal() {
+    if (paused) return;
     if (mode === "p2") { p2StartMatch(); return; }
-    if (paused || roundOver) return;
+    if (!roundOver) return;
     if (bet <= 0) { els.status.textContent = "Elegí una apuesta para repartir."; return; }
     if (bet > chips) bet = chips;
     startRound();
@@ -358,7 +368,7 @@
   }
 
   function p2Hit() {
-    if (p2.phase !== "play") return;
+    if (paused || p2.phase !== "play") return;
     var h = p2.hands[p2.turn];
     var c = draw(); h.push(c);
     renderP2(); sfx("blip");
@@ -374,7 +384,7 @@
   }
 
   function p2Stand() {
-    if (p2.phase !== "play") return;
+    if (paused || p2.phase !== "play") return;
     var who = p2.turn === 0 ? "Jugador 1" : "Jugador 2";
     els.status.textContent = who + " se plantó con " + handSum(p2.hands[p2.turn]) + ".";
     p2Advance();
@@ -515,6 +525,36 @@
     }, 1200);
   }
 
+  function newGame() {
+    paused = false;
+    roundOver = true;
+    bet = 0;
+    chips = 100;
+    if (resultDelay) { clearTimeout(resultDelay); resultDelay = null; }
+    if (A.storage) A.storage.set("blackjack_chips", chips);
+    newDeck();
+    player = [];
+    dealer = [];
+    dealerHoleHidden = true;
+    if (mode === "p2") {
+      p2 = { hands: [[], []], wins: [0, 0], turn: 0, handNo: 0, phase: "idle", busted: [false, false], matchOver: false };
+    }
+    els.overlayStart.classList.add("bj-overlay--hidden");
+    els.overlayPause.classList.add("bj-overlay--hidden");
+    els.overlayOver.classList.add("bj-overlay--hidden");
+    els.btnResult.classList.add("bj-result--hidden");
+    els.actionsPlay.classList.add("bj-actions--hidden");
+    els.actionsBet.classList.remove("bj-actions--hidden");
+    els.btnPause.textContent = "⏸ Pausa";
+    els.status.textContent = mode === "p2"
+      ? "Presioná Repartir para empezar la mano."
+      : "Apostá y repartí para empezar.";
+    renderHands();
+    if (mode === "p2") renderP2();
+    syncHud();
+    updateDouble();
+  }
+
   function init() {
     cache();
     setMode("solo");
@@ -538,7 +578,7 @@
 
     els.btnPause.addEventListener("click", function () { if (paused) resume(); else pause(); });
     els.btnResume.addEventListener("click", resume);
-    els.btnPauseNew.addEventListener("click", function () { paused = false; bet = 0; syncHud(); updateDouble(); deal(); });
+    els.btnPauseNew.addEventListener("click", newGame);
 
     els.btnView.addEventListener("click", function () {
       els.overlayOver.classList.add("bj-overlay--hidden");

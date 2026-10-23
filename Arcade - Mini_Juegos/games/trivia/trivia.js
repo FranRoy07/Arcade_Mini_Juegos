@@ -15,7 +15,7 @@ let currentTimeoutId = null;
 let currentQuestionData = null;
 
 // DOM elements (initialized in init)
-let btnPause, overlayPause, btnResume, btnPauseNew;
+let btnPause, btnMute, overlayPause, btnResume, btnPauseNew;
 let questionContainer, optionContainer, resultContainer;
 
 // Pause functions
@@ -55,6 +55,7 @@ function init() {
 
   // Cache DOM elements
   btnPause = document.getElementById('btn-pause');
+  btnMute = document.getElementById('btn-mute');
   overlayPause = document.getElementById('overlay-pause');
   btnResume = document.getElementById('btn-resume');
   btnPauseNew = document.getElementById('btn-pause-new');
@@ -68,6 +69,12 @@ function init() {
   if (btnPause) btnPause.addEventListener("click", () => { if (paused) resume(); else pause(); });
   if (btnResume) btnResume.addEventListener("click", resume);
   if (btnPauseNew) btnPauseNew.addEventListener("click", () => { paused = false; score = 0; showTopics(); });
+  if (btnMute) btnMute.addEventListener("click", () => {
+    if (typeof S.toggle === "function") S.toggle();
+    const muted = typeof S.isMuted === "function" ? S.isMuted() : false;
+    btnMute.textContent = "Sonido: " + (muted ? "OFF" : "ON");
+    btnMute.setAttribute("aria-pressed", muted ? "true" : "false");
+  });
 
   // Start the game
   showTopics();

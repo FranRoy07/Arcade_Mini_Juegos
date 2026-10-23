@@ -54,6 +54,20 @@ body {
   font-weight: 800; cursor: pointer;
 }
 .pg-pause:hover { border-color: var(--left); background: rgba(0, 229, 255, 0.12); }
+.pg-pause.is-muted { color: var(--muted); text-decoration: line-through; }
+.pg-hud .hud-actions {
+  position: absolute;
+  top: calc(12px + var(--navH-safe, 8px));
+  right: 18px;
+  margin-left: 0;
+}
+.pg-hud .hud-actions .pg-pause {
+  position: static;
+  top: auto;
+  left: auto;
+  transform: none;
+}
+.pg-hud .pg-score--right { top: calc(60px + var(--navH-safe, 8px)); }
 
 .pg-overlay {
   position: absolute; inset: 0;

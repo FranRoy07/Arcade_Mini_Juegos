@@ -40,7 +40,6 @@ body {
 .bj-stat__label { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .bj-stat__value { font-size: 1.25rem; font-weight: 800; }
 .bj-stat__value--best { color: var(--brand); }
-.bj-hud #btn-mute { margin-left: auto; }
 
 .bj-tool {
   padding: 8px 12px;

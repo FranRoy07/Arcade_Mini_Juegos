@@ -132,3 +132,23 @@ body {
 
 /* Clase helper para reservar espacio mínimo (ya no hay barra grande) */
 .has-navbar { padding-top: var(--navH-safe); }
+
+/* Grupo de acciones del HUD (Pausa + Sonido) alineado a la derecha */
+.hud-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-left: auto;
+}
+.hud-actions--fixed {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  right: calc(8px + env(safe-area-inset-right, 0px));
+  z-index: 70;
+  margin-left: 0;
+}
+@media (max-width: 430px) {
+  .hud-actions { gap: 6px; }
+}

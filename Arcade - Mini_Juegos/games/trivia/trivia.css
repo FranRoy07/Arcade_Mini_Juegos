@@ -159,6 +159,7 @@ body{
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 .tr-pause:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--question-color); }
+.hud-actions--fixed .tr-pause { position: static; top: auto; right: auto; }
 
 .tr-kicker {
   margin: 0 0 6px; text-align: center;

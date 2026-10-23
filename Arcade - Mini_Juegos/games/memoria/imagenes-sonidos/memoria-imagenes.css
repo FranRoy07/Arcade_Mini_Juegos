@@ -81,6 +81,7 @@ body {
 }
 .mm-sound:hover { border-color: var(--accent); }
 .mm-sound.is-off { color: var(--muted); }
+.hud-actions--fixed .mm-sound { position: static; top: auto; right: auto; }
 
 /* ------------------------------- HUD -------------------------------- */
 .mm-hud {

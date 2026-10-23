@@ -14,9 +14,9 @@
 
   // Configuración por dificultad
   var DIFFS = {
-    easy:   { gap: 160, speed: 2.2, spawnInterval: 1600, gravity: 0.35, jump: -7.5 },
-    normal: { gap: 135, speed: 2.8, spawnInterval: 1400, gravity: 0.4, jump: -8 },
-    hard:   { gap: 110, speed: 3.4, spawnInterval: 1200, gravity: 0.45, jump: -8.5 }
+    easy:   { gap: 160, speed: 2.2, spawnInterval: 1600, gravity: 0.27, jump: -6.7, maxFall: 8.5 },
+    normal: { gap: 135, speed: 2.8, spawnInterval: 1400, gravity: 0.31, jump: -7.15, maxFall: 9 },
+    hard:   { gap: 110, speed: 3.4, spawnInterval: 1200, gravity: 0.35, jump: -7.6, maxFall: 9.5 }
   };
 
   var MODES = {
@@ -213,7 +213,7 @@
 
   function gameLoop(now) {
     if (!running || paused) return;
-    var dt = Math.min(50, now - lastTime);
+    var dt = Math.min(33, now - lastTime);
     lastTime = now;
 
     update(dt);
@@ -232,7 +232,7 @@
     bgOffset = (bgOffset + cfg.speed * 0.15 * (dt / 16.67)) % cw;
 
     // Pájaro física
-    bird.vy += cfg.gravity * (dt / 16.67);
+    bird.vy = Math.min(bird.vy + cfg.gravity * (dt / 16.67), cfg.maxFall);
     bird.y += bird.vy * (dt / 16.67);
     bird.rotation = Math.max(-0.5, Math.min(1.2, bird.vy * 0.1));
     bird.wingPhase += 0.3 * (dt / 16.67);

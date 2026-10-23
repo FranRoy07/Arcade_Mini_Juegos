@@ -230,14 +230,19 @@
     var wrap = document.getElementById("gf-canvas-wrap");
     var rect = wrap.getBoundingClientRect();
     var dpr = window.devicePixelRatio || 1;
+    var oldW = els.canvas.width / dpr;
+    var oldH = els.canvas.height / dpr;
+    var relX = oldW > 0 ? ball.x / oldW : 0;
+    var relY = oldH > 0 ? ball.y / oldH : 0;
     els.canvas.width = Math.floor(rect.width * dpr);
     els.canvas.height = Math.floor(rect.height * dpr);
     els.canvas.style.width = rect.width + "px";
     els.canvas.style.height = rect.height + "px";
     els.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ball.r = Math.max(8, Math.min(rect.width, rect.height) * 0.018);
-    if (!aiming && ball.stopped) {
-      initHole();
+    if (oldW > 0 && oldH > 0) {
+      ball.x = relX * rect.width;
+      ball.y = relY * rect.height;
     }
     draw();
   }
@@ -306,9 +311,8 @@
   }
 
   function startHole() {
+    initHole();
     els.overlayHole.classList.add("gf-overlay--hidden");
-    if (!ball.stopped) return;
-    // ball already at tee
   }
 
   // ---------------------------- Pause ----------------------------
@@ -330,12 +334,11 @@
     if (mode !== "practice") {
       // En curso, saltar suma par + 2 de penalty
       strokes = HOLES[currentHole].par + 2;
-      totalStrokes += strokes;
       holeComplete = true;
       nextHole();
-    } else {
-      initHole();
+      return;
     }
+    initHole();
     els.overlayHole.classList.add("gf-overlay--hidden");
   }
 
@@ -349,6 +352,7 @@
       }
       strokes = 0;
       buildHolePicker();
+      updateHUD();
       showHoleIntro();
     } else {
       // Práctica: reiniciar mismo hoyo
@@ -533,7 +537,6 @@
       sfx("coin");
       vibrate([0, 50, 50]);
       if (mode === "course") {
-        totalStrokes += strokes;
         setTimeout(nextHole, 1200);
       } else {
         setTimeout(function () {

@@ -19,6 +19,7 @@ var els = {
     sLeft: document.getElementById("hud-left"),
     sRight: document.getElementById("hud-right"),
     pause: document.getElementById("btn-pause"),
+    mute: document.getElementById("btn-mute"),
     overlayStart: document.getElementById("overlay-start"),
     overlayPause: document.getElementById("overlay-pause"),
     overlayOver: document.getElementById("overlay-over"),
@@ -354,6 +355,12 @@ var els = {
   els.btnResume.addEventListener("click", togglePause);
   els.btnPauseNew.addEventListener("click", start);
   els.pause.addEventListener("click", togglePause);
+  if (els.mute) els.mute.addEventListener("click", function () {
+    if (typeof S.toggle === "function") S.toggle();
+    var muted = typeof S.isMuted === "function" ? S.isMuted() : false;
+    els.mute.classList.toggle("is-muted", muted);
+    els.mute.setAttribute("aria-pressed", muted ? "true" : "false");
+  });
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state === "playing") togglePause();

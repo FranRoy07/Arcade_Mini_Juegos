@@ -40,7 +40,6 @@ body {
 .ah-stat__value { font-size: 1.25rem; font-weight: 800; }
 .ah-stat__value--best { color: var(--brand); }
 .ah-stat--errors .ah-stat__value { color: var(--danger); }
-.ah-hud #btn-mute { margin-left: auto; }
 
 .ah-tool {
   padding: 8px 12px;
@@ -62,7 +61,6 @@ body {
   flex-wrap: wrap;
   margin: 0 2px 12px;
 }
-.ah-bar #btn-pause { margin-left: auto; }
 
 .ah-chip {
   font-size: 0.78rem;
